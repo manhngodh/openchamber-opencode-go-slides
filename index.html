@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OpenChamber × OpenCode Go — $10/tháng cho cả đội agent</title>
+  <meta name="description" content="Slide trình bày OpenChamber × OpenCode Go ($10/tháng), so sánh với Claude Code. Tháng 12/2026.">
+  <link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.4 9.2a2.7 2.7 0 115 1.4c-.8 1.1-2.4 1.4-2.4 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-lead" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18.5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.8 7.7L6.5 16M13.2 7.7l4.3 8.3M7.7 18h8.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12s3.4-6.3 9.2-6.3S21.2 12 21.2 12s-3.4 6.3-9.2 6.3S2.8 12 2.8 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 7.5v9M17.5 16.5V9a3 3 0 00-3-3h-4M13 3.5L10.5 6 13 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor"/><circle cx="12" cy="13.5" r="1" fill="currentColor"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16.5a8.5 8.5 0 1116 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 16.5l4-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.4 15.4L21 21M8 10.5h5M10.5 8v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<main id="viewport" aria-label="Bộ slide OpenChamber × OpenCode Go">
+  <div id="stage" data-dir="next">
+
+    <!-- ============================================================ 01 COVER -->
+    <section class="slide slide-cover active" id="s1" data-title="OpenChamber × OpenCode Go — $10/tháng">
+      <img class="cover-art" src="assets/chamber-orbits.webp" alt="" aria-hidden="true">
+      <div class="cover-glow" aria-hidden="true"></div>
+
+      <header class="cover-top" data-anim>
+        <div class="brandline">
+          <img src="assets/logo-dark.svg" alt="">
+          <span>OpenChamber</span>
+          <span class="x">×</span>
+          <span class="go-word">OpenCode <b>Go</b></span>
+        </div>
+        <div class="cover-date">THÁNG 12 · 2026</div>
+      </header>
+
+      <div class="cover-copy">
+        <div class="eyebrow-pill" data-anim style="--i:1"><span class="pulse"></span> AI coding workspace · So sánh cùng Claude Code</div>
+        <h1 data-anim style="--i:2">$10 một tháng.<br>Một <span class="hl-lime">control room</span><br>cho cả đội agent.</h1>
+        <p class="cover-sub" data-anim style="--i:4"><b>OpenChamber × OpenCode Go</b> — workspace mã nguồn mở, 29 model trong một gói $10, và góc nhìn thẳng vào Claude Code.</p>
+        <div class="cover-chips" data-anim style="--i:5">
+          <span class="chip"><span class="cdot"></span><b>MIT</b> open source</span>
+          <span class="chip"><span class="cdot" style="--c:var(--coral)"></span><b>29</b> model trả phí · 3 free</span>
+          <span class="chip"><span class="cdot" style="--c:var(--blue)"></span>Desktop · Web · VS Code · Mobile</span>
+        </div>
+      </div>
+
+      <div class="cover-visual" data-anim style="--i:3">
+        <div class="shot-frame">
+          <img src="assets/desktop_light.png" alt="Giao diện OpenChamber Desktop: danh sách session, hội thoại agent, panel context và MCP">
+        </div>
+        <div class="float-card fc-go">
+          <span class="fc-label">OPENCODE GO</span>
+          <div class="fc-price">$10<span>/tháng</span></div>
+          <span class="fc-note">29 model · quota rõ ràng bằng USD</span>
+        </div>
+        <div class="float-card fc-multi"><span class="fc-dot"></span> Multi-run <b>5 model</b> cùng lúc</div>
+      </div>
+
+      <footer class="cover-foot">
+        <span>openchamber.dev</span>
+        <span>opencode.ai/console/go</span>
+        <span class="grow"></span>
+        <span class="hint">Bấm <kbd>→</kbd> để bắt đầu</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 02 THESIS -->
+    <section class="slide" id="s2" data-title="Luận điểm: Claude Code giỏi, nhưng cuộc chơi rộng hơn một model">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--coral)"><span class="dot"></span>01 · Luận điểm</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Claude Code rất giỏi. Nhưng cuộc chơi không dừng ở <span class="t-coral">một model</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Claude Code tối ưu cho <b>chiều sâu</b> trong hệ sinh thái Claude. OpenChamber + OpenCode Go tối ưu cho <b>chiều rộng</b>, <b>đa model</b> và <b>chi phí $10</b>. Hai triết lý khác nhau — và có thể dùng cùng nhau.</p>
+
+      <div class="s-body">
+        <div class="duel">
+          <article class="duel-card claude" data-anim style="--i:3">
+            <div class="dc-top">
+              <span class="tag coral">Claude Code</span>
+              <span class="dc-price">$20<span>/tháng</span></span>
+            </div>
+            <h3>Chiều sâu tối đa, trong một hệ sinh thái đóng.</h3>
+            <ul class="ticks">
+              <li>Agent chính chủ Anthropic, chỉ chạy model Claude: Opus, Sonnet, Haiku, Fable.</li>
+              <li>Harness đầy đặn: hooks, LSP, Bash sandbox, auto mode, cloud sessions, Remote Control.</li>
+              <li>Dùng chung hạn mức với Claude chat; usage không công bố bằng USD.</li>
+            </ul>
+          </article>
+
+          <article class="duel-card oc" data-anim style="--i:4">
+            <div class="dc-top">
+              <span class="tag lime">OpenChamber + Go</span>
+              <span class="dc-price">$10<span>/tháng</span></span>
+            </div>
+            <h3>Chiều rộng, đa model, và bạn giữ quyền kiểm soát.</h3>
+            <ul class="ticks">
+              <li>Workspace mã nguồn mở cho agent OpenCode: Multi-run 5 model, Fusion, Leads, Goals, Preview.</li>
+              <li>29 model trả phí + 3 free trong Go; 200+ provider và model local khi cần.</li>
+              <li>Hạn mức tính bằng USD, ba cửa sổ 5 giờ / tuần / tháng, minh bạch.</li>
+            </ul>
+          </article>
+
+          <div class="duel-or">hoặc dùng cùng nhau</div>
+        </div>
+
+        <div class="stat-strip" data-anim style="--i:5">
+          <div>
+            <span class="st-label">Giá vào cửa mỗi tháng</span>
+            <div class="st-pair"><b>$20</b><i>→</i><b class="lime">$10</b></div>
+            <div class="st-note">Claude Pro so với OpenCode Go; agent OpenChamber $0</div>
+          </div>
+          <div>
+            <span class="st-label">Hệ sinh thái model</span>
+            <div class="st-pair"><b>1</b><i>→</i><b class="lime">200+</b></div>
+            <div class="st-note">Một nhà cung cấp (Claude) so với 200+ provider qua OpenCode</div>
+          </div>
+          <div>
+            <span class="st-label">Giấy phép agent</span>
+            <div class="st-pair"><b>Đóng</b><i>→</i><b class="lime">MIT</b></div>
+            <div class="st-note">Claude Code closed source so với OpenChamber &amp; OpenCode MIT</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: claude.com/pricing · openchamber.dev/blog/opencode-vs-claude-code (18/12/2026) · OpenCode Go docs</span>
+        <span>02 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 03 ARCHITECTURE -->
+    <section class="slide" id="s3" data-title="Kiến trúc: Workspace · Agent runtime · Model subscription">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--blue)"><span class="dot"></span>02 · Kiến trúc</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Một workspace. Ba lớp. <span class="t-lime">Không khoá nhà cung cấp.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">OpenChamber là nơi bạn làm việc. OpenCode là runtime chạy agent. OpenCode Go chỉ là <b>một nguồn model</b> — tuỳ chọn, $10/tháng, không bắt buộc.</p>
+
+      <div class="s-body">
+        <div class="arch-row">
+          <article class="arch-card oc-card" data-anim style="--i:3">
+            <div class="ac-label"><span class="num">01</span> Workspace · MIT</div>
+            <div class="ac-title"><img src="assets/logo-dark.svg" alt="">OpenChamber</div>
+            <p class="ac-desc"><b>Phòng điều khiển</b> cho coding agent: session, agent, review, mobile.</p>
+            <div class="ac-rows">
+              <div class="ac-row"><i>01</i>Bạn ra việc, theo dõi, duyệt kết quả</div>
+              <div class="ac-row"><i>02</i>Multi-run, Leads, Goals, Preview, GitHub</div>
+              <div class="ac-row"><i>03</i>Desktop · Web/PWA · VS Code · iOS/Android</div>
+            </div>
+            <div class="ac-tags"><span>Desktop</span><span>Web</span><span>VS Code</span><span>iOS</span><span>Android</span></div>
+          </article>
+
+          <div class="arch-arrow" aria-hidden="true">
+            <div class="line"></div><span>gọi agent</span>
+          </div>
+
+          <article class="arch-card engine-card" data-anim style="--i:4">
+            <div class="ac-label"><span class="num">02</span> Agent runtime · MIT</div>
+            <div class="ac-title">OpenCode</div>
+            <p class="ac-desc"><b>Bộ máy agent</b> mã nguồn mở: chạy tool, quản lý session, agent, quyền.</p>
+            <div class="ac-rows">
+              <div class="ac-row"><i>01</i>Tools, shell, file edit, web, MCP, skills</div>
+              <div class="ac-row"><i>02</i>Agents, permissions, sessions, SDK</div>
+              <div class="ac-row"><i>03</i>200+ provider qua models.dev + model local</div>
+            </div>
+            <div class="ac-tags"><span>Agents</span><span>Skills</span><span>MCP</span><span>Permissions</span><span>SDK</span></div>
+          </article>
+
+          <div class="arch-arrow" aria-hidden="true">
+            <div class="line"></div><span>gọi model</span>
+          </div>
+
+          <article class="arch-card go-card" data-anim style="--i:5">
+            <div class="ac-label"><span class="num">03</span> Model subscription · tuỳ chọn</div>
+            <div class="ac-title">OpenCode <span class="go">Go</span><span class="price">$10/tháng</span></div>
+            <p class="ac-desc"><b>Gói model trả phí</b> do OpenCode vận hành: 29 model + 3 free, một allowance USD.</p>
+            <div class="ac-rows">
+              <div class="ac-row"><i>01</i>DeepSeek, GLM, Kimi, Qwen, MiniMax, Claude Haiku…</div>
+              <div class="ac-row"><i>02</i>Hạn mức $15–$200 usage / tháng tuỳ model</div>
+              <div class="ac-row"><i>03</i>5 giờ = 20% · tuần = 50% · tháng = 100%</div>
+            </div>
+            <div class="ac-tags"><span>opencode-go/&lt;model&gt;</span><span>Go Plus $40</span><span>Teams $20/người</span></div>
+          </article>
+        </div>
+
+        <div class="arch-providers" data-anim style="--i:6">
+          <div class="ap-title"><b>Không mua Go vẫn dùng được.</b>OpenCode còn cắm được các nguồn model khác:</div>
+          <div class="ap-grid">
+            <div class="ap-item"><b>Claude Agent</b><span>Dùng Claude plan qua Claude Code CLI đã cài</span></div>
+            <div class="ap-item"><b>ChatGPT · Copilot</b><span>Đăng nhập plan sẵn có · Google AI Ultra (pilot)</span></div>
+            <div class="ap-item"><b>Model local</b><span>Ollama · LM Studio · vLLM — không cần tài khoản</span></div>
+            <div class="ap-item"><b>200+ provider</b><span>OpenRouter, Bedrock, Vertex, gateway nội bộ…</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber README · OpenCode docs (providers, Claude Agent) · OpenCode Go docs</span>
+        <span>03 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 04 OPENCHAMBER -->
+    <section class="slide" id="s4" data-title="OpenChamber: phòng điều khiển cho coding agent">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--fg)"><span class="dot"></span>03 · OpenChamber</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+
+      <div class="split-head">
+        <h2 class="s-title" data-anim style="--i:1">Không phải chat wrapper.<br>Là <span style="color:var(--fg)">phòng điều khiển</span>.</h2>
+        <div class="split-lede" data-anim style="--i:2">
+          <p>OpenChamber là workspace mã nguồn mở cho coding agent: nhìn thấy việc gì đang chạy, agent nào đang làm gì, review kết quả và ship — từ máy bàn hay điện thoại.</p>
+          <div class="inline-stats">
+            <span class="chip"><b>13.9k</b> ★ GitHub</span>
+            <span class="chip"><span class="cdot"></span><b>MIT</b></span>
+            <span class="chip"><span class="cdot" style="--c:var(--coral)"></span><b>5</b> bề mặt</span>
+            <span class="chip"><b>v2.11.1</b> · 20/12/2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="s-body">
+        <div class="oc-overview">
+          <div class="oco-left" data-anim style="--i:3">
+            <div class="shot-frame">
+              <img src="assets/desktop_light.png" alt="OpenChamber Desktop: session đang chạy, context, MCP, usage">
+            </div>
+            <div class="oco-caption"><span class="live-dot"></span> OpenChamber Desktop — session, context, usage và MCP trong một màn hình</div>
+          </div>
+
+          <div class="feat-grid">
+            <article class="feat-card" role="button" tabindex="0" data-preview="multirun" aria-label="Xem preview và demo Multi-run &amp; Fusion" data-anim style="--i:4">
+              <div class="feat-num">01 · SONG SONG <span class="feat-go"><span class="fd"></span>▶ Demo</span></div>
+              <h3>Multi-run &amp; Fusion</h3>
+              <p>Giao cùng task cho <b>tối đa 5 model</b>, mỗi model một session/worktree. Chọn cái tốt nhất hoặc trộn phần mạnh nhất.</p>
+            </article>
+            <article class="feat-card" role="button" tabindex="0" data-preview="leads" aria-label="Xem preview và demo Leads &amp; Session Goals" data-anim style="--i:5">
+              <div class="feat-num">02 · TỰ ĐIỀU PHỐI <span class="feat-go"><span class="fd"></span>▶ Demo</span></div>
+              <h3>Leads &amp; Session Goals</h3>
+              <p>Lead giao việc, kiểm tra và quyết định bước tiếp. Goal tự kiểm tra sau mỗi lượt, <b>tiếp tục đến khi xong</b>.</p>
+            </article>
+            <article class="feat-card" role="button" tabindex="0" data-preview="preview" aria-label="Xem preview và demo Preview &amp; Walkthrough" data-anim style="--i:6">
+              <div class="feat-num">03 · REVIEW <span class="feat-go"><span class="fd"></span>▶ Demo</span></div>
+              <h3>Preview &amp; Walkthrough</h3>
+              <p>Mở app cạnh chat, <b>chỉ vào UI</b> để gửi lỗi. Diff lớn được chia thành tour từng bước có giải thích.</p>
+            </article>
+            <article class="feat-card" role="button" tabindex="0" data-preview="github" aria-label="Xem preview và demo GitHub &amp; Remote" data-anim style="--i:7">
+              <div class="feat-num">04 · SHIP MỌI NƠI <span class="feat-go"><span class="fd"></span>▶ Demo</span></div>
+              <h3>GitHub &amp; Remote</h3>
+              <p>Từ issue đến PR, failed checks, merge. QR pairing một lần, <b>Private Relay mã hoá đầu-cuối</b>.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: openchamber.dev &amp; GitHub README (13.9k ★, MIT, v2.11.1) — chốt 22/12/2026</span>
+        <span>04 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 05 MULTI-RUN -->
+    <section class="slide" id="s5" data-title="Multi-run: một task, năm model, năm worktree">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>04 · Tính năng · Multi-run</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Một task. Năm model. <span class="t-lime">Năm worktree.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">Đây là tính năng khiến OpenChamber khác một chat UI thông thường: giao cùng một task cho nhiều model, xem <b>cái gì thực sự được build</b>, rồi chọn hoặc Fusion.</p>
+
+      <div class="s-body">
+        <div class="mr-grid">
+          <div class="mr-board" data-anim style="--i:3">
+            <div class="mr-task">
+              <span class="prompt-ico">▸</span>
+              <div>
+                <b>Fix flaky upload test</b>
+                <span>Uploads fail khi app restart giữa chừng · 1 repo · 5 worktree</span>
+              </div>
+              <div class="task-tags">
+                <span class="tag cream">cùng prompt</span>
+                <span class="tag lime">5 model</span>
+              </div>
+            </div>
+            <div class="mr-connector" aria-hidden="true"></div>
+            <div class="lanes">
+              <div class="lane pick">
+                <div class="lane-model">
+                  <span class="lm-glyph" style="--lc:var(--lime)">DS</span>
+                  <div><b>DeepSeek V4.1 Flash 1214</b><small>opencode-go · $100 usage/tháng · worktree #1</small></div>
+                </div>
+                <div class="lane-diff"><span class="add">+42</span><span class="del">−18</span></div>
+                <div class="lane-status ok">✓ pass · chọn</div>
+              </div>
+              <div class="lane">
+                <div class="lane-model">
+                  <span class="lm-glyph" style="--lc:var(--coral)">GL</span>
+                  <div><b>GLM-5.3</b><small>opencode-go · $200 usage/tháng · worktree #2</small></div>
+                </div>
+                <div class="lane-diff"><span class="add">+51</span><span class="del">−22</span></div>
+                <div class="lane-status ok">✓ pass</div>
+              </div>
+              <div class="lane">
+                <div class="lane-model">
+                  <span class="lm-glyph" style="--lc:var(--blue)">KM</span>
+                  <div><b>Kimi K3.1 Pro</b><small>opencode-go · $60 usage/tháng · worktree #3</small></div>
+                </div>
+                <div class="lane-diff"><span class="add">+37</span><span class="del">−19</span></div>
+                <div class="lane-status ok">✓ pass</div>
+              </div>
+              <div class="lane">
+                <div class="lane-model">
+                  <span class="lm-glyph" style="--lc:var(--amber)">HA</span>
+                  <div><b>Claude Haiku 5.5</b><small>opencode-go · $15 usage/tháng · worktree #4</small></div>
+                </div>
+                <div class="lane-diff"><span class="add">+29</span><span class="del">−14</span></div>
+                <div class="lane-status ok">✓ pass</div>
+              </div>
+              <div class="lane fail">
+                <div class="lane-model">
+                  <span class="lm-glyph" style="--lc:var(--dim)">QW</span>
+                  <div><b>Qwen3.8 Max</b><small>opencode-go · $15 usage/tháng · worktree #5</small></div>
+                </div>
+                <div class="lane-diff"><span style="color:var(--dim)">—</span></div>
+                <div class="lane-status bad">✕ timeout</div>
+              </div>
+            </div>
+            <div class="mr-sim">Minh hoạ cách Multi-run hiển thị · số liệu diff là ví dụ, không phải benchmark</div>
+          </div>
+
+          <aside class="mr-side" data-anim style="--i:4">
+            <div class="fusion-card">
+              <div class="fusion-top">
+                <span class="tag lime">Fusion</span>
+                <span class="mono" style="font-size:10px;color:var(--dim);letter-spacing:.06em">5 RUN → 1 SESSION</span>
+              </div>
+              <div class="fusion-merge" aria-hidden="true">
+                <div class="fusion-src">
+                  <span style="--fc:var(--lime)"></span>
+                  <span style="--fc:var(--coral)"></span>
+                  <span style="--fc:var(--blue)"></span>
+                </div>
+                <div class="fusion-lines">
+                  <svg viewBox="0 0 160 50" preserveAspectRatio="none" fill="none">
+                    <path d="M0 6 C55 6 60 25 160 25" stroke="rgba(201,242,122,.65)" stroke-width="1.3"/>
+                    <path d="M0 25 H160" stroke="rgba(234,150,120,.6)" stroke-width="1.3"/>
+                    <path d="M0 44 C55 44 60 25 160 25" stroke="rgba(157,185,245,.6)" stroke-width="1.3"/>
+                    <circle cx="160" cy="25" r="3" fill="#c9f27a"/>
+                  </svg>
+                </div>
+                <div class="fusion-out"><b>+28 −11</b><small>merged diff</small></div>
+              </div>
+              <h3>Không chỉ chọn một. Có thể trộn.</h3>
+              <p>Fusion lấy <b>phần mạnh nhất</b> từ các run và ghép thành một session mới — giữ ý tưởng tốt của model này, phần fix gọn của model kia.</p>
+              <div class="fusion-diff">
+                <span>Kết quả minh hoạ</span>
+                <span class="fd-add">+28</span><span class="fd-del">−11</span>
+                <span class="fd-files">3 files · 1 session</span>
+              </div>
+            </div>
+            <div class="mr-side-notes">
+              <span class="chip"><span class="cdot"></span>Worktree riêng</span>
+              <span class="chip"><span class="cdot" style="--c:var(--coral)"></span>So sánh diff</span>
+              <span class="chip"><span class="cdot" style="--c:var(--blue)"></span>Nhánh chính sạch</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber README &amp; docs · Multi-run / Fusion · Hạn mức Go theo OpenCode Go models API (22/12/2026)</span>
+        <span>05 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 06 WORKFLOW -->
+    <section class="slide" id="s6" data-title="Từ issue đến pull request trong một workspace">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--blue)"><span class="dot"></span>05 · Tính năng · Ship</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Từ issue đến pull request, <span class="t-lime">không rời workspace</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Giá trị của OpenChamber nằm ở vòng lặp hoàn chỉnh: <b>hiểu việc → giao việc → theo đuổi đến đích → kiểm tra → ship</b>. Không phải chỉ một ô chat.</p>
+
+      <div class="s-body">
+        <div class="flow">
+          <article class="flow-step" data-anim style="--i:3">
+            <div class="fs-top"><span class="fs-num">01</span><span class="fs-glyph"><svg><use href="#i-issue"/></svg></span></div>
+            <h3>Issue / PR</h3>
+            <p>Kéo context từ <b>GitHub hoặc Linear</b> vào session. Agent đọc cả discussion, không chỉ mỗi dòng title.</p>
+            <div class="fs-foot">Context có sẵn</div>
+          </article>
+          <article class="flow-step" data-anim style="--i:4">
+            <div class="fs-top"><span class="fs-num">02</span><span class="fs-glyph"><svg><use href="#i-lead"/></svg></span></div>
+            <h3>Lead</h3>
+            <p>Một <b>lead agent</b> giao việc cho agent khác, kiểm tra kết quả và quyết định bước tiếp theo.</p>
+            <div class="fs-foot">Điều phối nhiều agent</div>
+          </article>
+          <article class="flow-step" data-anim style="--i:5">
+            <div class="fs-top"><span class="fs-num">03</span><span class="fs-glyph"><svg><use href="#i-target"/></svg></span></div>
+            <h3>Session Goal</h3>
+            <p>Đặt đích rõ ràng. OpenChamber kiểm tra sau mỗi lượt và <b>tiếp tục đến khi xong</b>, bị chặn hoặc chạm giới hạn.</p>
+            <div class="fs-foot">Chạy tiếp sau khi đóng app</div>
+          </article>
+          <article class="flow-step highlight" data-anim style="--i:6">
+            <div class="fs-top"><span class="fs-num">04</span><span class="fs-glyph"><svg><use href="#i-eye"/></svg></span></div>
+            <h3>Preview</h3>
+            <p>Mở app cạnh chat. <b>Chỉ vào element</b> để gửi screenshot, styles, vị trí và lỗi browser cho agent.</p>
+            <div class="fs-foot">Không còn “cái này này”</div>
+          </article>
+          <article class="flow-step" data-anim style="--i:7">
+            <div class="fs-top"><span class="fs-num">05</span><span class="fs-glyph"><svg><use href="#i-pr"/></svg></span></div>
+            <h3>Walkthrough → PR</h3>
+            <p>Diff dài thành <b>tour từng bước</b>. Gửi failed checks hoặc review comments cho agent, sửa rồi merge PR.</p>
+            <div class="fs-foot">Review rồi ship</div>
+          </article>
+        </div>
+
+        <div class="flow-extras">
+          <div class="flow-extra" data-anim style="--i:8">
+            <span class="fe-ico" style="--fe:var(--amber)"><svg><use href="#i-calendar"/></svg></span>
+            <div><b>Lên lịch định kỳ</b><span>Chạy một lần, hằng ngày, hằng tuần hoặc cron — dùng chung Session Goals.</span></div>
+          </div>
+          <div class="flow-extra" data-anim style="--i:9">
+            <span class="fe-ico" style="--fe:var(--lime)"><svg><use href="#i-gauge"/></svg></span>
+            <div><b>Usage &amp; chi phí đa nhà cung cấp</b><span>Claude, Codex, Gemini, OpenCode Go, OpenRouter… trong một panel.</span></div>
+          </div>
+          <div class="flow-extra" data-anim style="--i:10">
+            <span class="fe-ico" style="--fe:var(--blue)"><svg><use href="#i-phone"/></svg></span>
+            <div><b>Điện thoại &amp; remote</b><span>QR pairing một lần, Private Relay mã hoá đầu-cuối; LAN/VPN, SSH, tunnel.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber docs — GitHub, Leads, Session Goals, Preview, Walkthrough, Remote, Mobile</span>
+        <span>06 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 07 AGENT TOOLS · SESSION -->
+    <section class="slide" id="s7" data-title="Quản lý session: agent tự mở việc, bạn giữ nhịp">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--blue)"><span class="dot"></span>06 · Agent tools · Session</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Quản lý session: <span class="t-lime">agent tự mở việc</span>, bạn giữ nhịp.</h2>
+      <p class="s-lede" data-anim style="--i:2">Với control tool <b>openchamber</b>, agent tạo, gửi tiếp, fork session và mở worktree riêng ngay từ chat. Mọi session vẫn nằm trong sidebar và đi qua đúng vòng đời làm việc của bạn.</p>
+
+      <div class="s-body">
+        <div class="ses-grid">
+          <div class="ses-app" data-anim style="--i:3">
+            <div class="ses-top">
+              <img src="assets/logo-dark.svg" alt="">
+              <b>OpenChamber</b><span class="st-sep">/</span><span>uploader</span>
+              <span class="st-live">session control</span>
+              <em>auth-review</em>
+            </div>
+            <div class="ses-body">
+              <aside class="ses-side">
+                <div class="ss-label">IN WORK <span>3</span></div>
+                <div class="ss-item active">
+                  <span class="ss-dot run"></span>
+                  <div><b>auth-review</b><small>worktree #1 · đang chạy</small></div>
+                  <span class="ss-time">2m</span>
+                </div>
+                <div class="ss-item">
+                  <span class="ss-dot wait"></span>
+                  <div><b>Follow-up: test login</b><small>chờ bạn trả lời</small></div>
+                </div>
+                <div class="ss-item">
+                  <span class="ss-dot done"></span>
+                  <div><b>Fork: hướng khác</b><small>vừa xong</small></div>
+                </div>
+                <div class="ss-sep"></div>
+                <div class="ss-label">PINNED <span>1</span></div>
+                <div class="ss-item">
+                  <span class="ss-pin"></span>
+                  <div><b>Release checklist</b><small>main · theo dõi PR #482</small></div>
+                </div>
+                <div class="ss-foot">Quyền: Ask every time</div>
+              </aside>
+
+              <div class="ses-main">
+                <div class="ses-bubble">
+                  <span class="sb-who">BẠN</span>
+                  Tạo session <b>review auth flow</b> trên worktree riêng, dùng <b>DeepSeek V4.1 Flash</b>; xong thì báo lại cho tôi.
+                </div>
+
+                <div class="ses-tool">
+                  <div class="st-head"><span class="st-name">openchamber</span><span class="st-action">session.create</span><span class="st-state ok">✓ ok</span></div>
+                  <div class="st-params">
+                    <div><span>project</span><b>uploader</b></div>
+                    <div><span>model</span><b>opencode-go/deepseek-v4.1-flash</b></div>
+                    <div><span>worktree</span><b>feat/auth-review</b></div>
+                  </div>
+                  <div class="st-result"><span class="st-arrow">↳</span> Session <b>auth-review</b> đã vào <b>In work</b> · trạng thái <em>running</em> · sẽ báo lại khi xong</div>
+                </div>
+
+                <div class="ses-tool compact">
+                  <div class="st-head"><span class="st-name">openchamber</span><span class="st-action">session.fork</span><span class="st-state">giữ bản gốc</span></div>
+                  <div class="st-result"><span class="st-arrow">↳</span> Tách nhánh thử nghiệm <b>auth-review / alternative</b> — không làm bẩn session gốc</div>
+                </div>
+
+                <div class="ses-tool compact">
+                  <div class="st-head"><span class="st-name">openchamber</span><span class="st-action">session.list</span><span class="st-state">theo trạng thái</span></div>
+                  <div class="st-result"><span class="st-arrow">↳</span> <b>3 session</b> trong In work · 1 đang chạy · 1 chờ bạn · 1 vừa xong</div>
+                </div>
+
+                <div class="ses-input"><span>Nhắn agent hoặc yêu cầu mở session…</span><kbd>Enter</kbd></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ses-info">
+            <article class="ses-card blue" data-anim style="--i:4">
+              <div class="sic-head"><span class="sic-num">01</span><b>Agent làm được gì?</b></div>
+              <ul class="ses-list">
+                <li><b>Tạo &amp; giao việc:</b> chọn project, model, agent, goal; gửi prompt ngay.</li>
+                <li><b>Gửi tiếp &amp; fork:</b> follow-up cùng session hoặc tách hướng thử nghiệm.</li>
+                <li><b>Worktree riêng:</b> checkout sạch, không đụng nhánh chính; chỉ tạo khi được yêu cầu.</li>
+                <li><b>Session trên máy khác:</b> nếu máy đó bật “Agents can use this machine”.</li>
+              </ul>
+            </article>
+
+            <article class="ses-card lime" data-anim style="--i:5">
+              <div class="sic-head"><span class="sic-num">02</span><b>Sessions in Work — việc chưa xong, một chỗ</b></div>
+              <p>Mỗi session nhận việc tự vào <b>In work</b>; agent tự đặt tên task; subagent, review, fork nằm dưới session cha. Bạn <b>Mark done</b> khi xong — hoặc để Jev gợi ý <i>“This work looks done”</i>.</p>
+            </article>
+
+            <article class="ses-card coral" data-anim style="--i:6">
+              <div class="sic-head"><span class="sic-num">03</span><b>Ranh giới &amp; điều kiện</b></div>
+              <ul class="ses-list">
+                <li><b>Không xoá</b> session/worktree, không chạy lệnh hay URL tuỳ ý — quyền quyết định ở bạn.</li>
+                <li><b>Quyền:</b> Ask every time · Safety net (Jev) · Accept everything — đổi bằng shield trên composer.</li>
+                <li>Cần OpenChamber chạy <b>OpenCode server đi kèm</b>; không có trong VS Code hay OpenCode server remote.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/agent-control-tool · /sessions-in-work · /sidebar · /permissions; OpenChamber agent-tool docs — chốt 22/12/2026</span>
+        <span>07 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 08 AGENT TOOLS · HTML RENDER -->
+    <section class="slide" id="s8" data-title="HTML render: câu trả lời là một trang HTML tương tác">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>07 · Agent tools · HTML render</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1;font-size:54px">HTML render: câu trả lời là <span class="t-lime">một trang HTML tương tác</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Agent gọi <b>openchamber_render</b> để vẽ chart, bảng, diagram, UI mockup hay form ngay trong chat. Bạn trả lời trên page; cần ý kiến đồng nghiệp thì gửi <b>link + PIN</b>.</p>
+
+      <div class="s-body">
+        <div class="hpr-grid">
+          <div class="hpr-left" data-anim style="--i:3">
+            <div class="hpr-window">
+              <div class="hpr-bar">
+                <span class="hb-dots"><i></i><i></i><i></i></span>
+                <b>Agent Page · Chọn layout dashboard</b>
+                <span class="tag lime">HTML · sandboxed iframe</span>
+              </div>
+              <div class="hpr-page">
+                <div class="hpr-page-head">
+                  <div>
+                    <span class="hpr-eyebrow">AGENT PAGE · CÂU HỎI CHO BẠN</span>
+                    <h3>Dashboard nên dùng layout nào?</h3>
+                  </div>
+                  <span class="hpr-wait">Đang chờ bạn trả lời</span>
+                </div>
+
+                <div class="hpr-options">
+                  <div class="hpr-option on">
+                    <div class="hpr-mock side">
+                      <div class="hm-side"><i></i><i></i><i></i></div>
+                      <div class="hm-body"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="hpr-opt-meta">
+                      <div><b>A · Sidebar</b><span>Menu luôn hiện, hợp dashboard nhiều mục</span></div>
+                      <em>86%</em>
+                    </div>
+                  </div>
+                  <div class="hpr-option">
+                    <div class="hpr-mock top">
+                      <div class="hm-top"><i></i><i></i><i></i></div>
+                      <div class="hm-body"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="hpr-opt-meta">
+                      <div><b>B · Top nav</b><span>Gọn hơn, hợp với màn hình nhỏ</span></div>
+                      <em>58%</em>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hpr-answer">
+                  <div class="hpr-note"><span>Ghi chú thêm</span><p>Mình thích A vì menu luôn nhìn thấy khi cuộn…</p></div>
+                  <span class="hpr-send">Gửi lựa chọn <b>↗</b></span>
+                </div>
+
+                <div class="hpr-page-foot">
+                  <span>Trả lời bằng chữ trong chat cũng được</span>
+                  <span>Mở toàn màn hình · Tải về HTML</span>
+                </div>
+              </div>
+            </div>
+            <div class="hpr-toolrow">
+              <span class="ht-name">openchamber_render</span>
+              <span class="ht-arg">render.page · awaitAnswer</span>
+              <span class="ht-state">Page nằm trong frame cô lập — không chạm được file</span>
+            </div>
+          </div>
+
+          <div class="hpr-side">
+            <article class="hpr-mode" data-anim style="--i:4">
+              <div class="hpr-mode-head">
+                <span class="hpr-mode-ico">01</span>
+                <div><b>Hỏi ngay</b><code>awaitAnswer</code></div>
+                <span class="tag lime">CHỜ BẠN</span>
+              </div>
+              <p>Agent chờ bạn chọn trên page. Câu trả lời vào session như một message; gõ chữ trong chat cũng được.</p>
+            </article>
+
+            <article class="hpr-mode" data-anim style="--i:5">
+              <div class="hpr-mode-head">
+                <span class="hpr-mode-ico">02</span>
+                <div><b>Hỏi sau</b><code>answerLater</code></div>
+                <span class="tag blue">KHÔNG CHẶN</span>
+              </div>
+              <p>Agent vẽ page rồi làm tiếp. Page vẫn mở sau khi hết lượt hoặc khởi động lại app; bạn trả lời thì agent chạy tiếp.</p>
+            </article>
+
+            <article class="hpr-mode share" data-anim style="--i:6">
+              <div class="hpr-mode-head">
+                <span class="hpr-mode-ico">03</span>
+                <div><b>Chia sẻ cho đồng nghiệp</b><code>share</code></div>
+                <span class="tag coral">LINK + PIN</span>
+              </div>
+              <p>Mỗi người một link + PIN, trả lời một lần, tối đa <b>2 ngày làm việc</b>. Người nhận không cần OpenChamber; câu trả lời được mã hoá và quay về session.</p>
+            </article>
+
+            <div class="hpr-caveat" data-anim style="--i:7">
+              <div><span>Dùng khi</span><p>Mockup UI · biểu đồ test · form quyết định · biểu quyết nhóm.</p></div>
+              <div><span>Lưu ý</span><p>Cần OpenChamber server · <b>không có trong VS Code</b> · tắt tại Settings → General → OpenChamber Tools → “Charts and mockups”.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/agent-pages · /agent-control-tool; OpenChamber agent-tool docs — chốt 22/12/2026</span>
+        <span>08 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 09 AGENT TOOLS · SECRET CARDS -->
+    <section class="slide" id="s9" data-title="Secret cards: đưa key cho agent, không dán vào chat">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--coral)"><span class="dot"></span>08 · Agent tools · Secret cards</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1;font-size:54px">Secret cards: đưa key cho agent, <span class="t-coral">không dán vào chat</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Agent gọi <b>openchamber_secret</b> để xin secret qua card riêng, chạy lệnh với secret trong biến môi trường hoặc xoá secret đã lưu. <b>Giá trị không bao giờ đi qua model.</b></p>
+
+      <div class="s-body">
+        <div class="sct-grid">
+          <div class="sct-left">
+            <article class="sct-action" data-anim style="--i:3">
+              <div class="sa-head">
+                <span class="sa-num">01</span>
+                <div><h3>secret.request</h3><p>Agent hỏi secret qua card</p></div>
+                <span class="tag coral">CARD</span>
+              </div>
+              <div class="sa-cols">
+                <div><span class="sa-k">Card hỏi</span><p><b>label</b>, <b>reason</b>, <b>placeholder</b> — bạn nhập trực tiếp trên card, không gõ vào chat.</p></div>
+                <div><span class="sa-k">Đường đi</span><p>Chat → server → <b>file riêng tư</b>. Tool call chỉ nhận <code>{status, file}</code>.</p></div>
+              </div>
+            </article>
+
+            <article class="sct-action" data-anim style="--i:4">
+              <div class="sa-head">
+                <span class="sa-num">02</span>
+                <div><h3>secret.run</h3><p>Dùng secret mà không lộ giá trị</p></div>
+                <span class="tag lime">RUN</span>
+              </div>
+              <div class="sa-code">
+                <span class="sa-prompt">$</span>
+                <span><span class="sa-env">OPENAI_API_KEY</span>=<span class="sa-mask">••••••</span> <span class="sa-cmd">python scripts/upload.py</span></span>
+                <span class="sa-comment"># env name do bạn duyệt</span>
+              </div>
+              <div class="sa-cols">
+                <div><span class="sa-k">Quyền</span><p>Shell rule của OpenCode vẫn áp dụng; card hiện đúng command line trước khi chạy.</p></div>
+                <div><span class="sa-k">Output</span><p>Giá trị bị che thành <code>[secret:NAME]</code>; call chỉ trả exit code + output đã che.</p></div>
+              </div>
+            </article>
+
+            <article class="sct-action" data-anim style="--i:5">
+              <div class="sa-head">
+                <span class="sa-num">03</span>
+                <div><h3>secret.forget</h3><p>Xoá secret khi xong việc</p></div>
+                <span class="tag">FORGET</span>
+              </div>
+              <div class="sa-cols">
+                <div><span class="sa-k">Quên secret</span><p>Xoá secret đã lưu khỏi phiên; <code>saved: true</code> hỏi xác nhận trên card.</p></div>
+                <div><span class="sa-k">Không đọc ngược</span><p>Model không bao giờ thấy giá trị; chỉ biết secret đã được dùng hay chưa.</p></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="sct-right">
+            <div class="sct-card" data-anim style="--i:4">
+              <div class="sct-card-bar">
+                <span class="sct-dots">•••</span>
+                <b>Secret card · openchamber_secret</b>
+                <span class="sct-lock">PRIVATE</span>
+              </div>
+              <div class="sct-card-body">
+                <div class="sct-field-label">OPENAI_API_KEY <span>secret.request</span></div>
+                <div class="sct-reason">Để chạy <code>scripts/upload.py</code> trên staging</div>
+                <div class="sct-input"><span class="sct-dots-val">••••••••••••••••••</span><span class="sct-eye">đã ẩn</span></div>
+                <div class="sct-options">
+                  <span class="sct-check">✓</span>
+                  <span>Cho phép dùng trong phiên này</span>
+                  <span class="sct-options-right">Không hiện lại trong chat</span>
+                </div>
+                <div class="sct-btns">
+                  <span class="sct-btn-primary">Gửi an toàn</span>
+                  <span class="sct-btn-ghost">Từ chối</span>
+                  <span class="sct-return">→ trả về đường dẫn file</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sct-inv" data-anim style="--i:5">
+              <div class="sct-inv-head"><span>Security invariants</span><span>3 điều luôn đúng</span></div>
+              <ul>
+                <li><b>Không đi qua model.</b> Giá trị không nằm trong tool call, không vào lịch sử chat, không ở metadata.</li>
+                <li><b>Quyền shell vẫn có hiệu lực.</b> Lệnh của <code>secret.run</code> phải qua permission như mọi lệnh khác.</li>
+                <li><b>Server giữ, không phải model.</b> Secret ghi vào file riêng tư; call chỉ trả <code>{status, file}</code>.</li>
+              </ul>
+            </div>
+
+            <div class="sct-caveat" data-anim style="--i:6">
+              <b>Mặc định bật</b> · cần OpenChamber server · tắt trong Settings → General → OpenChamber Tools · không có trong VS Code.
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/agent-control-tool · OpenChamber agent-tool docs (openchamber_secret) — chốt 22/12/2026</span>
+        <span>09 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 10 WORKFLOWS -->
+    <section class="slide" id="s10" data-title="Workflows: một script, cả đội agent chạy nền">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--blue)"><span class="dot"></span>09 · Workflows · openchamber_workflow</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Workflows: một script, <span class="t-lime">cả đội agent chạy nền</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Workflow là script điều phối nhiều agent — chạy song song hoặc theo phase, truyền kết quả qua lại, dừng hỏi bạn khi cần và báo lại khi xong. Dành cho việc có <b>nhiều phần giống nhau</b>, không phải một feature nhỏ.</p>
+
+      <div class="s-body">
+        <div class="wf-grid">
+          <div class="wf-left">
+            <div class="wf-panel" data-anim style="--i:3">
+              <div class="wf-bar">
+                <span class="wf-dots"><i></i><i></i><i></i></span>
+                <b>Workflows</b><span class="wf-sep">/</span><span>review-branch</span>
+                <span class="wf-live">Workflow running</span>
+                <span class="wf-elapsed">2m 14s</span>
+              </div>
+              <div class="wf-head">
+                <div>
+                  <span class="wf-eyebrow">Plan đã duyệt · 2 phase · 5 agent</span>
+                  <h3>Review mọi file thay đổi trên branch</h3>
+                </div>
+              </div>
+              <div class="wf-flow">
+                <div class="wf-phase">
+                  <div class="wf-phase-head"><span>PHASE 01</span><b>Review</b><em>4 agent · song song</em></div>
+                  <div class="wf-agents">
+                    <div class="wf-agent done">
+                      <span class="wa-dot"></span>
+                      <div><b>src/auth.ts</b><small>deepseek-v4.1-flash · diff + test</small></div>
+                      <em>2 findings</em>
+                    </div>
+                    <div class="wf-agent done">
+                      <span class="wa-dot"></span>
+                      <div><b>src/upload.ts</b><small>deepseek-v4.1-flash · diff + test</small></div>
+                      <em>1 finding</em>
+                    </div>
+                    <div class="wf-agent done">
+                      <span class="wa-dot"></span>
+                      <div><b>src/sync.ts</b><small>deepseek-v4.1-flash · diff + test</small></div>
+                      <em>0 finding</em>
+                    </div>
+                    <div class="wf-agent done">
+                      <span class="wa-dot"></span>
+                      <div><b>test/upload.test.ts</b><small>deepseek-v4.1-flash · diff + test</small></div>
+                      <em>1 finding</em>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wf-arrow" aria-hidden="true">→</div>
+
+                <div class="wf-phase">
+                  <div class="wf-phase-head"><span>PHASE 02</span><b>Synthesize</b><em>1 agent</em></div>
+                  <div class="wf-agents">
+                    <div class="wf-agent run">
+                      <span class="wa-dot"></span>
+                      <div><b>Rank &amp; report</b><small>glm-5.3 · tổng hợp</small></div>
+                      <em>running…</em>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wf-arrow" aria-hidden="true">→</div>
+
+                <div class="wf-report">
+                  <span class="wf-eyebrow">Report · gửi lại session</span>
+                  <b>3 bugs<br>1 high</b>
+                  <small>Kèm file, mức độ ưu tiên và đề xuất fix.</small>
+                  <div class="wf-report-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <div class="wf-panel-foot">
+                <div class="wf-progress">
+                  <span>Tiến độ</span>
+                  <div class="wf-progress-bar"><i style="width:72%"></i></div>
+                  <b>4/5 agent</b>
+                </div>
+                <div class="wf-tabs"><span class="on">Progress</span><span>Result</span><span>Script</span></div>
+              </div>
+            </div>
+
+            <div class="wf-code" data-anim style="--i:4">
+              <div class="wf-code-bar"><span>review-branch.js</span><span>Workflow script · rút gọn</span></div>
+<pre><span class="c-key">phase</span>(<span class="c-str">'Review'</span>)
+<span class="c-key">const</span> reviews = <span class="c-key">await</span> parallel(files.map(f =&gt;
+  () =&gt; agent(<span class="c-str">`Review ${f} for bugs`</span>, { model: <span class="c-str">'opencode-go/deepseek-v4.1-flash'</span> })
+))
+<span class="c-key">phase</span>(<span class="c-str">'Synthesize'</span>)
+<span class="c-key">return</span> agent(<span class="c-str">`Rank these findings:\n${reviews.join('\n')}`</span>, { model: <span class="c-str">'opencode-go/glm-5.3'</span> })</pre>
+            </div>
+          </div>
+
+          <div class="wf-info">
+            <article class="wf-card blue" data-anim style="--i:5">
+              <div class="sic-head"><span class="sic-num">01</span><b>Script là bản thiết kế</b></div>
+              <ul class="wf-list">
+                <li><code>phase()</code> chia giai đoạn; <code>parallel()</code> chạy nhiều agent cùng lúc, <code>pipeline()</code> nối bước.</li>
+                <li>Mỗi phase chỉ định model: model rẻ đọc / kiểm tra, model mạnh cho phán đoán và viết.</li>
+                <li><code>step()</code> giữ kết quả qua restart hay Resume; <code>ask()</code> dừng chờ bạn chọn.</li>
+              </ul>
+            </article>
+
+            <article class="wf-card lime" data-anim style="--i:6">
+              <div class="sic-head"><span class="sic-num">02</span><b>Duyệt plan &amp; model trước khi chạy</b></div>
+              <ul class="wf-list">
+                <li>Agent đề xuất plan + model từng phase; card trong chat có <b>Run workflow</b> / <b>Don't run</b>.</li>
+                <li><code>Start runs without my approval</code>: No · For leads · Always — chỉ bỏ click, không bỏ giới hạn.</li>
+                <li><b>Stop / Resume</b> giữ câu trả lời của agent đã xong; báo cáo cuối gửi lại session.</li>
+              </ul>
+            </article>
+
+            <article class="wf-card coral" data-anim style="--i:7">
+              <div class="sic-head"><span class="sic-num">03</span><b>Giới hạn &amp; phạm vi</b></div>
+              <ul class="wf-list">
+                <li>Tối đa <b>8 agent</b> chạy cùng lúc, <b>200 agent</b>/lần chạy; agent trong workflow không mở workflow lồng nhau.</li>
+                <li>Bật <b>Workflow tool</b> (mặc định tắt); cần OpenChamber server — không có trong VS Code hay server remote.</li>
+                <li>Lưu ở <code>.openchamber/workflows/</code>, commit được; thêm trigger cron, PR event hoặc webhook.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/workflows · OpenChamber agent-tool docs (openchamber_workflow) — chốt 22/12/2026</span>
+        <span>10 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 11 SCHEDULED TASKS -->
+    <section class="slide" id="s11" data-title="Scheduled tasks: hẹn giờ để agent tự chạy">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>10 · Scheduled tasks · openchamber_schedule</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Scheduled tasks: <span class="t-lime">hẹn giờ</span> để agent tự chạy.</h2>
+      <p class="s-lede" data-anim style="--i:2">Một task gửi prompt vào session mới theo lịch — daily, weekly, one-time hoặc cron. Thêm <b>Run only if</b> để chỉ chạy khi có việc, và <b>Run as goal</b> để agent theo đuổi đến khi xong.</p>
+
+      <div class="s-body">
+        <div class="sch-grid">
+          <div class="sch-left">
+            <div class="sch-app" data-anim style="--i:3">
+              <div class="sch-top">
+                <img src="assets/logo-dark.svg" alt="">
+                <b>OpenChamber</b><span class="sch-sep">/</span><span>uploader</span>
+                <span class="sch-top-pill">Scheduled tasks</span>
+                <em>3 task · 2 đang bật</em>
+              </div>
+              <div class="sch-body">
+                <aside class="sch-list">
+                  <div class="sch-list-head"><span>TASKS</span><span>+ New</span></div>
+                  <div class="sch-item active">
+                    <span class="si-dot on"></span>
+                    <div><b>Morning digest</b><small>0 9 * * 1-5 · 09:00</small></div>
+                    <em>ON</em>
+                  </div>
+                  <div class="sch-item">
+                    <span class="si-dot on"></span>
+                    <div><b>Nightly flaky tests</b><small>daily · 23:30</small></div>
+                    <em>ON</em>
+                  </div>
+                  <div class="sch-item">
+                    <span class="si-dot"></span>
+                    <div><b>Release checklist</b><small>once · 30/12 · 10:00</small></div>
+                    <em>OFF</em>
+                  </div>
+                  <div class="sch-next">
+                    <span>Lần chạy tới</span>
+                    <b>Th 2 · 09:00</b>
+                    <small>Asia/Ho_Chi_Minh</small>
+                  </div>
+                </aside>
+
+                <div class="sch-detail">
+                  <div class="sch-d-head">
+                    <div>
+                      <span class="sch-eyebrow">Task · đang bật</span>
+                      <h3>Morning digest</h3>
+                    </div>
+                    <span class="sch-toggle" aria-hidden="true"><i></i></span>
+                  </div>
+                  <div class="sch-field-row">
+                    <div class="sch-field"><span>Lịch</span><b>Cron · 0 9 * * 1-5</b></div>
+                    <div class="sch-field"><span>Giờ</span><b>09:00 · T2–T6</b></div>
+                  </div>
+                  <div class="sch-prompt">
+                    <span>Prompt</span>
+                    <p>Tóm tắt các commit từ hôm qua, liệt kê rủi ro và test còn thiếu. Gửi digest ngắn gọn.</p>
+                  </div>
+                  <div class="sch-opts">
+                    <div class="sch-opt"><span class="so-check on">✓</span><div><b>Run as goal</b><small>theo đuổi đến khi xong</small></div></div>
+                    <div class="sch-opt"><span class="so-check"></span><div><b>Skip if unchanged</b><small>bỏ qua nếu output không đổi</small></div></div>
+                  </div>
+                  <div class="sch-if"><span>Run only if</span><code>git log --since=yesterday --oneline | head -5</code></div>
+                  <div class="sch-d-foot">
+                    <div class="sch-last"><span class="sl-dot"></span>Lần trước: <b>Thành công</b> · 2m 14s · <em>mở session ↗</em></div>
+                    <div class="sch-btns"><span class="sch-btn-ghost">Run now</span><span class="sch-btn-primary">Save</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sch-week" data-anim style="--i:4">
+              <div class="sch-week-title"><span>Tuần này</span><b>09:00 mỗi ngày làm việc</b></div>
+              <div class="sch-days">
+                <div class="sch-day on"><span>T2</span><i></i><small>09:00</small></div>
+                <div class="sch-day on"><span>T3</span><i></i><small>09:00</small></div>
+                <div class="sch-day on"><span>T4</span><i></i><small>09:00</small></div>
+                <div class="sch-day on"><span>T5</span><i></i><small>09:00</small></div>
+                <div class="sch-day on"><span>T6</span><i></i><small>09:00</small></div>
+                <div class="sch-day off"><span>T7</span><i></i><small>nghỉ</small></div>
+                <div class="sch-day off"><span>CN</span><i></i><small>nghỉ</small></div>
+              </div>
+              <div class="sch-legend">
+                <span><i class="lg on"></i> có lịch</span>
+                <span><i class="lg skip"></i> chỉ chạy khi có commit mới</span>
+                <span><i class="lg off"></i> không chạy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sch-info">
+            <article class="sch-card blue" data-anim style="--i:5">
+              <div class="sic-head"><span class="sic-num">01</span><b>Bốn kiểu lịch, một prompt</b></div>
+              <ul class="sch-list-ul">
+                <li><b>Daily</b> (một hoặc nhiều giờ), <b>weekly</b> (thứ + giờ), <b>one-time</b> (ngày giờ), <b>cron</b> tuỳ ý.</li>
+                <li>Prompt là câu lệnh thường hoặc slash command như <code>/review</code>; chọn provider, model, agent.</li>
+                <li><b>Run as goal</b>: agent theo đuổi prompt đến khi xong thay vì dừng sau một reply.</li>
+              </ul>
+            </article>
+
+            <article class="sch-card lime" data-anim style="--i:6">
+              <div class="sic-head"><span class="sic-num">02</span><b>Run only if — chỉ chạy khi có việc</b></div>
+              <ul class="sch-list-ul">
+                <li>Shell command chạy trước mỗi lần, trong project folder; <b>exit 0 + output</b> → chạy và nối output vào prompt.</li>
+                <li>Không có output hoặc <b>exit 1</b> → <b>Skipped</b>, không tạo session. Lỗi khác hoặc quá 60 giây → failed.</li>
+                <li>Tuỳ chọn <b>Skip if the output hasn’t changed</b>: chỉ chạy lại khi kết quả kiểm tra thay đổi.</li>
+              </ul>
+            </article>
+
+            <article class="sch-card coral" data-anim style="--i:7">
+              <div class="sic-head"><span class="sic-num">03</span><b>Loops trong repo &amp; agent tự quản lý</b></div>
+              <ul class="sch-list-ul">
+                <li><b>Loops</b> = task dạng markdown: <code>.agents/loops/*.md</code> (project) hoặc <code>~/.agents/loops/*.md</code> (user) — cron, model, check, enabled; commit được và mặc định tắt.</li>
+                <li><code>openchamber_schedule</code> cho agent tạo, sửa, chạy, pause hoặc xoá task; <b>Run now</b> để thử ngay.</li>
+                <li>Chỉ fire khi OpenChamber server đang chạy; cần server đi kèm — không có trong VS Code hay server remote.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/scheduled-tasks · /agent-control-tool · OpenChamber agent-tool docs — chốt 22/12/2026</span>
+        <span>11 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 12 USE CASES -->
+    <section class="slide" id="s12" data-title="Use cases: 6 việc hằng ngày nên giao cho OpenChamber">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>11 · Use cases · Việc hằng ngày</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">6 việc hằng ngày nên giao cho <span class="t-lime">OpenChamber</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Không chỉ để viết code. Đây là những việc lặp đi lặp lại <b>mỗi ngày, mỗi PR hay mỗi sprint</b> — nơi OpenChamber tiết kiệm thời gian rõ nhất.</p>
+
+      <div class="s-body">
+        <div class="uc-grid">
+          <article class="uc-card" data-anim style="--i:3">
+            <div class="uc-head"><span class="uc-num">01</span><span class="uc-cadence">Mỗi issue</span><span class="uc-when">Bug triage</span></div>
+            <h3>Từ issue → fix → PR</h3>
+            <span class="uc-stack"><b>DÙNG</b> Issue/PR context · Session Goal · Preview · GitHub</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Đọc issue #482, tái hiện lỗi upload khi restart, viết test fail trước rồi sửa và mở PR. Chỉ hỏi tôi khi cần đổi API.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> session tự đi tới khi test pass và có PR để bạn review.</span></div>
+          </article>
+
+          <article class="uc-card" data-anim style="--i:4">
+            <div class="uc-head"><span class="uc-num">02</span><span class="uc-cadence">Mỗi PR</span><span class="uc-when">Code review</span></div>
+            <h3>Review PR nhiều file</h3>
+            <span class="uc-stack"><b>DÙNG</b> Workflow · parallel() · ask() · Agent Page</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Review mọi file thay đổi trên PR này: mỗi file một agent, tổng hợp findings theo mức độ. Dừng hỏi tôi trước khi sửa.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> không bỏ sót file; findings có thứ tự ưu tiên, gửi link cho reviewer xem được.</span></div>
+          </article>
+
+          <article class="uc-card" data-anim style="--i:5">
+            <div class="uc-head"><span class="uc-num">03</span><span class="uc-cadence">Khi CI đỏ</span><span class="uc-when">Flaky test</span></div>
+            <h3>Săn flaky test</h3>
+            <span class="uc-stack"><b>DÙNG</b> Multi-run · Worktree riêng · Session Goal</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Chạy test suite 3 lần để tìm test flaky. Giao 2 model thử fix song song trên worktree riêng, so sánh diff rồi chọn bản tốt nhất.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> biết test nào flaky và có phương án fix đã kiểm chứng.</span></div>
+          </article>
+
+          <article class="uc-card" data-anim style="--i:6">
+            <div class="uc-head"><span class="uc-num">04</span><span class="uc-cadence">Mỗi sprint</span><span class="uc-when">Nâng cấp</span></div>
+            <h3>Nâng dependency / migration</h3>
+            <span class="uc-stack"><b>DÙNG</b> Workflow · Worktree · Lead / Goals</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Nâng framework lên major mới: chia theo module, mỗi module một agent trong worktree riêng, chạy test từng phần rồi tổng hợp breaking changes.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> thay đổi gọn theo module, dễ review và rollback.</span></div>
+          </article>
+
+          <article class="uc-card" data-anim style="--i:7">
+            <div class="uc-head"><span class="uc-num">05</span><span class="uc-cadence">Hằng ngày</span><span class="uc-when">Việc lặp</span></div>
+            <h3>Daily digest &amp; việc lặp</h3>
+            <span class="uc-stack"><b>DÙNG</b> Scheduled tasks · Run only if · Run as goal</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Mỗi ngày làm việc 09:00, tóm tắt commit và issue mới, rủi ro và test còn thiếu. Chỉ chạy khi có thay đổi.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> không tốn quota ngày không có việc; digest đến đúng giờ.</span></div>
+          </article>
+
+          <article class="uc-card" data-anim style="--i:8">
+            <div class="uc-head"><span class="uc-num">06</span><span class="uc-cadence">Khi cần quyết định</span><span class="uc-when">Prototype</span></div>
+            <h3>Chọn phương án &amp; prototype UI</h3>
+            <span class="uc-stack"><b>DÙNG</b> Multi-run / Fusion · Preview · Agent Page · Share</span>
+            <div class="uc-prompt"><span>PROMPT</span><p>“Vẽ 2 phương án layout dashboard A/B, mockup + so sánh ưu/nhược, rồi gửi link cho 2 đồng nghiệp bình chọn trước khi code.”</p></div>
+            <div class="uc-out"><span><b>Kết quả:</b> có phương án để quyết định, không mất nửa ngày họp.</span></div>
+          </article>
+        </div>
+
+        <div class="uc-rule" data-anim style="--i:9">
+          <span class="uc-rule-k">Chọn nhanh</span>
+          <span><b>1 việc rõ ràng</b> → Session</span><i>·</i>
+          <span><b>Cần so sánh phương án</b> → Multi-run / Fusion</span><i>·</i>
+          <span><b>Nhiều phần giống nhau</b> → Workflow</span><i>·</i>
+          <span><b>Việc lặp theo lịch</b> → Scheduled task</span>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Gợi ý kịch bản từ các tính năng slide 04–11 · Prompt ví dụ, kết quả tuỳ repo và model — chốt 22/12/2026</span>
+        <span>12 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 13 GO ECONOMICS -->
+    <section class="slide" id="s13" data-title="OpenCode Go $10: từ $15 đến $200 usage mỗi tháng">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>12 · OpenCode Go · $10</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">$10 mua bao nhiêu? <span class="t-lime">Từ $15 đến $200 usage.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">Go không bán “số request”. Nó bán <b>hạn mức USD</b> theo giá token của từng model, và mọi model trả phí dùng chung một allowance.</p>
+
+      <div class="s-body">
+        <div class="go-grid">
+          <article class="price-card" data-anim style="--i:3">
+            <div class="price-top">
+              <span class="tag lime"><span class="cdot" style="width:6px;height:6px;border-radius:50%;background:currentColor"></span> OpenCode Go</span>
+              <span class="mono" style="font-size:10px;color:var(--dim);letter-spacing:.08em">GÓI $10 / THÁNG</span>
+            </div>
+            <div class="price-big">$10<small>/tháng</small></div>
+            <p class="price-claim">= <span>$15–$200</span> usage at list price, tuỳ model.</p>
+            <p class="price-sub">29 model trả phí + 3 model miễn phí. 11/29 model cho bạn $60–$200 usage; 18 model còn lại $15–$30.</p>
+            <div class="price-split">
+              <div class="price-cell"><b>×1.5 – ×20</b><span>Giá trị usage nhận được so với $10 bỏ ra</span></div>
+              <div class="price-cell"><b>$9/tháng</b><span>Khi trả trước 12 tháng ($108)</span></div>
+            </div>
+            <div class="plan-ladder">
+              <div class="plan-pill on"><b>GO</b><span>$10 · tháng</span></div>
+              <div class="plan-pill"><b>GO PLUS</b><span>$40 · 2×–4× hạn mức</span></div>
+              <div class="plan-pill"><b>TEAMS</b><span>$20 / người</span></div>
+            </div>
+            <div class="price-foot"><b>Không bắt buộc.</b> OpenCode và OpenChamber miễn phí; Go chỉ là gói model tiện và rẻ nhất nếu bạn dùng nhiều.</div>
+          </article>
+
+          <div class="tiers-wrap" data-anim style="--i:4">
+            <div class="tiers-head">
+              <b>Hạn mức tháng trên gói Go · theo từng model</b>
+              <span>29 model trả phí · 22/12/2026</span>
+            </div>
+            <div class="tiers">
+              <div class="tier-row">
+                <div class="tier-usage">$200</div>
+                <div class="tier-track"><div class="tier-fill" style="width:100%"></div></div>
+                <div class="tier-info"><b>1 model · ×20</b><span>GLM-5.3</span></div>
+              </div>
+              <div class="tier-row">
+                <div class="tier-usage">$100</div>
+                <div class="tier-track"><div class="tier-fill" style="width:50%"></div></div>
+                <div class="tier-info"><b>2 model · ×10</b><span>DeepSeek V4.1 Flash 1214 · Hy4 flash</span></div>
+              </div>
+              <div class="tier-row">
+                <div class="tier-usage">$60</div>
+                <div class="tier-track"><div class="tier-fill" style="width:30%"></div></div>
+                <div class="tier-info"><b>8 model · ×6</b><span>GLM-5.3-Flash · Kimi K3.1 Pro · MiniMax M3 +5</span></div>
+              </div>
+              <div class="tier-row">
+                <div class="tier-usage">$30</div>
+                <div class="tier-track"><div class="tier-fill" style="width:15%"></div></div>
+                <div class="tier-info"><b>1 model · ×3</b><span>Qwen3.8 Flash</span></div>
+              </div>
+              <div class="tier-row">
+                <div class="tier-usage">$20</div>
+                <div class="tier-track"><div class="tier-fill" style="width:10%"></div></div>
+                <div class="tier-info"><b>4 model · ×2</b><span>MiniMax M3.1 Flash · DeepSeek Fast · GLM Fast +1</span></div>
+              </div>
+              <div class="tier-row">
+                <div class="tier-usage">$15</div>
+                <div class="tier-track"><div class="tier-fill" style="width:7.5%"></div></div>
+                <div class="tier-info"><b>13 model · ×1.5</b><span>Claude Haiku 5.5 · Kimi K3 · GPT-6 Luna +10</span></div>
+              </div>
+            </div>
+            <div class="tiers-foot"><span style="color:var(--lime)">●</span> Usage quy đổi theo giá token từng model · hạn mức và danh sách model có thể thay đổi</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenCode Go models API (opencode.ai/inference/go/v1/models) &amp; docs — chốt 22/12/2026; giá chưa gồm thuế</span>
+        <span>13 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 14 QUOTA -->
+    <section class="slide" id="s14" data-title="Cơ chế quota: 5 giờ · tuần · tháng">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>13 · Cơ chế quota</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Không phải “không giới hạn”. <span class="t-lime">Là ba cửa sổ rõ ràng.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">Mọi model trả phí dùng chung một allowance. Ba lớp kiểm soát giúp Go bán được giá $10 mà vẫn giữ được chất lượng dịch vụ.</p>
+
+      <div class="s-body">
+        <div class="quota-grid">
+          <div class="quota-left">
+            <div class="windows">
+              <article class="win-card" data-anim style="--i:3">
+                <div class="win-name">5 giờ<small>Cửa sổ cuộn</small></div>
+                <div class="win-mid">
+                  <div class="win-pct"><span>20% hạn mức tháng</span><b>= 1/5 allowance</b></div>
+                  <div class="win-bar"><i style="width:20%"></i></div>
+                  <div class="win-desc">Bắt đầu từ lần dùng allowance đầu tiên và kéo dài 5 giờ.</div>
+                </div>
+                <div class="win-big">20%</div>
+              </article>
+              <article class="win-card" data-anim style="--i:4">
+                <div class="win-name">Tuần<small>Reset cố định</small></div>
+                <div class="win-mid">
+                  <div class="win-pct"><span>50% hạn mức tháng</span><b>= 1/2 allowance</b></div>
+                  <div class="win-bar"><i style="width:50%"></i></div>
+                  <div class="win-desc">Reset vào thứ Hai, 00:00 UTC. Một tuần = 2,5 lần cửa sổ 5 giờ đầy.</div>
+                </div>
+                <div class="win-big">50%</div>
+              </article>
+              <article class="win-card w3" data-anim style="--i:5">
+                <div class="win-name">Tháng<small>Theo chu kỳ</small></div>
+                <div class="win-mid">
+                  <div class="win-pct"><span>100% hạn mức tháng</span><b>= toàn bộ allowance</b></div>
+                  <div class="win-bar"><i style="width:100%"></i></div>
+                  <div class="win-desc">Reset khi bắt đầu chu kỳ mới. Hạn mức tính riêng theo từng model.</div>
+                </div>
+                <div class="win-big">100%</div>
+              </article>
+            </div>
+            <div class="quota-note" data-anim style="--i:6">
+              <span class="qn-ico">i</span>
+              <div><b>Đổi model không mở thêm quota.</b> Tất cả model trả phí rút chung một allowance; hạn mức tháng chỉ là “nếu bạn dùng riêng model đó”.</div>
+            </div>
+          </div>
+
+          <aside class="example-card" data-anim style="--i:4">
+            <div class="ex-head">
+              <b>Ví dụ thực tế</b>
+              <span class="tag lime">DeepSeek V4.1 Flash 1214</span>
+            </div>
+            <div class="ex-model">
+              <h3>Hạn mức tháng</h3>
+              <div class="ex-total">$100<small>/tháng</small></div>
+            </div>
+            <div class="ex-rows">
+              <div class="ex-row">
+                <span class="er-label">5 giờ</span>
+                <div class="er-track"><i style="width:20%"></i></div>
+                <span class="er-val">$20</span>
+              </div>
+              <div class="ex-row">
+                <span class="er-label">Tuần</span>
+                <div class="er-track"><i style="width:50%"></i></div>
+                <span class="er-val">$50</span>
+              </div>
+              <div class="ex-row">
+                <span class="er-label">Tháng</span>
+                <div class="er-track"><i style="width:100%"></i></div>
+                <span class="er-val">$100</span>
+              </div>
+            </div>
+            <div class="ex-callout">↳ 5 giờ × 2,5 = hạn mức tuần · tuần × 2 = hạn mức tháng</div>
+            <div class="ex-limit-title">Khi chạm trần, làm gì?</div>
+            <div class="ex-options">
+              <div class="ex-opt"><i>01</i><span><b>Chuyển sang model miễn phí</b> — tiếp tục làm việc, không tốn thêm.</span></div>
+              <div class="ex-opt"><i>02</i><span><b>Bật Use balance</b> — trả theo token từ credit cho đến khi quota hồi.</span></div>
+              <div class="ex-opt"><i>03</i><span><b>Nâng Go Plus $40</b> — hạn mức 2×–4×, hợp nếu chạm tuần quá thường xuyên.</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenCode Go docs — Usage limits, Usage beyond limits; models API (22/12/2026)</span>
+        <span>14 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 15 COMPARISON -->
+    <section class="slide" id="s15" data-title="So sánh trực tiếp: OpenChamber + Go và Claude Code">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--coral)"><span class="dot"></span>14 · So sánh</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">OpenChamber + Go <span class="t-muted">vs</span> Claude Code</h2>
+      <p class="s-lede" data-anim style="--i:2">Hai triết lý khác nhau, không phải bản sao của nhau. Số liệu chốt ngày <b>22/12/2026</b>, giá USD chưa gồm thuế.</p>
+
+      <div class="s-body">
+        <div class="cmp-card" data-anim style="--i:3">
+          <table class="cmp-table">
+            <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+            <thead>
+              <tr>
+                <th><span class="tag" style="border-color:transparent;background:transparent;padding-left:0;color:var(--dim)">Tiêu chí</span></th>
+                <th class="oc-col">
+                  <div class="th-wrap"><span class="tag lime">OpenChamber + OpenCode Go</span><span class="th-price">từ $10/tháng</span></div>
+                </th>
+                <th class="cl-col">
+                  <div class="th-wrap"><span class="tag coral">Claude Code</span><span class="th-price">từ $20/tháng</span></div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="crit">Bản chất</td>
+                <td class="oc-cell">Workspace mã nguồn mở + agent OpenCode</td>
+                <td class="cl-cell">Agent chính chủ của Anthropic</td>
+              </tr>
+              <tr>
+                <td class="crit">Giấy phép</td>
+                <td class="oc-cell"><span class="hl">MIT</span> — OpenChamber &amp; OpenCode</td>
+                <td class="cl-cell">Đóng (closed source)</td>
+              </tr>
+              <tr>
+                <td class="crit">Model</td>
+                <td class="oc-cell"><b>29 model trả phí + 3 free</b> trong Go; 200+ provider + model local</td>
+                <td class="cl-cell">Chỉ Claude: Opus, Sonnet, Haiku, Fable</td>
+              </tr>
+              <tr>
+                <td class="crit">Giá vào cửa</td>
+                <td class="oc-cell"><b>$10/tháng</b>; agent $0; trả 12 tháng còn $9/tháng</td>
+                <td class="cl-cell">Pro <b>$20/tháng</b> ($17 nếu trả năm); Max $100; Ultra $200</td>
+              </tr>
+              <tr>
+                <td class="crit">Cách tính usage</td>
+                <td class="oc-cell"><span class="hl">USD minh bạch</span>: 5h 20% · tuần 50% · tháng 100% hạn mức</td>
+                <td class="cl-cell">Không công bố; 5h + tuần; dùng chung Claude chat &amp; Claude Code</td>
+              </tr>
+              <tr>
+                <td class="crit">Bề mặt</td>
+                <td class="oc-cell">Desktop · Web/PWA · VS Code · iOS/Android · CLI</td>
+                <td class="cl-cell">CLI · desktop · IDE · cloud · Remote Control</td>
+              </tr>
+              <tr>
+                <td class="crit">Vũ khí riêng</td>
+                <td class="oc-cell"><b>Multi-run 5 model, Fusion, Leads, Goals, Preview, GitHub</b></td>
+                <td class="cl-cell"><b>Hooks 35 event, LSP plugin, Bash sandbox, auto mode, cloud sessions</b></td>
+              </tr>
+              <tr>
+                <td class="crit">Kết hợp</td>
+                <td class="oc-cell">Dùng Claude plan qua <b>Claude Agent</b> (Claude Code CLI)</td>
+                <td class="cl-cell">Dùng model Go qua gateway (ngoài hỗ trợ chính thức của Anthropic)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-foot" data-anim style="--i:4">
+          <span class="cf-badge">Đọc kỹ</span>
+          <span><b>Claude Code nhỉnh hơn về harness:</b> hooks, LSP, sandbox Bash, auto mode, cloud sessions. OpenCode 2 không chạy LSP và không có Bash sandbox. Ngược lại, Go không có Opus/Sonnet — chỉ Claude Haiku 5.5.</span>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber blog “OpenCode vs Claude Code” (18/12/2026) · claude.com/pricing · OpenCode Go docs · models API — chốt 22/12/2026</span>
+        <span>15 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 16 CHOOSE -->
+    <section class="slide" id="s16" data-title="Chọn theo công việc — và combo thực dụng nhất">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>15 · Lựa chọn</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Không cần chọn phe. <span class="t-muted">Chọn theo công việc.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">Câu hỏi đúng không phải “cái nào tốt hơn”, mà là <b>“việc gì nên giao cho ai”</b>. Câu trả lời thực dụng nhất với nhiều đội ngũ là dùng cả hai.</p>
+
+      <div class="s-body">
+        <div class="choose-grid">
+          <article class="choose-card cl" data-anim style="--i:3">
+            <div class="cc-head">
+              <span class="cc-name coral">Claude Code</span>
+              <span class="tag coral">CHỌN KHI</span>
+            </div>
+            <h3>Bạn cần chiều sâu tối đa, trong hệ sinh thái Claude.</h3>
+            <ul class="ticks">
+              <li>Bài toán khó, cần Opus / Sonnet / Fable ở mức tốt nhất.</li>
+              <li>Cần hooks, LSP, Bash sandbox, auto mode, cloud sessions, Remote Control.</li>
+              <li>Đã trả Claude Pro / Max / Ultra và muốn dùng trọn gói.</li>
+            </ul>
+            <div class="cc-trade"><b>Đánh đổi</b><span>Đóng, chỉ model Claude, usage không minh bạch bằng USD, giá vào cửa gấp đôi.</span></div>
+          </article>
+
+          <article class="choose-card oc" data-anim style="--i:4">
+            <div class="cc-head">
+              <span class="cc-name lime">OpenChamber + Go</span>
+              <span class="tag lime">CHỌN KHI</span>
+            </div>
+            <h3>Bạn cần nhiều model, nhiều agent song song, ngân sách $10.</h3>
+            <ul class="ticks">
+              <li>Muốn thử 2–5 model cho cùng task, so sánh diff, chọn hoặc Fusion.</li>
+              <li>Cần kiểm soát chi phí bằng USD và làm việc từ nhiều thiết bị.</li>
+              <li>Thích open source, tự host, hoặc cần model local / provider khác.</li>
+            </ul>
+            <div class="cc-trade"><b>Đánh đổi</b><span>Go không có Opus / Sonnet; dễ chạm trần tuần nếu làm nặng liên tục; harness ít tính năng hơn Claude Code.</span></div>
+          </article>
+        </div>
+
+        <div class="combo-band" data-anim style="--i:5">
+          <div class="combo-left">
+            <div class="cb-kicker"><span class="c-dot"></span> Combo thực dụng · nếu bạn đã có Claude plan</div>
+            <h3><span class="c-cl">Claude</span> lo plan &amp; việc khó. <span class="c-oc">OpenChamber + Go</span> lo thực thi, thử nghiệm &amp; review.</h3>
+            <p>Cắm Claude Code vào OpenChamber qua <b>Claude Agent</b>, rồi dùng Multi-run với các model Go cho task thực thi. Kiểm tra điều khoản Anthropic nếu triển khai trong tổ chức.</p>
+          </div>
+          <div class="combo-formula">
+            <div class="cf-row">
+              <div class="cf-chip cl"><b>Claude Code</b><span>plan · Opus/Sonnet</span></div>
+              <span class="cf-op">+</span>
+              <div class="cf-chip oc"><b>OpenChamber</b><span>điều phối · review</span></div>
+              <span class="cf-op">+</span>
+              <div class="cf-chip oc"><b>OpenCode Go</b><span>execution · đa model</span></div>
+            </div>
+            <div class="cf-result">= <b>Ship nhanh hơn, không khoá nhà cung cấp, vẫn có “phanh” chất lượng khi cần.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber blog (18/12/2026) · Claude pricing · OpenCode Go docs · Claude Agent docs — chốt 22/12/2026</span>
+        <span>16 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 17 GET STARTED -->
+    <section class="slide" id="s17" data-title="Bắt đầu trong 10 phút">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>16 · Bắt đầu</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Từ $0 đến session đầu tiên <span class="t-lime">trong 10 phút</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">Không cần cài OpenCode riêng nếu dùng bản desktop. Không cần Go nếu muốn thử trước. Đây là đường ngắn nhất để bắt đầu.</p>
+
+      <div class="s-body">
+        <div class="steps">
+          <article class="step-card" data-anim style="--i:3">
+            <div class="step-top"><span class="step-num">01</span><span class="step-time">≈ 3 phút</span></div>
+            <h3>Cài OpenChamber</h3>
+            <p>Tải bản desktop cho macOS / Windows / Linux tại <b>openchamber.dev/download</b>. OpenCode được đóng gói sẵn.</p>
+            <pre class="code-block"><span class="c-dim"># hoặc chạy CLI / server (Node.js 24.14+)</span>
+<span class="c-lime">openchamber</span> --ui-password be-creative-here</pre>
+            <ul class="step-list">
+              <li>Script cài CLI và hướng dẫn Docker nằm trong <b>README</b> của dự án.</li>
+              <li>Mặc định chỉ nghe <b>localhost</b>; dùng <b>--lan</b> cẩn thận và luôn đặt UI password.</li>
+            </ul>
+            <div class="step-note"><i>i</i><span>Bản VS Code dùng OpenCode CLI bạn đã cài. iOS qua TestFlight; Android qua APK canary.</span></div>
+          </article>
+
+          <article class="step-card" data-anim style="--i:4">
+            <div class="step-top"><span class="step-num">02</span><span class="step-time">≈ 3 phút</span></div>
+            <h3>Bật OpenCode Go $10</h3>
+            <p>Vào <b>OpenCode Console → Go subscription → chọn Go</b>. Sau đó kết nối trong OpenCode:</p>
+            <pre class="code-block"><span class="c-lime">/connect</span>  <span class="c-dim">→ chọn OpenCode → đăng nhập</span>
+<span class="c-lime">/models</span>   <span class="c-dim">→ opencode-go/deepseek-v4.1-flash</span></pre>
+            <ul class="step-list">
+              <li>DeepSeek V4.1 Flash 1214 cần bật <b>Global</b> trong Settings › Privacy.</li>
+              <li>Không bắt buộc Go: chọn model free, Claude Agent, ChatGPT/Copilot hoặc Ollama local.</li>
+            </ul>
+            <div class="step-note"><i>i</i><span>Go Plus $40 nếu cần thêm hạn mức; trả 12 tháng còn <b>$9/tháng</b>.</span></div>
+          </article>
+
+          <article class="step-card" data-anim style="--i:5">
+            <div class="step-top"><span class="step-num">03</span><span class="step-time">≈ 4 phút</span></div>
+            <h3>Thử cách làm mới</h3>
+            <p>Mở project → giao một task thật, vừa sức:</p>
+            <ul class="step-list">
+              <li>Bật <b>Multi-run</b> với 2 model: DeepSeek V4.1 Flash + GLM-5.3.</li>
+              <li>So sánh diff, chọn kết quả tốt nhất hoặc thử <b>Fusion</b>.</li>
+              <li>Đặt <b>Session Goal</b> cho việc dài hơi; xem usage trong panel.</li>
+            </ul>
+            <pre class="code-block"><span class="c-dim"># gợi ý cấu hình model mặc định</span>
+<span class="c-blue">"model"</span>: <span class="c-lime">"opencode-go/deepseek-v4.1-flash"</span></pre>
+            <div class="step-note"><i>i</i><span>Bắt đầu nhỏ: <b>1 task · 2 model · 1 tuần</b>. Đừng thử cả công ty trong một buổi chiều.</span></div>
+          </article>
+        </div>
+
+        <div class="tip-bar" data-anim style="--i:6">
+          <span class="tb-ico"></span>
+          <span><b>Mẹo demo ấn tượng:</b> chạy cùng một bug fix bằng DeepSeek V4.1 Flash và GLM-5.3 trong Multi-run, mở Preview để chỉ lỗi UI, rồi để Fusion ghép bản sửa. Người xem sẽ thấy ngay khác biệt so với một ô chat đơn lẻ.</span>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenChamber README (Quick start) · OpenCode Go docs · docs.openchamber.dev/install</span>
+        <span>17 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 18 CAVEATS -->
+    <section class="slide" id="s18" data-title="Điểm mạnh thật, giới hạn cũng thật">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>17 · Lưu ý</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Điểm mạnh thật. <span class="t-coral">Giới hạn cũng thật.</span></h2>
+      <p class="s-lede" data-anim style="--i:2">Một đề xuất nghiêm túc phải nói cả rủi ro. Bốn điều cần thống nhất trước khi đưa OpenChamber + Go vào guồng làm việc.</p>
+
+      <div class="s-body">
+        <div class="warn-grid">
+          <article class="warn-card" data-anim style="--i:3">
+            <div class="warn-top"><span class="warn-label">Quota</span><span class="warn-index">01</span></div>
+            <h3>Không phải “unlimited”.</h3>
+            <p>5 giờ = 20% và tuần = 50% hạn mức tháng. Bật Use balance / Extra Usage thì <b>có thể phát sinh thêm tiền</b> — theo dõi usage trong Console hoặc panel của OpenChamber. Làm nặng liên tục sẽ chạm trần tuần trước khi chạm trần tháng.</p>
+          </article>
+          <article class="warn-card" data-anim style="--i:4">
+            <div class="warn-top"><span class="warn-label">Bảo mật</span><span class="warn-index">02</span></div>
+            <h3>Bảo mật là việc của bạn.</h3>
+            <p>OpenCode mặc định khá thoáng — <b>chỉ hỏi khi đọc file .env</b>. Hãy thêm permission rules, cập nhật bản mới (≥ 2.2.6), đặt UI password khi mở mạng và ưu tiên localhost / Private Relay thay vì public server.</p>
+          </article>
+          <article class="warn-card" data-anim style="--i:5">
+            <div class="warn-top"><span class="warn-label">Dữ liệu</span><span class="warn-index">03</span></div>
+            <h3>Chính sách dữ liệu không đồng nhất.</h3>
+            <p><b>23/29 model trả phí có ZDR</b> (0 ngày). 6 model lưu 30 ngày: Grok, GPT-5.6/6 Luna, Claude Haiku 5.5, Gemini 4 Argon, Muse Ember. DeepSeek cần bật Global; thoả thuận ZDR của DeepSeek gia hạn theo tháng. Model free có điều khoản riêng.</p>
+          </article>
+          <article class="warn-card" data-anim style="--i:6">
+            <div class="warn-top"><span class="warn-label">Harness</span><span class="warn-index">04</span></div>
+            <h3>Vẫn có khoảng trống so với Claude Code.</h3>
+            <p>Go <b>không có Opus / Sonnet</b> — chỉ Claude Haiku 5.5. OpenCode 2 không chạy LSP, không có Bash sandbox. Dùng Claude Agent trong tổ chức? Đọc kỹ điều khoản Anthropic trước khi triển khai.</p>
+          </article>
+        </div>
+
+        <div class="warn-ticker" data-anim style="--i:7">
+          <span class="wt-tag">Lưu ý thời điểm</span>
+          <span>Giá, danh sách model và hạn mức thay đổi thường xuyên. Mọi số liệu trong deck được chốt ngày <b style="color:#dedacd;font-weight:500">22/12/2026</b> từ tài liệu công bố của OpenCode, OpenChamber, Anthropic và models API.</span>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenCode Go docs &amp; models API · OpenChamber blog (18/12/2026) · OpenCode permissions docs · Anthropic legal</span>
+        <span>18 / 19</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 19 CLOSING -->
+    <section class="slide slide-end" id="s19" data-title="Kết luận: $10 mua một cách làm việc khác">
+      <img class="cover-art" src="assets/chamber-layers.webp" alt="" aria-hidden="true">
+
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>Kết luận</div>
+        <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+      </header>
+
+      <div class="end-copy">
+        <h2 data-anim style="--i:1"><span class="e-dim">$10 không mua được Claude.</span><br>Nhưng nó mua được <span class="e-lime">một cách làm việc khác.</span></h2>
+      </div>
+
+      <div class="takeaways">
+        <article class="takeaway" data-anim style="--i:2">
+          <div class="tk-num">01 <span>OPENCHAMBER</span></div>
+          <h3>Một control room, không phải một ô chat.</h3>
+          <p>Nhiều agent, nhiều model, nhiều worktree, nhiều thiết bị — tất cả trong một workspace MIT.</p>
+        </article>
+        <article class="takeaway" data-anim style="--i:3">
+          <div class="tk-num">02 <span>OPENCODE GO · $10</span></div>
+          <h3>Cửa vào rẻ nhất để thử đa model.</h3>
+          <p>29 model trả phí, <b>$15–$200 usage</b> mỗi tháng, quota minh bạch bằng USD. Không bắt buộc, không khoá.</p>
+        </article>
+        <article class="takeaway" data-anim style="--i:4">
+          <div class="tk-num">03 <span>CLAUDE CODE</span></div>
+          <h3>Vẫn là chuẩn mực cho chiều sâu.</h3>
+          <p>Dùng Claude cho plan và việc khó, OpenChamber + Go cho thực thi và review. <b>Combo là câu trả lời thực dụng.</b></p>
+        </article>
+      </div>
+
+      <div class="end-cta" data-anim style="--i:5">
+        <div class="cta-line">Thử một task. Hai model. <span>Một tuần.</span></div>
+        <div class="end-links">
+          <a class="end-link" href="https://openchamber.dev" target="_blank" rel="noopener">openchamber.dev <span class="lk-arrow">↗</span></a>
+          <a class="end-link" href="https://opencode.ai/console/go" target="_blank" rel="noopener">opencode.ai/console/go <span class="lk-arrow">↗</span></a>
+          <a class="end-link" href="https://docs.openchamber.dev" target="_blank" rel="noopener">docs.openchamber.dev <span class="lk-arrow">↗</span></a>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: OpenCode Go docs &amp; models API (22/12/2026) · openchamber.dev &amp; GitHub README · OpenChamber blog (18/12/2026) · claude.com/pricing</span>
+        <span>19 / 19</span>
+      </footer>
+    </section>
+
+  </div>
+</main>
+
+<!-- ================================================================ PREZI MAP -->
+<div class="map-mode" id="mapMode" role="dialog" aria-label="Prezi map" aria-hidden="true">
+  <div class="map-world" id="mapWorld">
+    <svg class="map-route" id="mapRoute" width="9000" height="5200" viewBox="0 0 9000 5200" aria-hidden="true"></svg>
+    <div id="mapClusters"></div>
+    <div id="mapSlides"></div>
+  </div>
+  <div class="map-hud">
+    <div class="map-hud-info">
+      <span class="map-badge">Prezi map</span>
+      <span id="mapStatus">Toàn cảnh · bấm một slide để bay tới</span>
+    </div>
+    <div class="map-hud-btns">
+      <button id="mapFit" type="button">Toàn cảnh <kbd>0</kbd></button>
+      <button id="mapExit" type="button">Thoát <kbd>Esc</kbd></button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ CHROME -->
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<nav class="chrome" id="chrome" aria-label="Điều khiển slide">
+  <button id="btnPrev" type="button" aria-label="Slide trước" title="Slide trước (←)"><svg><use href="#i-left"/></svg></button>
+  <span class="counter" id="counter"><b>01</b> / 19</span>
+  <button id="btnNext" type="button" aria-label="Slide sau" title="Slide sau (→)"><svg><use href="#i-right"/></svg></button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="btnOverview" type="button" aria-label="Tổng quan slide" title="Tổng quan (O)"><svg><use href="#i-grid"/></svg></button>
+  <button id="btnNotes" type="button" aria-label="Ghi chú người nói" title="Ghi chú người nói (N)"><svg><use href="#i-note"/></svg></button>
+  <button id="btnHelp" type="button" aria-label="Phím tắt" title="Phím tắt (?)"><svg><use href="#i-help"/></svg></button>
+  <button id="btnMap" type="button" aria-label="Prezi map" title="Prezi map (M)"><svg><use href="#i-zoom"/></svg></button>
+  <button id="btnTheme" type="button" aria-label="Đổi theme" title="Đổi theme (T)"><svg><use href="#i-theme"/></svg><span id="themeLabel">Obsidian</span></button>
+  <button id="btnFull" type="button" aria-label="Toàn màn hình" title="Toàn màn hình (F)"><svg><use href="#i-expand"/></svg></button>
+</nav>
+
+<!-- overview overlay -->
+<div class="overlay" id="overview" role="dialog" aria-modal="true" aria-labelledby="overviewTitle" aria-hidden="true">
+  <div class="ov-head">
+    <h2 id="overviewTitle">Tổng quan slide <span>19 slide · bấm để chuyển</span></h2>
+    <button class="ov-close" id="ovClose" type="button" aria-label="Đóng tổng quan"><svg width="15" height="15"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<!-- speaker notes -->
+<aside class="notes-panel" id="notesPanel" aria-live="polite" aria-label="Ghi chú người nói">
+  <div class="np-head"><b>Ghi chú người nói</b><span id="npMeta">01 / 19 · 1 phút</span></div>
+  <h3 id="npTitle"></h3>
+  <ul id="npList"></ul>
+</aside>
+
+<!-- demo runbook (slides 07–09) -->
+<aside class="demo-panel" id="demoPanel" aria-live="polite" aria-label="Demo runbook">
+  <div class="dp-head">
+    <div class="dp-title"><span class="dp-badge">▶ DEMO RUNBOOK</span><span id="dpMeta"></span></div>
+    <div class="dp-actions">
+      <button class="dp-btn" id="dpCopy" type="button">Copy prompt</button>
+      <button class="dp-x" id="dpClose" type="button" aria-label="Đóng demo runbook"><svg width="13" height="13"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="dp-grid">
+    <div class="dp-col dp-setup">
+      <h4>Chuẩn bị</h4>
+      <ul id="dpSetup"></ul>
+    </div>
+    <div class="dp-col dp-main">
+      <h4>Prompt mẫu <span>dán vào chat OpenChamber</span></h4>
+      <div class="dp-prompt" id="dpPrompt"></div>
+      <h4 class="dp-expected-h">Diễn ra</h4>
+      <ol id="dpExpected"></ol>
+    </div>
+    <div class="dp-col dp-extra">
+      <h4>Biến thể / nâng cao</h4>
+      <div class="dp-variants" id="dpVariants"></div>
+      <h4>Nếu trục trặc</h4>
+      <ul id="dpFallback"></ul>
+    </div>
+  </div>
+</aside>
+
+<!-- help popover -->
+<div class="help-pop" id="helpPop" role="dialog" aria-label="Phím tắt">
+  <h4>Phím tắt</h4>
+  <div class="help-row"><span>Slide tiếp / trước</span><span><kbd>→</kbd> <kbd>←</kbd> <kbd>Space</kbd></span></div>
+  <div class="help-row"><span>Slide đầu / cuối</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+  <div class="help-row"><span>Tổng quan slide</span><span><kbd>O</kbd></span></div>
+  <div class="help-row"><span>Prezi map (bay / zoom)</span><span><kbd>M</kbd></span></div>
+  <div class="help-row"><span>Ghi chú người nói</span><span><kbd>N</kbd></span></div>
+  <div class="help-row"><span>Demo runbook (slide 07–11)</span><span><kbd>D</kbd></span></div>
+  <div class="help-row"><span>Đổi theme (Obsidian → Paper → Cobalt)</span><span><kbd>T</kbd></span></div>
+  <div class="help-row"><span>Toàn màn hình</span><span><kbd>F</kbd></span></div>
+  <div class="help-row"><span>Đóng lớp phủ</span><span><kbd>Esc</kbd></span></div>
+</div>
+
+<!-- ================================================================ FEATURE PREVIEW -->
+<div class="fx-modal" id="fxModal" role="dialog" aria-modal="true" aria-labelledby="fxTitle" aria-hidden="true">
+  <div class="fx-backdrop" data-fx-close></div>
+  <div class="fx-panel">
+    <header class="fx-head">
+      <div class="fx-head-copy">
+        <span class="fx-kicker"><i></i><span id="fxKicker">Feature preview</span></span>
+        <h3 id="fxTitle">Multi-run &amp; Fusion</h3>
+        <p class="fx-sub" id="fxSub"></p>
+      </div>
+      <div class="fx-head-actions">
+        <button class="fx-btn primary" id="fxGo" type="button">Mở slide chi tiết →</button>
+        <button class="fx-x" type="button" data-fx-close aria-label="Đóng preview"><svg width="14" height="14"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div class="fx-tabs" id="fxTabs" role="tablist" aria-label="Chọn tính năng xem demo"></div>
+    <div class="fx-body">
+      <div class="fx-demo-wrap">
+        <div class="fx-demo-bar"><b>▶ Live preview · bấm trực tiếp trong demo</b><span id="fxHint">Iframe cô lập · không chạm file</span></div>
+        <iframe id="fxFrame" title="Demo tương tác của tính năng" sandbox="allow-scripts"></iframe>
+      </div>
+      <aside class="fx-info">
+        <span class="fx-info-k">Tính năng này gồm</span>
+        <div class="fx-chips" id="fxChips"></div>
+        <p id="fxDesc"></p>
+        <ul class="fx-points" id="fxPoints"></ul>
+        <div class="fx-try" id="fxTry"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ DEMO TEMPLATES -->
+<template id="fx-tpl-multirun">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+.k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#c9f27a;text-transform:uppercase}
+h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
+.st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.task{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(243,238,228,.04);margin-bottom:8px}
+.task .p{width:22px;height:22px;border-radius:7px;background:#c9f27a;color:#10140a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
+.task div{min-width:0;line-height:1.25}
+.task b{display:block;font-size:12px;font-weight:650}
+.task small{display:block;font-size:9.5px;color:#8f8c80}
+.task button{margin-left:auto;appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 10.5px "Manrope",sans-serif;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.task button:disabled{opacity:.45;cursor:default}
+.lanes{display:grid;gap:4px}
+.lane{display:grid;grid-template-columns:7px 1fr 88px 64px;align-items:center;gap:8px;min-height:34px;padding:4px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.025);transition:border-color .25s,background .25s}
+.lane .d{width:6px;height:6px;border-radius:50%;background:#55564b}
+.lane.run .d{background:#9db9f5;animation:pl 1.1s ease-out infinite}
+.lane.pass .d{background:#c9f27a}.lane.fail .d{background:#ea9678}
+.lane.pass,.lane.fail{background:rgba(255,255,255,.035)}
+.lane.pick{border-color:rgba(201,242,122,.5);background:rgba(201,242,122,.09)}
+.lane.fuse{border-color:rgba(157,185,245,.45);background:rgba(157,185,245,.08)}
+.lane b{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane small{display:block;font:500 7.8px/1.2 ui-monospace,monospace;color:#85857a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .s{justify-self:end;font:500 8px/1 ui-monospace,monospace;letter-spacing:.03em;color:#757569;white-space:nowrap}
+.lane.run .s{color:#9db9f5}.lane.pass .s{color:#c9f27a}.lane.fail .s{color:#ea9678}
+.lane .df{justify-self:end;font:500 9px/1 ui-monospace,monospace;white-space:nowrap;opacity:0;transition:opacity .25s}
+.lane.pass .df,.lane.fail .df{opacity:1}
+.df .a{color:#c9f27a}.df .r{color:#ea9678}.df .x{color:#757569}
+.foot{display:flex;align-items:center;gap:8px;margin-top:9px;min-height:30px}
+.note{flex:1;min-width:0;font-size:10.5px;line-height:1.35;color:#a5a294}
+.note b{color:#ece8dc;font-weight:600}
+.acts{display:flex;gap:5px;flex:0 0 auto}
+.acts button{appearance:none;border:1px solid rgba(243,238,228,.16);border-radius:8px;background:rgba(255,255,255,.04);color:#d8d4c7;font:600 9px "Manrope",sans-serif;padding:6px 8px;cursor:pointer;white-space:nowrap}
+.acts button:hover:not(:disabled){border-color:#c9f27a;color:#c9f27a}
+.acts button:disabled{opacity:.35;cursor:default}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
+@media(max-width:520px){.lane{grid-template-columns:7px 1fr 72px 56px}.lane small{display:none}}
+</style></head><body>
+<div class="h"><div><span class="k">Multi-run · 5 model · 5 worktree</span><h4>Fix flaky upload test</h4></div><span class="st" id="st">Sẵn sàng</span></div>
+<div class="task"><span class="p">▸</span><div><b>Cùng một prompt</b><small>1 repo · 5 worktree · nhánh chính không bị trộn</small></div><button id="run" type="button">▶ Chạy 5 model</button></div>
+<div class="lanes" id="lanes">
+  <div class="lane"><span class="d"></span><div><b>DeepSeek V4.1 Flash 1214</b><small>opencode-go · $100 usage/tháng · worktree #1</small></div><span class="s">chờ</span><span class="df"></span></div>
+  <div class="lane"><span class="d"></span><div><b>GLM-5.3</b><small>opencode-go · $200 usage/tháng · worktree #2</small></div><span class="s">chờ</span><span class="df"></span></div>
+  <div class="lane"><span class="d"></span><div><b>Kimi K3.1 Pro</b><small>opencode-go · $60 usage/tháng · worktree #3</small></div><span class="s">chờ</span><span class="df"></span></div>
+  <div class="lane"><span class="d"></span><div><b>Claude Haiku 5.5</b><small>opencode-go · $15 usage/tháng · worktree #4</small></div><span class="s">chờ</span><span class="df"></span></div>
+  <div class="lane"><span class="d"></span><div><b>Qwen3.8 Max</b><small>opencode-go · $15 usage/tháng · worktree #5</small></div><span class="s">chờ</span><span class="df"></span></div>
+</div>
+<div class="foot"><span class="note" id="note">Bấm <b>“Chạy 5 model”</b> để xem 5 agent làm song song.</span><div class="acts"><button id="pick" type="button" disabled>Chọn bản tốt nhất</button><button id="fuse" type="button" disabled>Fusion 4 bản pass</button></div></div>
+<script>
+(() => {
+  const lanes=[...document.querySelectorAll('.lane')], runBtn=document.getElementById('run'), pickBtn=document.getElementById('pick'), fuseBtn=document.getElementById('fuse'), note=document.getElementById('note'), st=document.getElementById('st');
+  const data=[{s:'✓ pass',df:'<span class="a">+42</span> <span class="r">−18</span>',t:600},{s:'✓ pass',df:'<span class="a">+51</span> <span class="r">−22</span>',t:850},{s:'✓ pass',df:'<span class="a">+37</span> <span class="r">−19</span>',t:1100},{s:'✓ pass',df:'<span class="a">+29</span> <span class="r">−14</span>',t:1300},{s:'✕ timeout',df:'<span class="x">—</span>',t:1550}];
+  let timers=[], finished=false;
+  function reset(){ timers.forEach(clearTimeout); timers=[]; finished=false; pickBtn.disabled=true; fuseBtn.disabled=true; pickBtn.textContent='Chọn bản tốt nhất'; fuseBtn.textContent='Fusion 4 bản pass'; runBtn.disabled=false; runBtn.textContent='▶ Chạy 5 model'; st.textContent='Sẵn sàng'; note.innerHTML='Bấm <b>“Chạy 5 model”</b> để xem 5 agent làm song song.'; lanes.forEach(l=>{ l.className='lane'; l.querySelector('.s').textContent='chờ'; l.querySelector('.df').innerHTML=''; }); }
+  function done(i){ const l=lanes[i], d=data[i]; l.className='lane '+(i===4?'fail':'pass'); l.querySelector('.s').textContent=d.s; l.querySelector('.df').innerHTML=d.df; if(i===4) finish(); }
+  function finish(){ finished=true; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; st.textContent='Hoàn tất · 4/5 pass'; note.innerHTML='4/5 model pass. <b>Chọn bản tốt nhất</b> hoặc để <b>Fusion</b> trộn phần mạnh nhất.'; pickBtn.disabled=false; fuseBtn.disabled=false; }
+  runBtn.onclick=()=>{ reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; lanes.forEach((l,i)=>{ l.className='lane run'; l.querySelector('.s').textContent='đang chạy…'; timers.push(setTimeout(()=>done(i), data[i].t)); }); };
+  pickBtn.onclick=()=>{ if(!finished) return; lanes.forEach(l=>l.classList.remove('pick','fuse')); lanes[0].classList.add('pick'); pickBtn.textContent='✓ Đã chọn DeepSeek'; pickBtn.disabled=true; note.innerHTML='Đã chọn <b>DeepSeek V4.1 Flash</b> · +42 −18 · nhánh chính vẫn sạch, 4 worktree còn lại bỏ được.'; };
+  fuseBtn.onclick=()=>{ if(!finished) return; lanes.forEach((l,i)=>{ l.classList.remove('pick'); if(i<4) l.classList.add('fuse'); }); fuseBtn.textContent='✓ Đã Fusion'; fuseBtn.disabled=true; pickBtn.disabled=true; st.textContent='Fusion xong'; note.innerHTML='Fusion trộn 4 bản pass thành <b>1 session mới: +28 −11 · 3 files</b>. Giữ nguyên bản gốc nếu muốn.'; };
+  reset();
+})();
+</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</template>
+
+<template id="fx-tpl-leads">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(234,150,120,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#ea9678;text-transform:uppercase}
+h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
+.st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.goal{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid rgba(201,242,122,.22);border-radius:11px;background:rgba(201,242,122,.07);margin-bottom:7px}
+.goal .gk{flex:0 0 auto;font:500 8px/1 ui-monospace,monospace;letter-spacing:.1em;color:#c9f27a}
+.gitems{display:flex;gap:6px;flex-wrap:wrap;font-size:10px;color:#b9b5a8}
+.gitems span{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;border:1px solid rgba(243,238,228,.1);background:rgba(0,0,0,.18);white-space:nowrap}
+.gitems span.ok{color:#c9f27a;border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.08)}
+.gitems span.bad{color:#ea9678;border-color:rgba(234,150,120,.32);background:rgba(234,150,120,.08)}
+.lead{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:9px;padding:8px 10px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(255,255,255,.03);margin-bottom:6px;transition:border-color .25s,background .25s}
+.lead.run{border-color:rgba(157,185,245,.42);background:rgba(157,185,245,.08)}
+.lead.done{border-color:rgba(201,242,122,.38);background:rgba(201,242,122,.07)}
+.dot{width:7px;height:7px;border-radius:50%;background:#55564b}
+.lead.run .dot,.sub.run .dot{background:#9db9f5;animation:pl 1.1s ease-out infinite}
+.lead.done .dot,.sub.done .dot{background:#c9f27a}.sub.fail .dot{background:#ea9678}
+.lead b,.sub b{display:block;font-size:11.5px;font-weight:600;line-height:1.25}
+.lead small,.sub small{display:block;font-size:9.3px;color:#8f8c80;margin-top:1px;line-height:1.25}
+.lround,.ss{font:500 8px/1 ui-monospace,monospace;letter-spacing:.04em;color:#757569;white-space:nowrap}
+.lround{color:#9db9f5}
+.subs{display:grid;gap:4px;margin-left:16px;padding-left:12px;border-left:1px dashed rgba(243,238,228,.16)}
+.sub{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:8px;padding:6px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.022);transition:border-color .25s,background .25s}
+.sub.run{border-color:rgba(157,185,245,.3);background:rgba(157,185,245,.06)}
+.sub.done{border-color:rgba(201,242,122,.25);background:rgba(201,242,122,.055)}
+.sub.fail{border-color:rgba(234,150,120,.34);background:rgba(234,150,120,.07)}
+.sub.run .ss{color:#9db9f5}.sub.done .ss{color:#c9f27a}.sub.fail .ss{color:#ea9678}
+.foot{display:flex;align-items:center;gap:8px;margin-top:9px;min-height:30px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#b9b5a8;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.chk input{accent-color:#ea9678;width:12px;height:12px;margin:0}
+.note{flex:1;min-width:0;font-size:10.3px;line-height:1.35;color:#a5a294}
+.note b{color:#ece8dc;font-weight:600}
+.acts button{appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 10.5px "Manrope",sans-serif;padding:7px 11px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.acts button:disabled{opacity:.45;cursor:default}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
+@media(max-width:520px){.gitems span{font-size:9px}.chk{display:none}}
+</style></head><body>
+<div class="h"><div><span class="k">Lead agent · Session Goal</span><h4>Make uploads reliable after restart</h4></div><span class="st" id="st">Chưa chạy</span></div>
+<div class="goal"><span class="gk">GOAL</span><div class="gitems"><span id="g0">○ Tái hiện lỗi</span><span id="g1">○ Fix + preview OK</span><span id="g2">○ Restart test pass</span></div></div>
+<div class="lead" id="lead"><span class="dot"></span><div><b>Lead agent</b><small id="leadSub">chưa giao việc</small></div><span class="lround" id="round"></span></div>
+<div class="subs">
+  <div class="sub"><span class="dot"></span><div><b>Reproduce failure</b><small>chạy lại upload khi restart · flaky</small></div><span class="ss">chờ</span></div>
+  <div class="sub"><span class="dot"></span><div><b>Fix retry logic</b><small>sửa queue + giữ trạng thái lỗi</small></div><span class="ss">chờ</span></div>
+  <div class="sub"><span class="dot"></span><div><b>Test restart recovery</b><small>kiểm tra Goal sau mỗi lượt</small></div><span class="ss">chờ</span></div>
+</div>
+<div class="foot"><label class="chk"><input type="checkbox" id="fail"> Giả lập test fail ở lượt 1</label><span class="note" id="note">Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và Goal tự kiểm tra.</span><div class="acts"><button id="run" type="button">▶ Giao việc cho Lead</button></div></div>
+<script>
+(() => {
+  const subs=[...document.querySelectorAll('.sub')], gs=['g0','g1','g2'].map(id=>document.getElementById(id)), lead=document.getElementById('lead'), leadSub=document.getElementById('leadSub'), round=document.getElementById('round'), st=document.getElementById('st'), note=document.getElementById('note'), fail=document.getElementById('fail'), runBtn=document.getElementById('run');
+  let timers=[], failMode=false, attempt=0;
+  function reset(){ timers.forEach(clearTimeout); timers=[]; attempt=0; failMode=fail.checked; lead.className='lead'; leadSub.textContent='chưa giao việc'; round.textContent=''; st.textContent='Chưa chạy'; note.innerHTML='Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và Goal tự kiểm tra.'; gs.forEach(g=>{ g.className=''; }); gs[0].textContent='○ Tái hiện lỗi'; gs[1].textContent='○ Fix + preview OK'; gs[2].textContent='○ Restart test pass'; subs.forEach(s=>{ s.className='sub'; s.querySelector('.ss').textContent='chờ'; }); runBtn.disabled=false; runBtn.textContent='▶ Giao việc cho Lead'; }
+  function startSub(i, label){ const s=subs[i]; s.className='sub run'; s.querySelector('.ss').textContent=label||'đang chạy…'; }
+  function finishSub(i, ok){ const s=subs[i]; s.className='sub '+(ok?'done':'fail'); s.querySelector('.ss').textContent=ok?'✓ xong':'↻ fail'; }
+  function goal(i, ok, txt){ gs[i].className=ok?'ok':'bad'; gs[i].textContent=(ok?'✓ ':'↻ ')+txt; }
+  function finish(rounds){ st.textContent='Goal đạt'; lead.className='lead done'; leadSub.textContent='Goal đạt · tự dừng'; round.textContent='Lượt '+rounds; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; note.innerHTML = rounds===1 ? 'Goal đạt sau <b>1 lượt</b> — agent tự dừng, không cần bạn nhắc.' : '<b>Test fail ở lượt 1</b> → Lead chỉ giao lại bước fail → Goal đạt ở <b>lượt 2</b>.'; }
+  runBtn.onclick=()=>{
+    reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; runBtn.textContent='Đang điều phối…'; lead.className='lead run'; leadSub.textContent='giao việc cho 3 agent con'; round.textContent='Lượt 1';
+    // wave 1
+    timers.push(setTimeout(()=>{ startSub(0); startSub(1); leadSub.textContent='2 agent đang chạy · chờ bước kiểm tra'; }, 150));
+    timers.push(setTimeout(()=>{ finishSub(0,true); goal(0,true,'Tái hiện lỗi'); }, 600));
+    timers.push(setTimeout(()=>{ startSub(2); }, 800));
+    timers.push(setTimeout(()=>{ finishSub(1,true); goal(1,true,'Fix + preview OK'); }, 1050));
+    timers.push(setTimeout(()=>{
+      if(!failMode){ finishSub(2,true); goal(2,true,'Restart test pass'); finish(1); }
+      else {
+        finishSub(2,false); goal(2,false,'Test fail'); lead.className='lead run'; leadSub.textContent='kiểm tra Goal: 2/3 — giao lại bước fail'; round.textContent='Lượt 2'; st.textContent='Chưa đạt · thử lại';
+        timers.push(setTimeout(()=>{ startSub(2,'↻ thử lại…'); }, 700));
+        timers.push(setTimeout(()=>{ finishSub(2,true); goal(2,true,'Restart test pass'); finish(2); }, 1600));
+      }
+    }, 1450));
+  };
+  reset();
+})();
+</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</template>
+
+<template id="fx-tpl-preview">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(157,185,245,.08),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#9db9f5;text-transform:uppercase}
+h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
+.st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.st.ok{color:#c9f27a;border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.08)}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:11px;align-items:stretch}
+.app{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.app-bar{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid rgba(243,238,228,.08);background:rgba(255,255,255,.03);font:500 7.5px ui-monospace,monospace;color:#85857a}
+.app-bar i{width:5px;height:5px;border-radius:50%;background:#4d4e44;display:block}
+.app-bar span{margin-left:5px}
+.app-body{display:grid;grid-template-columns:64px 1fr;flex:1;min-height:0}
+.app-side{border-right:1px solid rgba(243,238,228,.07);padding:8px 7px;display:flex;flex-direction:column;gap:6px;font-size:8.5px;color:#8f8c80}
+.app-side b{font-size:9px;color:#d8d4c7;font-weight:600;margin-bottom:2px}
+.app-side span{padding:3px 4px;border-radius:5px}
+.app-side .on{background:rgba(234,150,120,.12);color:#ea9678}
+.app-main{padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.up{border:1px solid rgba(243,238,228,.09);border-radius:9px;background:rgba(255,255,255,.025);padding:8px 9px;min-width:0}
+.up b{display:block;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up small{display:block;font-size:8.5px;color:#8f8c80;margin:2px 0 7px}
+.up.dim{opacity:.55;padding-bottom:8px}
+#retry{appearance:none;border:1px solid rgba(234,150,120,.45);border-radius:7px;background:rgba(234,150,120,.12);color:#ea9678;font:600 9.5px "Manrope",sans-serif;padding:5px 9px;cursor:pointer;white-space:nowrap;position:relative;margin-left:14px;white-space:normal;transition:all .2s}
+#retry.picked{border-color:#c9f27a;background:rgba(201,242,122,.16);color:#c9f27a;box-shadow:0 0 0 2px rgba(201,242,122,.25);margin-left:0;white-space:nowrap}
+.toast{margin-top:auto;padding:6px 8px;border-radius:8px;border:1px dashed rgba(243,238,228,.16);font-size:9.3px;line-height:1.35;color:#a5a294}
+.toast b{color:#ece8dc;font-weight:600}
+.toast.ok{border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.06);color:#c9c5b8}
+.walk{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:9px 10px;display:flex;flex-direction:column;min-width:0;transition:opacity .25s}
+.walk.locked{opacity:.38;pointer-events:none}
+.wtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.wtop b{font-size:10.5px;font-weight:650}
+.wtop span{font:500 8px ui-monospace,monospace;color:#85857a}
+.file{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.file code{font:500 9px ui-monospace,monospace;color:#dedacd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file em{font-style:normal;font:500 7.5px ui-monospace,monospace;letter-spacing:.04em;color:#c9f27a;border:1px solid rgba(201,242,122,.24);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.diff{border:1px solid rgba(243,238,228,.08);border-radius:8px;background:#090b07;padding:6px 0;margin-bottom:7px;min-height:92px}
+.dl{display:flex;gap:6px;padding:2px 8px;font:500 8.3px/1.5 ui-monospace,monospace;color:#b9b5a8;white-space:pre;overflow-x:auto}
+.dl .m{width:8px;flex:0 0 auto;color:#757569}
+.dl.add{background:rgba(201,242,122,.07);color:#d9e9c0}.dl.add .m{color:#c9f27a}
+.dl.del{background:rgba(234,150,120,.07);color:#e6c3b5}.dl.del .m{color:#ea9678}
+.why{margin:0 0 8px;font-size:9.8px;line-height:1.45;color:#a5a294;min-height:40px}
+.wfoot{display:flex;align-items:center;gap:6px;margin-top:auto}
+.dots{display:flex;gap:4px;margin-right:auto}
+.dots i{width:5px;height:5px;border-radius:50%;background:#4d4e44;display:block}
+.dots i.on{background:#c9f27a}
+.wfoot button{appearance:none;border:1px solid rgba(243,238,228,.15);border-radius:7px;background:rgba(255,255,255,.04);color:#d8d4c7;font:600 8.5px "Manrope",sans-serif;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.wfoot button:hover:not(:disabled){border-color:#c9f27a;color:#c9f27a}
+.wfoot button:disabled{opacity:.35;cursor:default}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.app{display:none}}
+</style></head><body>
+<div class="h"><div><span class="k">Preview · gửi lỗi bằng cách chỉ vào UI</span><h4>Chỉ vào nút lỗi → agent sửa → xem walkthrough</h4></div><span class="st" id="st">Chưa gửi lỗi</span></div>
+<div class="grid">
+  <div class="app">
+    <div class="app-bar"><i></i><i></i><i></i><span>uploader · localhost:3000</span></div>
+    <div class="app-body">
+      <div class="app-side"><b>Uploads</b><span>Queue</span><span class="on">Failed · 1</span><span>Settings</span></div>
+      <div class="app-main">
+        <div class="up"><b>quarterly-report.pdf</b><small>12.4 MB · failed after restart</small><button id="retry" type="button">↻ Retry upload</button></div>
+        <div class="up dim"><b>team-photo.zip</b><small>48.1 MB · queued</small></div>
+        <div class="toast" id="toast">Bấm vào nút <b>Retry upload</b> đang lỗi để gửi cho agent.</div>
+      </div>
+    </div>
+  </div>
+  <div class="walk locked" id="walk">
+    <div class="wtop"><b>Changes Walkthrough</b><span id="stepCount">1 / 3</span></div>
+    <div class="file"><code id="fileName">UploadQueue.tsx</code><em id="fileBadge">retry state</em></div>
+    <div class="diff" id="diff"></div>
+    <p class="why" id="why"></p>
+    <div class="wfoot"><span class="dots" id="dots"><i class="on"></i><i></i><i></i></span><button id="prev" type="button" disabled>‹ Trước</button><button id="next" type="button" disabled>Sau ›</button></div>
+  </div>
+</div>
+<script>
+(() => {
+  const steps=[
+    {file:'UploadQueue.tsx',badge:'retry state',lines:[[' ',' if (failed) {'],['−','   queue.reset();'],['+','   queue.showRetry(entry.id);'],['+','   retry.keepAfterRestart(entry.id);'],[' ',' }']],why:'Giữ trạng thái lỗi sau restart để nút Retry còn đó, thay vì reset cả queue.'},
+    {file:'RetryButton.css',badge:'layout',lines:[['−','.retry { margin-left: 14px; white-space: normal; }'],['+','.retry { margin-left: auto; white-space: nowrap; }']],why:'Nút không còn bị lệch và không wrap chữ khi tên file dài.'},
+    {file:'upload.test.ts',badge:'regression test',lines:[['+',"it('retries after restart', async () => {"],['+','  await restartApp();'],['+','  await expect(retryButton).toBeVisible();'],['+','});']],why:'Test hồi quy cho đúng lỗi bạn vừa chỉ — chạy trong Preview trước khi mở PR.'}
+  ];
+  const btn=document.getElementById('retry'), toast=document.getElementById('toast'), st=document.getElementById('st'), walk=document.getElementById('walk'), diff=document.getElementById('diff'), fileName=document.getElementById('fileName'), badge=document.getElementById('fileBadge'), why=document.getElementById('why'), count=document.getElementById('stepCount'), dots=[...document.querySelectorAll('#dots i')], prev=document.getElementById('prev'), next=document.getElementById('next');
+  let sent=false, idx=0;
+  function draw(){ const s=steps[idx]; fileName.textContent=s.file; badge.textContent=s.badge; diff.innerHTML=''; s.lines.forEach(l=>{ const d=document.createElement('div'); d.className='dl'+(l[0]==='+'?' add':l[0]==='−'?' del':''); const m=document.createElement('span'); m.className='m'; m.textContent=l[0]; const c=document.createElement('span'); c.textContent=l[1]; d.appendChild(m); d.appendChild(c); diff.appendChild(d); }); why.textContent=s.why; count.textContent=(idx+1)+' / 3'; dots.forEach((d,i)=>d.className=i===idx?'on':''); prev.disabled=!sent||idx===0; next.disabled=!sent||idx===steps.length-1; }
+  btn.onclick=()=>{
+    if(sent) return; sent=true; btn.classList.add('picked'); st.textContent='Agent đang xem…'; toast.classList.add('ok'); toast.innerHTML='Đã gửi: <b>button#retry</b> + screenshot + styles + lỗi console. Agent đang sửa…';
+    setTimeout(()=>{ st.textContent='Agent đã hiểu'; st.className='st ok'; walk.classList.remove('locked'); toast.innerHTML='Agent đã sửa <b>3 file</b> — bấm <b>Sau ›</b> để xem walkthrough từng bước.'; idx=0; draw(); }, 650);
+  };
+  prev.onclick=()=>{ if(!sent||idx===0) return; idx--; draw(); };
+  next.onclick=()=>{ if(!sent||idx===steps.length-1) return; idx++; draw(); };
+  draw();
+})();
+</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</template>
+
+<template id="fx-tpl-github">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#c9f27a;text-transform:uppercase}
+h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
+.st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.st.done{color:#c9f27a;border-color:rgba(201,242,122,.32);background:rgba(201,242,122,.08)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:11px;align-items:stretch}
+.issue{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:9px 10px;display:flex;flex-direction:column;min-width:0}
+.ihead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ihead .ii{width:22px;height:22px;border-radius:50%;background:rgba(201,242,122,.14);border:1px solid rgba(201,242,122,.34);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 11px ui-monospace,monospace;flex:0 0 auto}
+.ihead div{min-width:0;line-height:1.2}
+.ihead b{display:block;font-size:10.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ihead small{display:block;font-size:8.5px;color:#8f8c80;margin-top:2px}
+.ihead button{margin-left:auto;appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 9.5px "Manrope",sans-serif;padding:6px 8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.ihead button:disabled{opacity:.45;cursor:default}
+.steps{display:grid;gap:4px;margin-bottom:8px}
+.step{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(243,238,228,.08);border-radius:8px;background:rgba(255,255,255,.022);transition:all .25s}
+.step .d{width:6px;height:6px;border-radius:50%;background:#55564b}
+.step.run{border-color:rgba(157,185,245,.3);background:rgba(157,185,245,.06)}
+.step.run .d{background:#9db9f5;animation:pl 1.1s ease-out infinite}
+.step.done .d{background:#c9f27a}
+.step b{display:block;font-size:10px;font-weight:600;line-height:1.2}
+.step small{display:block;font-size:8.5px;color:#8f8c80;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step .s{font:500 7.5px ui-monospace,monospace;color:#757569;white-space:nowrap}
+.step.run .s{color:#9db9f5}.step.done .s{color:#c9f27a}
+.pr{margin-top:auto;display:flex;align-items:center;gap:8px;border:1px solid rgba(243,238,228,.12);border-radius:10px;padding:7px 9px;background:rgba(255,255,255,.03);transition:all .25s}
+.pr .pi{width:20px;height:20px;border-radius:6px;background:rgba(201,242,122,.1);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
+.pr div{flex:1;min-width:0;line-height:1.2}
+.pr b{display:block;font-size:10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr small{display:block;font-size:8.5px;color:#8f8c80;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr em{font-style:normal;font:500 7.5px ui-monospace,monospace;letter-spacing:.04em;border:1px solid rgba(243,238,228,.14);border-radius:5px;padding:3px 5px;color:#8f8c80;white-space:nowrap}
+.pr.ready{border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.06)}.pr.ready em{color:#c9f27a;border-color:rgba(201,242,122,.3)}
+.pr.merged{border-color:rgba(157,185,245,.42);background:rgba(157,185,245,.09)}.pr.merged em{color:#9db9f5;border-color:rgba(157,185,245,.4)}
+.pr.changes{border-color:rgba(242,198,109,.38);background:rgba(242,198,109,.08)}.pr.changes em{color:#f2c66d;border-color:rgba(242,198,109,.36)}
+.phone{border:1px solid rgba(243,238,228,.16);border-radius:20px;background:linear-gradient(170deg,#171a13,#0b0d09);padding:10px 10px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.ptop{width:100%;display:flex;align-items:center;justify-content:space-between;font:500 7.5px ui-monospace,monospace;color:#85857a;margin-bottom:8px}
+.ptop i{width:26px;height:4px;border-radius:99px;background:#3c3e34;display:block}
+.pbody{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;gap:5px}
+.qr{display:grid;grid-template-columns:repeat(7,7px);gap:2px;padding:6px;border-radius:8px;background:#f3eee4;margin-bottom:3px}
+.qr i{width:7px;height:7px;display:block;background:transparent}
+.qr i.b{background:#10120d}
+.pb{font-size:10px;font-weight:650;line-height:1.2}
+.ps{font-size:8.5px;line-height:1.35;color:#8f8c80}
+.ptag{font:500 7px ui-monospace,monospace;letter-spacing:.09em;color:#f2c66d;border:1px solid rgba(242,198,109,.32);border-radius:5px;padding:3px 6px;margin-bottom:2px}
+.pbtns{display:flex;gap:5px;margin-top:4px}
+.pbtns button{appearance:none;border:0;border-radius:7px;font:650 9px "Manrope",sans-serif;padding:6px 9px;cursor:pointer;white-space:nowrap}
+.pbtns .yes{background:#c9f27a;color:#10140a}
+.pbtns .no{background:rgba(255,255,255,.06);color:#d8d4c7;border:1px solid rgba(243,238,228,.16)}
+.pdone{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pdone .pc{width:28px;height:28px;border-radius:50%;background:#c9f27a;color:#10140a;display:flex;align-items:center;justify-content:center;font:700 14px ui-monospace,monospace}
+[hidden]{display:none!important}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.phone{display:none}}
+</style></head><body>
+<div class="h"><div><span class="k">GitHub · Remote · Private Relay</span><h4>Issue → PR → duyệt từ điện thoại</h4></div><span class="st" id="st">Sẵn sàng</span></div>
+<div class="grid">
+  <div class="issue">
+    <div class="ihead"><span class="ii">!</span><div><b>#482 · Uploads fail on a flaky connection</b><small>open · 2 comments · label bug</small></div><button id="run" type="button">▶ Bắt đầu từ issue</button></div>
+    <div class="steps">
+      <div class="step"><span class="d"></span><div><b>Gắn context issue vào session</b><small>đọc cả discussion, không chỉ title</small></div><span class="s">chờ</span></div>
+      <div class="step"><span class="d"></span><div><b>Worktree riêng + session mới</b><small>nhánh chính không bị đụng</small></div><span class="s">chờ</span></div>
+      <div class="step"><span class="d"></span><div><b>Sửa lỗi + chạy checks</b><small>12/12 checks pass · thêm test hồi quy</small></div><span class="s">chờ</span></div>
+      <div class="step"><span class="d"></span><div><b>PR #483 sẵn sàng để duyệt</b><small>body + link issue + walkthrough</small></div><span class="s">chờ</span></div>
+    </div>
+    <div class="pr" id="pr"><span class="pi">⑂</span><div><b id="prT">Chưa có pull request</b><small id="prS">Bấm “Bắt đầu từ issue” để chạy</small></div><em id="prTag">—</em></div>
+  </div>
+  <div class="phone">
+    <div class="ptop"><span>09:41</span><span>● Private Relay</span><i></i></div>
+    <div class="pbody">
+      <div class="pidle" id="phIdle"><div class="qr" id="qr"></div><div class="pb">Đã pair bằng QR</div><div class="ps">Private Relay · mã hoá đầu-cuối<br>không mở port, không public server</div></div>
+      <div class="pdone" id="phAsk" hidden><span class="ptag">AGENT CẦN BẠN</span><div class="pb">PR #483 sẵn sàng</div><div class="ps">12/12 checks pass · chờ bạn duyệt merge</div><div class="pbtns"><button class="yes" id="approve" type="button">✓ Duyệt</button><button class="no" id="reject" type="button">Sửa thêm</button></div></div>
+      <div class="pdone" id="phDone" hidden><span class="pc" id="phDoneC">✓</span><div class="pb" id="phDoneT">Đã duyệt từ điện thoại</div><div class="ps" id="phDoneS">PR #483 đã merge · báo lại session</div></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const steps=[...document.querySelectorAll('.step')], runBtn=document.getElementById('run'), st=document.getElementById('st'), pr=document.getElementById('pr'), prT=document.getElementById('prT'), prS=document.getElementById('prS'), prTag=document.getElementById('prTag'), phIdle=document.getElementById('phIdle'), phAsk=document.getElementById('phAsk'), phDone=document.getElementById('phDone'), phDoneC=document.getElementById('phDoneC'), phDoneT=document.getElementById('phDoneT'), phDoneS=document.getElementById('phDoneS'), qr=document.getElementById('qr'), approve=document.getElementById('approve'), reject=document.getElementById('reject');
+  let timers=[], ready=false, finished=false;
+  // deterministic pseudo-QR
+  for(let i=0;i<49;i++){ const b=document.createElement('i'); const r=Math.floor(i/7), c=i%7; const finder=(r<2&&c<2)||(r<2&&c>4)||(r>4&&c<2); const v=finder ? true : ((r*7+c*3+r*c)%5<2); if(v) b.className='b'; qr.appendChild(b); }
+  function reset(){ timers.forEach(clearTimeout); timers=[]; ready=false; finished=false; st.textContent='Sẵn sàng'; st.className='st'; runBtn.disabled=false; runBtn.textContent='▶ Bắt đầu từ issue'; pr.className='pr'; prT.textContent='Chưa có pull request'; prS.textContent='Bấm “Bắt đầu từ issue” để chạy'; prTag.textContent='—'; steps.forEach(s=>{ s.className='step'; s.querySelector('.s').textContent='chờ'; }); phIdle.hidden=false; phAsk.hidden=true; phDone.hidden=true; }
+  function stepState(i, cls, txt){ steps[i].className='step '+cls; steps[i].querySelector('.s').textContent=txt; }
+  runBtn.onclick=()=>{
+    reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; runBtn.textContent='Đang xử lý…';
+    const seq=[
+      [350,'run','đang chạy…'],[750,'done','✓ xong'],
+      [950,'run','đang chạy…'],[1400,'done','✓ xong'],
+      [1600,'run','đang chạy…'],[2250,'done','✓ 12/12'],
+      [2450,'run','đang tạo…'],[2850,'done','✓ sẵn sàng']
+    ];
+    seq.forEach(([t,cls,txt],k)=>{ timers.push(setTimeout(()=>{ const i=Math.floor(k/2); stepState(i,cls,txt); if(k===7) readyPR(); }, t)); });
+  };
+  function readyPR(){ ready=true; pr.className='pr ready'; prT.textContent='PR #483 · Upload retry after restart'; prS.textContent='12/12 checks pass · sẵn sàng merge'; prTag.textContent='Open'; st.textContent='Chờ bạn duyệt'; phIdle.hidden=true; phDone.hidden=true; phAsk.hidden=false; }
+  approve.onclick=()=>{ if(!ready||finished) return; finished=true; pr.className='pr merged'; prS.textContent='Đã merge bởi bạn từ điện thoại'; prTag.textContent='Merged'; st.textContent='Đã merge'; st.className='st done'; phAsk.hidden=true; phDone.hidden=false; phDoneC.textContent='✓'; phDoneT.textContent='Đã duyệt từ điện thoại'; phDoneS.textContent='PR #483 đã merge · báo lại session'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; };
+  reject.onclick=()=>{ if(!ready||finished) return; finished=true; pr.className='pr changes'; prS.textContent='Bạn yêu cầu sửa thêm trước khi merge'; prTag.textContent='Changes requested'; st.textContent='Changes requested'; phAsk.hidden=true; phDone.hidden=false; phDoneC.textContent='↻'; phDoneT.textContent='Đã gửi yêu cầu sửa'; phDoneS.textContent='Agent sẽ sửa rồi mở lại PR'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; };
+  reset();
+})();
+</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</template>
+
+
+<script src="app.js"></script>
+</body>
+</html>

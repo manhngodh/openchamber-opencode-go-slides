@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenChamber × OpenCode Go — inline mini-map</title>
+<style>
+:root{
+  --b:var(--border,rgba(128,128,128,.28));
+  --fg:var(--foreground,#e9e7df);
+  --mut:var(--muted-foreground,#9b988e);
+  --card:var(--card,rgba(128,128,128,.09));
+  --acc:var(--primary,#8ab4f8);
+  --accfg:var(--primary-foreground,#0b0b0b);
+  --c1:var(--chart-1,#8ab4f8);
+  --c2:var(--chart-2,#f0a36b);
+  --c3:var(--chart-3,#9bd486);
+  --c4:var(--chart-4,#e0bd6e);
+  --c5:var(--chart-5,#c79bf2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{color:var(--fg);font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.inline-deck{width:100%;max-width:1120px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.badge{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--acc);color:var(--accfg);white-space:nowrap}
+.bar-title{font-size:13px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-title b{color:var(--fg);font-weight:700}
+.bar-actions{margin-left:auto;display:flex;gap:6px}
+.btn{appearance:none;border:1px solid var(--b);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 11px;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{position:relative;height:500px;border:1px solid var(--b);border-radius:20px;overflow:hidden;cursor:zoom-out;outline:none;
+  background:
+    radial-gradient(620px 330px at 88% 0%, color-mix(in srgb, var(--c3) 15%, transparent), transparent 66%),
+    radial-gradient(620px 350px at 6% 100%, color-mix(in srgb, var(--c2) 14%, transparent), transparent 66%),
+    color-mix(in srgb, var(--card) 52%, transparent)}
+.stage:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb, var(--fg) 18%, transparent) 1px, transparent 1.2px);background-size:22px 22px;opacity:.42;pointer-events:none}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.05s cubic-bezier(.22,.75,.22,1);will-change:transform}
+.world.noanim{transition:none}
+.route{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+.route path{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 11;opacity:.5}
+.card{position:absolute;width:372px;height:244px;border-radius:24px;border:1px solid var(--b);background:color-mix(in srgb, var(--card) 90%, transparent);box-shadow:0 18px 44px rgba(0,0,0,.14);padding:19px 21px;cursor:pointer;text-align:left;color:var(--fg);overflow:hidden;outline:4px solid transparent;outline-offset:6px;transition:outline-color .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--acc))}
+.card:hover{border-color:var(--acc)}
+.stage.focus .card.active{outline-color:var(--acc);box-shadow:0 26px 60px rgba(0,0,0,.24)}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;border:1px solid var(--b);font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);margin-bottom:11px}
+.card h3{margin:0 0 5px;font-size:27px;line-height:1.05;letter-spacing:-.035em;font-weight:750}
+.card .sub{margin:0;font-size:14px;line-height:1.35;color:var(--mut)}
+.card .detail{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;opacity:.72;transition:opacity .35s ease .08s}
+.stage.focus .card .detail{opacity:1}
+.card .detail li{position:relative;padding-left:15px;font-size:13.8px;line-height:1.34;color:color-mix(in srgb,var(--fg) 84%,transparent)}
+.card .detail li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--acc))}
+.card .detail code{font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--fg) 11%,transparent);padding:1px 4px;border-radius:4px}
+.card[data-c="0"]{--c:var(--c1)} .card[data-c="1"]{--c:var(--c3)} .card[data-c="2"]{--c:var(--c2)}
+.card[data-c="3"]{--c:var(--c4)} .card[data-c="4"]{--c:var(--c5)} .card[data-c="5"]{--c:var(--c1)}
+.hint{position:absolute;left:13px;bottom:11px;z-index:5;font:500 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);background:color-mix(in srgb,var(--background,#111) 72%,transparent);padding:5px 9px;border-radius:999px;border:1px solid var(--b);backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100% - 26px);overflow:hidden;text-overflow:ellipsis}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font:500 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mut);flex-wrap:wrap}
+@media (max-width:640px){.stage{height:340px}.bar-title{order:3;width:100%}.card h3{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="inline-deck">
+  <div class="bar">
+    <span class="badge">Inline HTML · Prezi mini-map</span>
+    <span class="bar-title" id="barTitle">Toàn cảnh · bấm một thẻ để bay vào</span>
+    <div class="bar-actions">
+      <button class="btn" id="fitBtn" type="button">Toàn cảnh</button>
+      <button class="btn" id="prevBtn" type="button" aria-label="Trước">‹</button>
+      <button class="btn" id="nextBtn" type="button" aria-label="Sau">›</button>
+    </div>
+  </div>
+  <div class="stage fit" id="stage" tabindex="0" role="application" aria-label="Bản đồ nhỏ OpenChamber × OpenCode Go">
+    <div class="world noanim" id="world">
+      <svg class="route" width="1240" height="580" viewBox="0 0 1240 580" aria-hidden="true"><path d="M186 122 H1018 V406 H186"/></svg>
+      <button class="card" data-c="0" type="button" style="left:0;top:0">
+        <span class="num">01</span>
+        <h3>OpenChamber</h3>
+        <p class="sub">Workspace MIT · control room cho coding agent</p>
+        <ul class="detail">
+          <li><b>Multi-run 5 model</b> · Fusion · worktree riêng</li>
+          <li>Leads · Session Goals · Preview · GitHub</li>
+          <li>Desktop · Web/PWA · VS Code · iOS/Android</li>
+        </ul>
+      </button>
+      <button class="card" data-c="1" type="button" style="left:416px;top:0">
+        <span class="num">02</span>
+        <h3>OpenCode Go $10</h3>
+        <p class="sub">29 model trả phí + 3 free · $15–$200 usage</p>
+        <ul class="detail">
+          <li>Quota: <b>5h = 20%</b> · tuần 50% · tháng 100%</li>
+          <li>GLM-5.3 <b>×20</b> · DeepSeek V4.1 Flash <b>×10</b></li>
+          <li>Không bắt buộc · không khoá nhà cung cấp</li>
+        </ul>
+      </button>
+      <button class="card" data-c="2" type="button" style="left:832px;top:0">
+        <span class="num">03</span>
+        <h3>Agent tools</h3>
+        <p class="sub">Session · HTML render · Secret cards</p>
+        <ul class="detail">
+          <li>Agent tự mở session, follow-up, fork, worktree</li>
+          <li>Vẽ <b>Agent Page</b> tương tác ngay trong chat</li>
+          <li><b>Secret card</b> — key không đi qua model</li>
+        </ul>
+      </button>
+      <button class="card" data-c="3" type="button" style="left:0;top:284px">
+        <span class="num">04</span>
+        <h3>Workflows &amp; Lịch</h3>
+        <p class="sub">Một script nhiều agent · hẹn giờ tự chạy</p>
+        <ul class="detail">
+          <li>Workflow: <code>phase()</code> · <code>parallel()</code> · <code>ask()</code></li>
+          <li>Scheduled task: cron · <b>Run only if</b> · Run as goal</li>
+          <li>Tối đa 8 agent cùng lúc · 200 agent/lần chạy</li>
+        </ul>
+      </button>
+      <button class="card" data-c="4" type="button" style="left:416px;top:284px">
+        <span class="num">05</span>
+        <h3>6 use cases</h3>
+        <p class="sub">Việc hằng ngày nên giao cho OpenChamber</p>
+        <ul class="detail">
+          <li>Issue → fix → PR · Review PR nhiều file</li>
+          <li>Săn flaky test · Nâng dependency / migration</li>
+          <li>Daily digest · Chọn phương án &amp; prototype UI</li>
+        </ul>
+      </button>
+      <button class="card" data-c="5" type="button" style="left:832px;top:284px">
+        <span class="num">06</span>
+        <h3>Claude Code + Combo</h3>
+        <p class="sub">Chiều sâu + chiều rộng — không cần chọn phe</p>
+        <ul class="detail">
+          <li>Claude Code: Opus/Sonnet, hooks, LSP, sandbox</li>
+          <li>OpenChamber + Go: $10, đa model, minh bạch USD</li>
+          <li><b>Combo:</b> Claude plan &amp; việc khó · Go thực thi</li>
+        </ul>
+      </button>
+    </div>
+    <div class="hint">Bấm thẻ để zoom · ← → để đi · 0 / Esc: toàn cảnh</div>
+  </div>
+  <div class="foot"><span>OpenChamber × OpenCode Go · $10/tháng</span><span>Bản inline rút gọn · deck đầy đủ 19 slide trong openchamber-slides/</span></div>
+</div>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const world = document.getElementById('world');
+  const barTitle = document.getElementById('barTitle');
+  const cards = [...world.querySelectorAll('.card')];
+  const CW = 372, CH = 244, WW = 1204, WH = 528;
+  const pos = cards.map(c => ({ x: parseFloat(c.style.left), y: parseFloat(c.style.top) }));
+  const titles = cards.map(c => c.querySelector('h3').textContent);
+  let idx = 0, mode = 'fit';
+
+  function apply(animate = true) {
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    let cx, cy, s;
+    if (mode === 'fit') {
+      s = Math.min(sw / WW, (sh - 24) / WH) * 0.9;
+      cx = WW / 2; cy = WH / 2;
+      barTitle.textContent = 'Toàn cảnh · bấm một thẻ để bay vào';
+    } else {
+      cx = pos[idx].x + CW / 2; cy = pos[idx].y + CH / 2;
+      s = Math.min(sw / (CW + 120), (sh - 50) / (CH + 20));
+      barTitle.innerHTML = '<b>0' + (idx + 1) + ' / 06</b> · ' + titles[idx];
+    }
+    if (!animate) world.classList.add('noanim');
+    world.style.transform = 'translate(' + sw / 2 + 'px,' + sh / 2 + 'px) scale(' + s + ') translate(' + (-cx) + 'px,' + (-cy) + 'px)';
+    if (!animate) { void world.offsetWidth; world.classList.remove('noanim'); }
+    stage.classList.toggle('fit', mode === 'fit');
+    stage.classList.toggle('focus', mode === 'focus');
+    cards.forEach((c, i) => c.classList.toggle('active', i === idx));
+  }
+  function fit(animate = true) { mode = 'fit'; apply(animate); }
+  function focus(i) { idx = (i + cards.length) % cards.length; mode = 'focus'; apply(true); }
+
+  cards.forEach((c, i) => c.addEventListener('click', e => { e.stopPropagation(); focus(i); }));
+  stage.addEventListener('click', e => { if (!e.target.closest('.card')) fit(); });
+  document.getElementById('fitBtn').addEventListener('click', () => fit());
+  document.getElementById('prevBtn').addEventListener('click', () => mode === 'fit' ? focus(cards.length - 1) : focus(idx - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => mode === 'fit' ? focus(0) : focus(idx + 1));
+  stage.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'Escape' || k === '0') { e.preventDefault(); fit(); }
+    else if (k === 'ArrowRight' || k === ' ') { e.preventDefault(); mode === 'fit' ? focus(idx) : focus(idx + 1); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); mode === 'fit' ? focus(idx) : focus(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); focus(0); }
+    else if (k === 'End') { e.preventDefault(); focus(cards.length - 1); }
+  });
+  if (window.ResizeObserver) new ResizeObserver(() => apply(false)).observe(stage);
+  else window.addEventListener('resize', () => apply(false));
+  apply(false);
+})();
+</script>
+</body>
+</html>
