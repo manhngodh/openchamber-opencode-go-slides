@@ -1,8 +1,8 @@
-# Demo runbook — 5 tính năng
+# Demo runbook — 6 tính năng
 
-Kịch bản demo cho 5 tính năng: **Quản lý session**, **HTML render (Agent Pages)**, **Secret cards**, **Workflows nhiều agent**, **Scheduled tasks**.
+Kịch bản demo cho 6 tính năng: **Quản lý session**, **HTML render (Agent Pages)**, **Secret cards**, **Workflows nhiều agent**, **Scheduled tasks**, **Tùy biến & mở rộng (Extension SDK, theme, skills)**.
 
-> Trong bộ slide: mở slide 07 / 08 / 09 / 10 / 11 rồi bấm **`D`** (hoặc nút **“Demo runbook”** góc phải) để xem bản rút gọn kèm nút copy prompt.
+> Trong bộ slide: mở slide 07 / 08 / 09 / 10 / 11 / 12 rồi bấm **`D`** (hoặc nút **“Demo runbook”** góc phải) để xem bản rút gọn kèm nút copy prompt.
 > Chuẩn bị chung: OpenChamber **Desktop hoặc Web** (bản đóng gói OpenCode server), đăng nhập **OpenCode Go** ($10), đã mở một project. Không dùng VS Code hoặc OpenCode server remote cho các demo này.
 
 ---
@@ -224,9 +224,52 @@ Tạo một scheduled task tên “Morning digest” chạy lúc 09:00 thứ Hai
 
 ---
 
-## Bonus — Use cases hằng ngày (slide 12)
+## Demo 6 — Tùy biến & mở rộng (Extension SDK, theme, skills)
 
-Sáu việc nên thử giao cho OpenChamber; prompt đầy đủ nằm trên slide 12 và có thể copy từ đó.
+**Mục tiêu:** tạo một extension OpenChamber “Daily Standup” từ prompt, cài từ folder, duyệt quyền và thấy nó trên panel rail; giới thiệu nhanh theme, skill và OpenCode plugin.
+
+> Extension là một **web page nhỏ** chạy trong OpenChamber: folder gồm `package.json` (manifest `openchamber`), `panel/index.html` và `panel/main.js` (bundle IIFE). SDK là package `@openchamber/sdk`; panel gọi host qua `connectHost()`. Cài từ **folder / zip / git URL** trong Settings → Extensions.
+
+### Chuẩn bị
+
+1. OpenChamber Desktop/Web + OpenCode Go; mở một project thật (hoặc project trống) để extension đọc danh sách việc.
+2. Có Node.js + npm (agent sẽ tạo file và build bundle; không cần bạn viết code).
+3. Biết trước đường dẫn cài đặt: **Settings → Extensions → Add** (nhận folder, file zip hoặc git URL).
+
+### Prompt chính (copy vào chat OpenChamber)
+
+```text
+Tạo giúp tôi một extension OpenChamber tên “Daily Standup” theo SDK @openchamber/sdk: panel hiển thị 3 việc gần nhất trong project, có nút “Start session” để mở phiên tóm tắt standup. Xuất đủ manifest, panel/index.html, panel/main.js đã build (IIFE) và hướng dẫn cài từ folder. Chỉ xin các capability cần thiết: prompt, sessions.
+```
+
+### Điều sẽ diễn ra
+
+1. Agent tạo folder `daily-standup/` gồm `package.json`, `panel/index.html`, `panel/main.js`; build bundle bằng `openchamber-guest-bundle` hoặc esbuild (IIFE), rồi in đường dẫn folder.
+2. Vào **Settings → Extensions → Add**, dán đường dẫn folder (hoặc chọn folder) → hộp thoại liệt kê quyền (**prompt**, **sessions**) → **Allow and enable**.
+3. Icon **Standup** xuất hiện trên panel rail; bấm vào thấy panel; bấm **Start session** để mở session tóm tắt standup.
+4. Sửa extension: nhờ agent sửa file hoặc sửa trực tiếp, reload panel để thấy thay đổi; gỡ bằng **Disable / Uninstall** trong Settings → Extensions.
+
+### Biến thể nên thử
+
+| Mục đích | Prompt |
+| --- | --- |
+| Theme riêng — `/new-theme` | `Tạo theme OpenChamber tên “Forest dusk”: nền tối xanh rêu, accent cam đất, pattern dots mờ.` → file theme trong `~/.config/openchamber/themes/`; chọn ở Settings → Appearance; tải `.octheme` để chia sẻ cho đồng nghiệp. |
+| Skill cho agent | `Thêm skill release-notes trong .opencode/skills/release-notes/SKILL.md để agent viết changelog theo format của team.` → commit vào repo, cả team dùng chung. |
+| Đóng gói OpenCode plugin | `Thêm OpenCode plugin vào extension để đăng ký tool standup_tasks.` → bật `contributes.opencodePlugin`; duyệt thêm quyền **Add a plugin to OpenCode**. |
+| Extension thêm action / page | `Thêm action “Tạo standup” vào menu message và một trang full-screen hiển thị lịch sử standup.` → manifest thêm `contributes.actions`, `contributes.page: true`. |
+
+### Nếu trục trặc
+
+- **Không thấy icon:** kiểm tra **Settings → Extensions** đã **Allow and enable**; lỗi manifest thường ở `apiVersion: 1`, `version` không phải semver, hoặc thiếu `panel.entry`.
+- **Panel trắng:** mở DevTools của panel; thường do bundle chưa đúng IIFE hoặc gọi `connectHost()` ngoài top-level; nhờ agent sửa và build lại.
+- **Không chạy trong VS Code:** đúng thiết kế — extension chạy trên web/desktop/mobile qua OpenChamber server đã cài, không load trong VS Code.
+- **Chỉ muốn đổi giao diện:** đừng viết extension — dùng `/new-theme` hoặc import theme VS Code từ Open VSX (Settings → Appearance).
+
+---
+
+## Bonus — Use cases hằng ngày (slide 13)
+
+Sáu việc nên thử giao cho OpenChamber; prompt đầy đủ nằm trên slide 13 và có thể copy từ đó.
 
 | Use case | Nhịp | Tính năng ghép |
 | --- | --- | --- |
@@ -241,16 +284,17 @@ Sáu việc nên thử giao cho OpenChamber; prompt đầy đủ nằm trên sli
 
 ---
 
-## Kịch bản 15–18 phút cho cả 5 demo
+## Kịch bản 18–22 phút cho cả 6 demo
 
 | Thời lượng | Nội dung |
 | --- | --- |
-| 0:00 – 0:45 | Mở slide 07–11, giới thiệu 5 tính năng; demo dùng chung project + OpenCode Go |
+| 0:00 – 0:45 | Mở slide 07–12, giới thiệu 6 tính năng; demo dùng chung project + OpenCode Go |
 | 0:45 – 3:00 | Demo 1 — Session: tạo session + worktree; mở session con; Mark done |
 | 3:00 – 5:30 | Demo 2 — HTML render: chọn A + ghi chú; Open full screen / Download HTML; nói nhanh answerLater + share |
 | 5:30 – 7:30 | Demo 3 — Secret cards: `secret.request` → nhập secret giả trên card → `secret.run` output che → `secret.forget` |
 | 7:30 – 11:30 | Demo 4 — Workflows: duyệt plan + model, bấm Run workflow; xem Progress/Result; thử Stop → Resume |
 | 11:30 – 15:00 | Demo 5 — Scheduled tasks: tạo Morning digest, Run now, xem Skipped khi không có commit; nói nhanh loop + Run as goal |
-| 15:00 – 16:30 | Chốt: quyền vẫn ở người dùng; mọi thứ cần OpenChamber server đi kèm; theo dõi quota OpenCode Go |
+| 15:00 – 18:30 | Demo 6 — Tùy biến: prompt tạo extension “Daily Standup” → cài từ folder → duyệt quyền → bấm Start session; nói nhanh `/new-theme`, skill và OpenCode plugin |
+| 18:30 – 20:00 | Chốt: quyền vẫn ở người dùng; mọi thứ cần OpenChamber server đi kèm; theo dõi quota OpenCode Go |
 
-**Mẹo:** ở slide 04, bấm thẳng vào 4 thẻ tính năng để mở **Feature preview** với demo tương tác (Multi-run, Leads & Goals, Preview & Walkthrough, GitHub & Remote); `Esc` để đóng. Bấm `D` trên slide 07–11 để mở runbook ngay trong lúc trình bày; nút **Copy prompt** đưa prompt vào clipboard. Dùng `N` để xem ghi chú người nói, `O` để nhảy nhanh giữa các slide, `T` để đổi theme, `M` để mở **Prezi map** (toàn cảnh → bấm slide để bay vào, `←` `→` để đi theo hành trình, `0` về toàn cảnh, `Esc` thoát).
+**Mẹo:** ở slide 04, bấm thẳng vào 4 thẻ tính năng để mở **Feature preview** với demo tương tác **có nhánh What-if** (Multi-run 1/3/5 model, Leads có/không Goal, Preview chỉ-vào-UI vs mô-tả-bằng-lời, GitHub có/không Private Relay); `Esc` để đóng. Bấm `D` trên slide 07–12 để mở runbook ngay trong lúc trình bày; nút **Copy prompt** đưa prompt vào clipboard. Dùng `N` để xem ghi chú người nói, `O` để nhảy nhanh giữa các slide, `T` để đổi theme, `M` để mở **Prezi map** (toàn cảnh → bấm slide để bay vào, `←` `→` để đi theo hành trình, `0` về toàn cảnh, `Esc` thoát).

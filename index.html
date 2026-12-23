@@ -144,7 +144,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: claude.com/pricing · openchamber.dev/blog/opencode-vs-claude-code (18/12/2026) · OpenCode Go docs</span>
-        <span>02 / 19</span>
+        <span>02 / 20</span>
       </footer>
     </section>
 
@@ -217,7 +217,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber README · OpenCode docs (providers, Claude Agent) · OpenCode Go docs</span>
-        <span>03 / 19</span>
+        <span>03 / 20</span>
       </footer>
     </section>
 
@@ -277,7 +277,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: openchamber.dev &amp; GitHub README (13.9k ★, MIT, v2.11.1) — chốt 22/12/2026</span>
-        <span>04 / 19</span>
+        <span>04 / 20</span>
       </footer>
     </section>
 
@@ -391,7 +391,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber README &amp; docs · Multi-run / Fusion · Hạn mức Go theo OpenCode Go models API (22/12/2026)</span>
-        <span>05 / 19</span>
+        <span>05 / 20</span>
       </footer>
     </section>
 
@@ -456,7 +456,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber docs — GitHub, Leads, Session Goals, Preview, Walkthrough, Remote, Mobile</span>
-        <span>06 / 19</span>
+        <span>06 / 20</span>
       </footer>
     </section>
 
@@ -567,7 +567,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: docs.openchamber.dev/agent-control-tool · /sessions-in-work · /sidebar · /permissions; OpenChamber agent-tool docs — chốt 22/12/2026</span>
-        <span>07 / 19</span>
+        <span>07 / 20</span>
       </footer>
     </section>
 
@@ -680,7 +680,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: docs.openchamber.dev/agent-pages · /agent-control-tool; OpenChamber agent-tool docs — chốt 22/12/2026</span>
-        <span>08 / 19</span>
+        <span>08 / 20</span>
       </footer>
     </section>
 
@@ -783,7 +783,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: docs.openchamber.dev/agent-control-tool · OpenChamber agent-tool docs (openchamber_secret) — chốt 22/12/2026</span>
-        <span>09 / 19</span>
+        <span>09 / 20</span>
       </footer>
     </section>
 
@@ -918,7 +918,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: docs.openchamber.dev/workflows · OpenChamber agent-tool docs (openchamber_workflow) — chốt 22/12/2026</span>
-        <span>10 / 19</span>
+        <span>10 / 20</span>
       </footer>
     </section>
 
@@ -1050,14 +1050,128 @@
 
       <footer class="s-foot">
         <span>Nguồn: docs.openchamber.dev/scheduled-tasks · /agent-control-tool · OpenChamber agent-tool docs — chốt 22/12/2026</span>
-        <span>11 / 19</span>
+        <span>11 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 12 USE CASES -->
-    <section class="slide" id="s12" data-title="Use cases: 6 việc hằng ngày nên giao cho OpenChamber">
+    <!-- ============================================================ 12 CUSTOMIZE & EXTEND -->
+    <section class="slide" id="s12" data-title="Tùy biến OpenChamber: tự tạo extension, theme, agent">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>11 · Use cases · Việc hằng ngày</div>
+        <div class="kicker" style="--k:var(--blue)"><span class="dot"></span>11 · Tùy biến &amp; mở rộng · SDK</div>
+        <div class="s-head-right">
+          <button class="demo-btn" type="button" data-demo-open title="Mở demo runbook cho tính năng này"><span class="db-play">▶</span> Demo runbook <kbd>D</kbd></button>
+          <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
+        </div>
+      </header>
+      <h2 class="s-title" data-anim style="--i:1">Tùy biến OpenChamber: <span class="t-lime">extension, theme, agent</span>.</h2>
+      <p class="s-lede" data-anim style="--i:2">OpenChamber mở ở cả hai lớp: <b>giao diện</b> (extension, theme, editor) và <b>agent</b> (skills, agents, MCP, plugin). Đóng gói thành repo để cả team dùng chung.</p>
+
+      <div class="s-body">
+        <div class="cx-grid">
+          <div class="cx-left">
+            <div class="cx-window" data-anim style="--i:3">
+              <div class="cx-top">
+                <span class="cx-dots"><i></i><i></i><i></i></span>
+                <b>Extensions</b><span class="cx-sep">/</span><span>my-standup</span>
+                <span class="cx-badge">Cài từ folder</span>
+                <em>Settings → Extensions</em>
+              </div>
+              <div class="cx-body">
+                <aside class="cx-tree">
+                  <div class="ct-head">my-standup/</div>
+                  <div class="ct-item active">package.json</div>
+                  <div class="ct-item">panel/index.html</div>
+                  <div class="ct-item">panel/main.js</div>
+                  <div class="ct-item">icon.svg</div>
+                  <div class="ct-sep"></div>
+                  <div class="ct-label">QUYỀN XIN CẤP</div>
+                  <div class="ct-perm">prompt <i>gửi message vào session</i></div>
+                  <div class="ct-perm">sessions <i>mở / tạo session</i></div>
+                  <div class="ct-perm">files <i>đọc-ghi file project</i></div>
+                </aside>
+                <div class="cx-code">
+                  <div class="cx-code-bar"><span>package.json</span><span>manifest · rút gọn</span></div>
+<pre>{
+  <span class="k">"name"</span>: <span class="s">"@acme/standup"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="k">"openchamber"</span>: {
+    <span class="k">"apiVersion"</span>: <span class="n">1</span>,
+    <span class="k">"id"</span>: <span class="s">"acme-standup"</span>,
+    <span class="k">"name"</span>: <span class="s">"Standup"</span>,
+    <span class="k">"icon"</span>: <span class="s">"window"</span>,
+    <span class="k">"contributes"</span>: {
+      <span class="k">"panel"</span>: { <span class="k">"entry"</span>: <span class="s">"panel/index.html"</span> },
+      <span class="k">"attach"</span>: <span class="s">"dialog"</span>,
+      <span class="k">"page"</span>: <span class="n">true</span>,
+      <span class="k">"actions"</span>: [
+        { <span class="k">"id"</span>: <span class="s">"brief"</span>, <span class="k">"label"</span>: <span class="s">"Tạo standup"</span>, <span class="k">"where"</span>: <span class="s">"message"</span> }
+      ],
+      <span class="k">"capabilities"</span>: [<span class="s">"prompt"</span>, <span class="s">"sessions"</span>]
+    }
+  }
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="cx-flow" data-anim style="--i:4">
+              <div class="cf-step"><span>01</span><b>Tạo folder</b><small>package.json + panel/*</small></div>
+              <i>→</i>
+              <div class="cf-step"><span>02</span><b>Add ở Settings</b><small>folder · zip · git URL</small></div>
+              <i>→</i>
+              <div class="cf-step"><span>03</span><b>Duyệt quyền</b><small>capabilities một lần</small></div>
+              <i>→</i>
+              <div class="cf-step lime"><span>04</span><b>Icon lên rail</b><small>panel + page + actions</small></div>
+            </div>
+
+            <div class="cx-kinds" data-anim style="--i:5">
+              <b>Extension thêm được</b>
+              <span>Panel rail</span><span>Full-screen page</span><span>Action trong menu</span><span>Slash command</span>
+              <span>File editor</span><span>Work Status</span><span>Git host · Tracker</span><span>Usage provider</span><span>OpenCode plugin</span>
+            </div>
+          </div>
+
+          <div class="cx-info">
+            <article class="cx-card blue" data-anim style="--i:6">
+              <div class="sic-head"><span class="sic-num">01</span><b>Extension &amp; SDK</b></div>
+              <ul class="cx-list">
+                <li>Folder 3 file: <code>package.json</code> + <code>panel/index.html</code> + <code>panel/main.js</code>; gọi host qua <code>connectHost()</code>.</li>
+                <li>Panel rail, trang full-screen, action trong menu, slash command, file editor, Work Status, provider logo…</li>
+                <li>Cài từ folder / zip / git URL; quyền (<code>prompt</code>, <code>sessions</code>, <code>files</code>…) duyệt một lần, gỡ bất cứ lúc nào.</li>
+              </ul>
+            </article>
+
+            <article class="cx-card lime" data-anim style="--i:7">
+              <div class="sic-head"><span class="sic-num">02</span><b>Theme &amp; giao diện</b></div>
+              <ul class="cx-list">
+                <li><code>/new-theme</code> trong chat hoặc file <code>.octheme</code>; chia sẻ 1 file kèm ảnh + font.</li>
+                <li>Import theme VS Code từ Open VSX; nền, pattern, corners, parts, font riêng.</li>
+                <li>Theme phản ứng theo trạng thái: activity (busy / waiting / failed) và daypart (morning → night).</li>
+              </ul>
+            </article>
+
+            <article class="cx-card coral" data-anim style="--i:8">
+              <div class="sic-head"><span class="sic-num">03</span><b>Agent, skills &amp; repo</b></div>
+              <ul class="cx-list">
+                <li>Skills, custom agents, commands, MCP, OpenCode plugin — cấu hình trong <code>.opencode/</code> và <code>AGENTS.md</code>.</li>
+                <li>Workflow <code>.openchamber/workflows/</code>, loop <code>.agents/loops/</code>, project actions: commit vào repo cho cả team.</li>
+                <li>Extension có thể đóng gói kèm OpenCode plugin, skills và instructions — cài một lần, dùng chung.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>Nguồn: docs.openchamber.dev/extensions · /sdk · /themes; OpenChamber SDK API — chốt 23/12/2026</span>
+        <span>12 / 20</span>
+      </footer>
+    </section>
+
+    <!-- ============================================================ 13 USE CASES -->
+    <section class="slide" id="s13" data-title="Use cases: 6 việc hằng ngày nên giao cho OpenChamber">
+      <header class="s-head" data-anim>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>12 · Use cases · Việc hằng ngày</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">6 việc hằng ngày nên giao cho <span class="t-lime">OpenChamber</span>.</h2>
@@ -1125,14 +1239,14 @@
 
       <footer class="s-foot">
         <span>Gợi ý kịch bản từ các tính năng slide 04–11 · Prompt ví dụ, kết quả tuỳ repo và model — chốt 22/12/2026</span>
-        <span>12 / 19</span>
+        <span>13 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 13 GO ECONOMICS -->
-    <section class="slide" id="s13" data-title="OpenCode Go $10: từ $15 đến $200 usage mỗi tháng">
+    <!-- ============================================================ 14 GO ECONOMICS -->
+    <section class="slide" id="s14" data-title="OpenCode Go $10: từ $15 đến $200 usage mỗi tháng">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>12 · OpenCode Go · $10</div>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>13 · OpenCode Go · $10</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">$10 mua bao nhiêu? <span class="t-lime">Từ $15 đến $200 usage.</span></h2>
@@ -1204,14 +1318,14 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenCode Go models API (opencode.ai/inference/go/v1/models) &amp; docs — chốt 22/12/2026; giá chưa gồm thuế</span>
-        <span>13 / 19</span>
+        <span>14 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 14 QUOTA -->
-    <section class="slide" id="s14" data-title="Cơ chế quota: 5 giờ · tuần · tháng">
+    <!-- ============================================================ 15 QUOTA -->
+    <section class="slide" id="s15" data-title="Cơ chế quota: 5 giờ · tuần · tháng">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>13 · Cơ chế quota</div>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>14 · Cơ chế quota</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">Không phải “không giới hạn”. <span class="t-lime">Là ba cửa sổ rõ ràng.</span></h2>
@@ -1294,14 +1408,14 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenCode Go docs — Usage limits, Usage beyond limits; models API (22/12/2026)</span>
-        <span>14 / 19</span>
+        <span>15 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 15 COMPARISON -->
-    <section class="slide" id="s15" data-title="So sánh trực tiếp: OpenChamber + Go và Claude Code">
+    <!-- ============================================================ 16 COMPARISON -->
+    <section class="slide" id="s16" data-title="So sánh trực tiếp: OpenChamber + Go và Claude Code">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--coral)"><span class="dot"></span>14 · So sánh</div>
+        <div class="kicker" style="--k:var(--coral)"><span class="dot"></span>15 · So sánh</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">OpenChamber + Go <span class="t-muted">vs</span> Claude Code</h2>
@@ -1374,14 +1488,14 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber blog “OpenCode vs Claude Code” (18/12/2026) · claude.com/pricing · OpenCode Go docs · models API — chốt 22/12/2026</span>
-        <span>15 / 19</span>
+        <span>16 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 16 CHOOSE -->
-    <section class="slide" id="s16" data-title="Chọn theo công việc — và combo thực dụng nhất">
+    <!-- ============================================================ 17 CHOOSE -->
+    <section class="slide" id="s17" data-title="Chọn theo công việc — và combo thực dụng nhất">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>15 · Lựa chọn</div>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>16 · Lựa chọn</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">Không cần chọn phe. <span class="t-muted">Chọn theo công việc.</span></h2>
@@ -1439,14 +1553,14 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber blog (18/12/2026) · Claude pricing · OpenCode Go docs · Claude Agent docs — chốt 22/12/2026</span>
-        <span>16 / 19</span>
+        <span>17 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 17 GET STARTED -->
-    <section class="slide" id="s17" data-title="Bắt đầu trong 10 phút">
+    <!-- ============================================================ 18 GET STARTED -->
+    <section class="slide" id="s18" data-title="Bắt đầu trong 10 phút">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>16 · Bắt đầu</div>
+        <div class="kicker" style="--k:var(--lime)"><span class="dot"></span>17 · Bắt đầu</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">Từ $0 đến session đầu tiên <span class="t-lime">trong 10 phút</span>.</h2>
@@ -1503,14 +1617,14 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenChamber README (Quick start) · OpenCode Go docs · docs.openchamber.dev/install</span>
-        <span>17 / 19</span>
+        <span>18 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 18 CAVEATS -->
-    <section class="slide" id="s18" data-title="Điểm mạnh thật, giới hạn cũng thật">
+    <!-- ============================================================ 19 CAVEATS -->
+    <section class="slide" id="s19" data-title="Điểm mạnh thật, giới hạn cũng thật">
       <header class="s-head" data-anim>
-        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>17 · Lưu ý</div>
+        <div class="kicker" style="--k:var(--amber)"><span class="dot"></span>18 · Lưu ý</div>
         <div class="s-brand">OpenChamber <b>×</b> OpenCode Go</div>
       </header>
       <h2 class="s-title" data-anim style="--i:1">Điểm mạnh thật. <span class="t-coral">Giới hạn cũng thật.</span></h2>
@@ -1548,12 +1662,12 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenCode Go docs &amp; models API · OpenChamber blog (18/12/2026) · OpenCode permissions docs · Anthropic legal</span>
-        <span>18 / 19</span>
+        <span>19 / 20</span>
       </footer>
     </section>
 
-    <!-- ============================================================ 19 CLOSING -->
-    <section class="slide slide-end" id="s19" data-title="Kết luận: $10 mua một cách làm việc khác">
+    <!-- ============================================================ 20 CLOSING -->
+    <section class="slide slide-end" id="s20" data-title="Kết luận: $10 mua một cách làm việc khác">
       <img class="cover-art" src="assets/chamber-layers.webp" alt="" aria-hidden="true">
 
       <header class="s-head" data-anim>
@@ -1594,7 +1708,7 @@
 
       <footer class="s-foot">
         <span>Nguồn: OpenCode Go docs &amp; models API (22/12/2026) · openchamber.dev &amp; GitHub README · OpenChamber blog (18/12/2026) · claude.com/pricing</span>
-        <span>19 / 19</span>
+        <span>20 / 20</span>
       </footer>
     </section>
 
@@ -1625,7 +1739,7 @@
 
 <nav class="chrome" id="chrome" aria-label="Điều khiển slide">
   <button id="btnPrev" type="button" aria-label="Slide trước" title="Slide trước (←)"><svg><use href="#i-left"/></svg></button>
-  <span class="counter" id="counter"><b>01</b> / 19</span>
+  <span class="counter" id="counter"><b>01</b> / 20</span>
   <button id="btnNext" type="button" aria-label="Slide sau" title="Slide sau (→)"><svg><use href="#i-right"/></svg></button>
   <span class="sep" aria-hidden="true"></span>
   <button id="btnOverview" type="button" aria-label="Tổng quan slide" title="Tổng quan (O)"><svg><use href="#i-grid"/></svg></button>
@@ -1639,7 +1753,7 @@
 <!-- overview overlay -->
 <div class="overlay" id="overview" role="dialog" aria-modal="true" aria-labelledby="overviewTitle" aria-hidden="true">
   <div class="ov-head">
-    <h2 id="overviewTitle">Tổng quan slide <span>19 slide · bấm để chuyển</span></h2>
+    <h2 id="overviewTitle">Tổng quan slide <span>20 slide · bấm để chuyển</span></h2>
     <button class="ov-close" id="ovClose" type="button" aria-label="Đóng tổng quan"><svg width="15" height="15"><use href="#i-close"/></svg></button>
   </div>
   <div class="ov-grid" id="ovGrid"></div>
@@ -1647,7 +1761,7 @@
 
 <!-- speaker notes -->
 <aside class="notes-panel" id="notesPanel" aria-live="polite" aria-label="Ghi chú người nói">
-  <div class="np-head"><b>Ghi chú người nói</b><span id="npMeta">01 / 19 · 1 phút</span></div>
+  <div class="np-head"><b>Ghi chú người nói</b><span id="npMeta">01 / 20 · 1 phút</span></div>
   <h3 id="npTitle"></h3>
   <ul id="npList"></ul>
 </aside>
@@ -1689,7 +1803,7 @@
   <div class="help-row"><span>Tổng quan slide</span><span><kbd>O</kbd></span></div>
   <div class="help-row"><span>Prezi map (bay / zoom)</span><span><kbd>M</kbd></span></div>
   <div class="help-row"><span>Ghi chú người nói</span><span><kbd>N</kbd></span></div>
-  <div class="help-row"><span>Demo runbook (slide 07–11)</span><span><kbd>D</kbd></span></div>
+  <div class="help-row"><span>Demo runbook (slide 07–12)</span><span><kbd>D</kbd></span></div>
   <div class="help-row"><span>Đổi theme (Obsidian → Paper → Cobalt)</span><span><kbd>T</kbd></span></div>
   <div class="help-row"><span>Toàn màn hình</span><span><kbd>F</kbd></span></div>
   <div class="help-row"><span>Đóng lớp phủ</span><span><kbd>Esc</kbd></span></div>
@@ -1731,110 +1845,140 @@
 <template id="fx-tpl-multirun">
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
-.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:11px 14px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#c9f27a;text-transform:uppercase}
 h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
 .st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
-.task{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(243,238,228,.04);margin-bottom:8px}
-.task .p{width:22px;height:22px;border-radius:7px;background:#c9f27a;color:#10140a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
-.task div{min-width:0;line-height:1.25}
-.task b{display:block;font-size:12px;font-weight:650}
-.task small{display:block;font-size:9.5px;color:#8f8c80}
-.task button{margin-left:auto;appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 10.5px "Manrope",sans-serif;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.what{display:flex;align-items:center;gap:5px;margin-bottom:7px;flex-wrap:nowrap}
+.wl{font:500 7.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#757569;text-transform:uppercase;margin-right:2px;white-space:nowrap}
+.what button{appearance:none;border:1px solid rgba(243,238,228,.14);background:rgba(255,255,255,.03);color:#b9b5a8;border-radius:999px;padding:5px 9px;font:600 9.5px "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.what button:hover{border-color:rgba(201,242,122,.4);color:#f3eee4}
+.what button.on{background:rgba(201,242,122,.14);border-color:rgba(201,242,122,.5);color:#c9f27a}
+.wres{margin-left:auto;font:500 8px ui-monospace,monospace;color:#85857a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(243,238,228,.04);margin-bottom:7px}
+.task .p{width:21px;height:21px;border-radius:7px;background:#c9f27a;color:#10140a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
+.task div{min-width:0;line-height:1.2}
+.task b{display:block;font-size:11.5px;font-weight:650}
+.task small{display:block;font-size:9px;color:#8f8c80;margin-top:1px}
+.task button{margin-left:auto;appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 10px "Manrope",sans-serif;padding:6px 9px;cursor:pointer;white-space:nowrap}
 .task button:disabled{opacity:.45;cursor:default}
 .lanes{display:grid;gap:4px}
-.lane{display:grid;grid-template-columns:7px 1fr 88px 64px;align-items:center;gap:8px;min-height:34px;padding:4px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.025);transition:border-color .25s,background .25s}
+.lane{display:grid;grid-template-columns:7px 1fr 88px 64px;align-items:center;gap:8px;min-height:31px;padding:3px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.025);transition:border-color .25s,background .25s}
 .lane .d{width:6px;height:6px;border-radius:50%;background:#55564b}
 .lane.run .d{background:#9db9f5;animation:pl 1.1s ease-out infinite}
 .lane.pass .d{background:#c9f27a}.lane.fail .d{background:#ea9678}
 .lane.pass,.lane.fail{background:rgba(255,255,255,.035)}
 .lane.pick{border-color:rgba(201,242,122,.5);background:rgba(201,242,122,.09)}
 .lane.fuse{border-color:rgba(157,185,245,.45);background:rgba(157,185,245,.08)}
-.lane b{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lane small{display:block;font:500 7.8px/1.2 ui-monospace,monospace;color:#85857a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane b{display:block;font-size:10.8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane small{display:block;font:500 7.5px/1.2 ui-monospace,monospace;color:#85857a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lane .s{justify-self:end;font:500 8px/1 ui-monospace,monospace;letter-spacing:.03em;color:#757569;white-space:nowrap}
 .lane.run .s{color:#9db9f5}.lane.pass .s{color:#c9f27a}.lane.fail .s{color:#ea9678}
 .lane .df{justify-self:end;font:500 9px/1 ui-monospace,monospace;white-space:nowrap;opacity:0;transition:opacity .25s}
 .lane.pass .df,.lane.fail .df{opacity:1}
 .df .a{color:#c9f27a}.df .r{color:#ea9678}.df .x{color:#757569}
-.foot{display:flex;align-items:center;gap:8px;margin-top:9px;min-height:30px}
-.note{flex:1;min-width:0;font-size:10.5px;line-height:1.35;color:#a5a294}
+.foot{display:flex;align-items:center;gap:8px;margin-top:7px;min-height:28px}
+.note{flex:1;min-width:0;font-size:10.2px;line-height:1.35;color:#a5a294}
 .note b{color:#ece8dc;font-weight:600}
 .acts{display:flex;gap:5px;flex:0 0 auto}
-.acts button{appearance:none;border:1px solid rgba(243,238,228,.16);border-radius:8px;background:rgba(255,255,255,.04);color:#d8d4c7;font:600 9px "Manrope",sans-serif;padding:6px 8px;cursor:pointer;white-space:nowrap}
+.acts button{appearance:none;border:1px solid rgba(243,238,228,.16);border-radius:8px;background:rgba(255,255,255,.04);color:#d8d4c7;font:600 9px "Manrope",sans-serif;padding:5px 8px;cursor:pointer;white-space:nowrap}
 .acts button:hover:not(:disabled){border-color:#c9f27a;color:#c9f27a}
 .acts button:disabled{opacity:.35;cursor:default}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
-@media(max-width:520px){.lane{grid-template-columns:7px 1fr 72px 56px}.lane small{display:none}}
+@media(max-width:520px){.wres{display:none}.lane{grid-template-columns:7px 1fr 70px 56px}.lane small{display:none}}
 </style></head><body>
-<div class="h"><div><span class="k">Multi-run · 5 model · 5 worktree</span><h4>Fix flaky upload test</h4></div><span class="st" id="st">Sẵn sàng</span></div>
-<div class="task"><span class="p">▸</span><div><b>Cùng một prompt</b><small>1 repo · 5 worktree · nhánh chính không bị trộn</small></div><button id="run" type="button">▶ Chạy 5 model</button></div>
-<div class="lanes" id="lanes">
-  <div class="lane"><span class="d"></span><div><b>DeepSeek V4.1 Flash 1214</b><small>opencode-go · $100 usage/tháng · worktree #1</small></div><span class="s">chờ</span><span class="df"></span></div>
-  <div class="lane"><span class="d"></span><div><b>GLM-5.3</b><small>opencode-go · $200 usage/tháng · worktree #2</small></div><span class="s">chờ</span><span class="df"></span></div>
-  <div class="lane"><span class="d"></span><div><b>Kimi K3.1 Pro</b><small>opencode-go · $60 usage/tháng · worktree #3</small></div><span class="s">chờ</span><span class="df"></span></div>
-  <div class="lane"><span class="d"></span><div><b>Claude Haiku 5.5</b><small>opencode-go · $15 usage/tháng · worktree #4</small></div><span class="s">chờ</span><span class="df"></span></div>
-  <div class="lane"><span class="d"></span><div><b>Qwen3.8 Max</b><small>opencode-go · $15 usage/tháng · worktree #5</small></div><span class="s">chờ</span><span class="df"></span></div>
-</div>
-<div class="foot"><span class="note" id="note">Bấm <b>“Chạy 5 model”</b> để xem 5 agent làm song song.</span><div class="acts"><button id="pick" type="button" disabled>Chọn bản tốt nhất</button><button id="fuse" type="button" disabled>Fusion 4 bản pass</button></div></div>
+<div class="h"><div><span class="k">Multi-run · what-if số model</span><h4>Fix flaky upload test</h4></div><span class="st" id="st">Sẵn sàng</span></div>
+<div class="what" id="what"><span class="wl">What-if</span><button type="button" data-n="1">1 model</button><button type="button" data-n="3">3 model</button><button type="button" data-n="5" class="on">5 model</button><span class="wres" id="wres">5 worktree · 4 bản pass để so sánh</span></div>
+<div class="task"><span class="p">▸</span><div><b>Cùng một prompt</b><small id="taskSub">1 repo · 5 worktree · nhánh chính không bị trộn</small></div><button id="run" type="button">▶ Chạy 5 model</button></div>
+<div class="lanes" id="lanes"></div>
+<div class="foot"><span class="note" id="note">Bấm <b>“Chạy 5 model”</b> để xem các agent làm song song.</span><div class="acts"><button id="pick" type="button" disabled>Chọn bản tốt nhất</button><button id="fuse" type="button" disabled>Fusion</button></div></div>
 <script>
 (() => {
-  const lanes=[...document.querySelectorAll('.lane')], runBtn=document.getElementById('run'), pickBtn=document.getElementById('pick'), fuseBtn=document.getElementById('fuse'), note=document.getElementById('note'), st=document.getElementById('st');
-  const data=[{s:'✓ pass',df:'<span class="a">+42</span> <span class="r">−18</span>',t:600},{s:'✓ pass',df:'<span class="a">+51</span> <span class="r">−22</span>',t:850},{s:'✓ pass',df:'<span class="a">+37</span> <span class="r">−19</span>',t:1100},{s:'✓ pass',df:'<span class="a">+29</span> <span class="r">−14</span>',t:1300},{s:'✕ timeout',df:'<span class="x">—</span>',t:1550}];
-  let timers=[], finished=false;
-  function reset(){ timers.forEach(clearTimeout); timers=[]; finished=false; pickBtn.disabled=true; fuseBtn.disabled=true; pickBtn.textContent='Chọn bản tốt nhất'; fuseBtn.textContent='Fusion 4 bản pass'; runBtn.disabled=false; runBtn.textContent='▶ Chạy 5 model'; st.textContent='Sẵn sàng'; note.innerHTML='Bấm <b>“Chạy 5 model”</b> để xem 5 agent làm song song.'; lanes.forEach(l=>{ l.className='lane'; l.querySelector('.s').textContent='chờ'; l.querySelector('.df').innerHTML=''; }); }
-  function done(i){ const l=lanes[i], d=data[i]; l.className='lane '+(i===4?'fail':'pass'); l.querySelector('.s').textContent=d.s; l.querySelector('.df').innerHTML=d.df; if(i===4) finish(); }
-  function finish(){ finished=true; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; st.textContent='Hoàn tất · 4/5 pass'; note.innerHTML='4/5 model pass. <b>Chọn bản tốt nhất</b> hoặc để <b>Fusion</b> trộn phần mạnh nhất.'; pickBtn.disabled=false; fuseBtn.disabled=false; }
-  runBtn.onclick=()=>{ reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; lanes.forEach((l,i)=>{ l.className='lane run'; l.querySelector('.s').textContent='đang chạy…'; timers.push(setTimeout(()=>done(i), data[i].t)); }); };
-  pickBtn.onclick=()=>{ if(!finished) return; lanes.forEach(l=>l.classList.remove('pick','fuse')); lanes[0].classList.add('pick'); pickBtn.textContent='✓ Đã chọn DeepSeek'; pickBtn.disabled=true; note.innerHTML='Đã chọn <b>DeepSeek V4.1 Flash</b> · +42 −18 · nhánh chính vẫn sạch, 4 worktree còn lại bỏ được.'; };
-  fuseBtn.onclick=()=>{ if(!finished) return; lanes.forEach((l,i)=>{ l.classList.remove('pick'); if(i<4) l.classList.add('fuse'); }); fuseBtn.textContent='✓ Đã Fusion'; fuseBtn.disabled=true; pickBtn.disabled=true; st.textContent='Fusion xong'; note.innerHTML='Fusion trộn 4 bản pass thành <b>1 session mới: +28 −11 · 3 files</b>. Giữ nguyên bản gốc nếu muốn.'; };
+  const POOL=[
+    {name:'DeepSeek V4.1 Flash 1214',meta:'opencode-go · $100 usage/tháng',s:'✓ pass',df:'<span class="a">+42</span> <span class="r">−18</span>',ok:true,t:600},
+    {name:'GLM-5.3',meta:'opencode-go · $200 usage/tháng',s:'✓ pass',df:'<span class="a">+51</span> <span class="r">−22</span>',ok:true,t:850},
+    {name:'Kimi K3.1 Pro',meta:'opencode-go · $60 usage/tháng',s:'✓ pass',df:'<span class="a">+37</span> <span class="r">−19</span>',ok:true,t:1100},
+    {name:'Claude Haiku 5.5',meta:'opencode-go · $15 usage/tháng',s:'✓ pass',df:'<span class="a">+29</span> <span class="r">−14</span>',ok:true,t:1300},
+    {name:'Qwen3.8 Max',meta:'opencode-go · $15 usage/tháng',s:'✕ timeout',df:'<span class="x">—</span>',ok:false,t:1500}
+  ];
+  const SETS={1:[0],3:[0,1,4],5:[0,1,2,3,4]};
+  const labels={1:'1 model · 1 worktree · không có bản để so sánh',3:'3 worktree · 2 bản pass để so sánh',5:'5 worktree · 4 bản pass để so sánh'};
+  const lanesEl=document.getElementById('lanes'), runBtn=document.getElementById('run'), pickBtn=document.getElementById('pick'), fuseBtn=document.getElementById('fuse'), note=document.getElementById('note'), st=document.getElementById('st'), wres=document.getElementById('wres'), taskSub=document.getElementById('taskSub');
+  const whatBtns=[...document.querySelectorAll('#what button')];
+  let n=5, timers=[], finished=false;
+  function renderLanes(){ lanesEl.innerHTML=SETS[n].map((pi,pos)=>{ const d=POOL[pi]; return '<div class="lane"><span class="d"></span><div><b>'+d.name+'</b><small>'+d.meta+' · worktree #'+(pos+1)+'</small></div><span class="s">chờ</span><span class="df"></span></div>'; }).join(''); }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; finished=false; renderLanes();
+    pickBtn.disabled=true; fuseBtn.disabled=true; pickBtn.textContent='Chọn bản tốt nhất'; fuseBtn.textContent='Fusion';
+    runBtn.disabled=false; runBtn.textContent='▶ Chạy '+n+' model'; st.textContent='Sẵn sàng'; taskSub.textContent='1 repo · '+n+' worktree · nhánh chính không bị trộn'; wres.textContent=labels[n];
+    note.innerHTML='Bấm <b>“Chạy '+n+' model”</b> để xem '+(n===1?'một agent làm việc':'các agent làm song song')+'.';
+    whatBtns.forEach(b=>b.classList.toggle('on', Number(b.dataset.n)===n));
+  }
+  function done(pos){ const lane=lanesEl.children[pos], d=POOL[SETS[n][pos]]; lane.className='lane '+(d.ok?'pass':'fail'); lane.querySelector('.s').textContent=d.s; lane.querySelector('.df').innerHTML=d.df; if(pos===SETS[n].length-1) finish(); }
+  function finish(){
+    finished=true; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại';
+    const arr=SETS[n].map(i=>POOL[i]), passed=arr.filter(d=>d.ok).length;
+    st.textContent=passed+'/'+n+' pass'; pickBtn.disabled=false;
+    if(passed>=2){ fuseBtn.disabled=false; fuseBtn.textContent='Fusion '+passed+' bản pass'; note.innerHTML='<b>'+passed+'/'+n+' model pass.</b> Chọn bản tốt nhất hoặc để Fusion trộn '+passed+' bản mạnh nhất.'; }
+    else { fuseBtn.disabled=true; fuseBtn.textContent='Fusion cần ≥2 bản pass'; note.innerHTML='<b>1 model chạy xong.</b> Không có bản thứ hai để so sánh hay Fusion — thử What-if “3 model” hoặc “5 model”.'; }
+  }
+  runBtn.onclick=()=>{ reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; [...lanesEl.children].forEach((l,pos)=>{ l.className='lane run'; l.querySelector('.s').textContent='đang chạy…'; timers.push(setTimeout(()=>done(pos), POOL[SETS[n][pos]].t)); }); };
+  pickBtn.onclick=()=>{ if(!finished) return; const arr=SETS[n].map(i=>POOL[i]), passed=arr.filter(d=>d.ok).length; [...lanesEl.children].forEach((l,pos)=>{ l.classList.remove('pick','fuse'); if(pos===0) l.classList.add('pick'); }); pickBtn.textContent='✓ Đã chọn DeepSeek'; pickBtn.disabled=true; fuseBtn.disabled=true; note.innerHTML='Đã chọn <b>DeepSeek V4.1 Flash</b> · +42 −18 · '+(n===1?'nhánh chính vẫn sạch.':'còn '+(n-1)+' worktree bỏ được.')+' <span style="color:#85857a">('+passed+'/'+n+' pass)</span>'; };
+  fuseBtn.onclick=()=>{ if(!finished) return; const arr=SETS[n].map(i=>POOL[i]), passed=arr.filter(d=>d.ok).length; if(passed<2) return; [...lanesEl.children].forEach((l,pos)=>{ l.classList.remove('pick'); if(arr[pos].ok) l.classList.add('fuse'); }); fuseBtn.textContent='✓ Đã Fusion'; fuseBtn.disabled=true; pickBtn.disabled=true; st.textContent='Fusion xong'; note.innerHTML='Fusion trộn <b>'+passed+' bản pass</b> thành 1 session mới: <b>+28 −11 · 3 files</b>. Giữ nguyên bản gốc nếu muốn.'; };
+  whatBtns.forEach(b=>b.addEventListener('click',()=>{ n=Number(b.dataset.n); reset(); }));
   reset();
 })();
-</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</script></body></html>
 </template>
 
 <template id="fx-tpl-leads">
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(420px 200px at 100% 0%,rgba(234,150,120,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
-.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(234,150,120,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:11px 14px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#ea9678;text-transform:uppercase}
 h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
 .st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
-.goal{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid rgba(201,242,122,.22);border-radius:11px;background:rgba(201,242,122,.07);margin-bottom:7px}
+.what{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.wl{font:500 7.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#757569;text-transform:uppercase;margin-right:2px;white-space:nowrap}
+.what button{appearance:none;border:1px solid rgba(243,238,228,.14);background:rgba(255,255,255,.03);color:#b9b5a8;border-radius:999px;padding:5px 9px;font:600 9.5px "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.what button:hover{border-color:rgba(201,242,122,.4);color:#f3eee4}
+.what button.on{background:rgba(201,242,122,.14);border-color:rgba(201,242,122,.5);color:#c9f27a}
+.wres{margin-left:auto;font:500 8px ui-monospace,monospace;color:#85857a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goal{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid rgba(201,242,122,.22);border-radius:11px;background:rgba(201,242,122,.07);margin-bottom:6px}
 .goal .gk{flex:0 0 auto;font:500 8px/1 ui-monospace,monospace;letter-spacing:.1em;color:#c9f27a}
 .gitems{display:flex;gap:6px;flex-wrap:wrap;font-size:10px;color:#b9b5a8}
 .gitems span{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;border:1px solid rgba(243,238,228,.1);background:rgba(0,0,0,.18);white-space:nowrap}
 .gitems span.ok{color:#c9f27a;border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.08)}
 .gitems span.bad{color:#ea9678;border-color:rgba(234,150,120,.32);background:rgba(234,150,120,.08)}
-.lead{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:9px;padding:8px 10px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(255,255,255,.03);margin-bottom:6px;transition:border-color .25s,background .25s}
+.lead{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:9px;padding:7px 10px;border:1px solid rgba(243,238,228,.12);border-radius:11px;background:rgba(255,255,255,.03);margin-bottom:6px;transition:border-color .25s,background .25s}
 .lead.run{border-color:rgba(157,185,245,.42);background:rgba(157,185,245,.08)}
 .lead.done{border-color:rgba(201,242,122,.38);background:rgba(201,242,122,.07)}
+.lead.fail{border-color:rgba(234,150,120,.34);background:rgba(234,150,120,.07)}
 .dot{width:7px;height:7px;border-radius:50%;background:#55564b}
 .lead.run .dot,.sub.run .dot{background:#9db9f5;animation:pl 1.1s ease-out infinite}
-.lead.done .dot,.sub.done .dot{background:#c9f27a}.sub.fail .dot{background:#ea9678}
-.lead b,.sub b{display:block;font-size:11.5px;font-weight:600;line-height:1.25}
-.lead small,.sub small{display:block;font-size:9.3px;color:#8f8c80;margin-top:1px;line-height:1.25}
+.lead.done .dot,.sub.done .dot{background:#c9f27a}.lead.fail .dot,.sub.fail .dot{background:#ea9678}
+.lead b,.sub b{display:block;font-size:11.2px;font-weight:600;line-height:1.22}
+.lead small,.sub small{display:block;font-size:9px;color:#8f8c80;margin-top:1px;line-height:1.25}
 .lround,.ss{font:500 8px/1 ui-monospace,monospace;letter-spacing:.04em;color:#757569;white-space:nowrap}
 .lround{color:#9db9f5}
 .subs{display:grid;gap:4px;margin-left:16px;padding-left:12px;border-left:1px dashed rgba(243,238,228,.16)}
-.sub{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:8px;padding:6px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.022);transition:border-color .25s,background .25s}
+.sub{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(243,238,228,.08);border-radius:9px;background:rgba(255,255,255,.022);transition:border-color .25s,background .25s}
 .sub.run{border-color:rgba(157,185,245,.3);background:rgba(157,185,245,.06)}
 .sub.done{border-color:rgba(201,242,122,.25);background:rgba(201,242,122,.055)}
 .sub.fail{border-color:rgba(234,150,120,.34);background:rgba(234,150,120,.07)}
 .sub.run .ss{color:#9db9f5}.sub.done .ss{color:#c9f27a}.sub.fail .ss{color:#ea9678}
-.foot{display:flex;align-items:center;gap:8px;margin-top:9px;min-height:30px}
-.chk{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#b9b5a8;white-space:nowrap;cursor:pointer;flex:0 0 auto}
-.chk input{accent-color:#ea9678;width:12px;height:12px;margin:0}
-.note{flex:1;min-width:0;font-size:10.3px;line-height:1.35;color:#a5a294}
+.foot{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:30px}
+.note{flex:1;min-width:0;font-size:10.2px;line-height:1.35;color:#a5a294}
 .note b{color:#ece8dc;font-weight:600}
 .acts button{appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 10.5px "Manrope",sans-serif;padding:7px 11px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .acts button:disabled{opacity:.45;cursor:default}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
-@media(max-width:520px){.gitems span{font-size:9px}.chk{display:none}}
+@media(max-width:520px){.wres{display:none}.gitems span{font-size:9px}}
 </style></head><body>
-<div class="h"><div><span class="k">Lead agent · Session Goal</span><h4>Make uploads reliable after restart</h4></div><span class="st" id="st">Chưa chạy</span></div>
+<div class="h"><div><span class="k">Lead agent · what-if Session Goal</span><h4>Make uploads reliable after restart</h4></div><span class="st" id="st">Chưa chạy</span></div>
+<div class="what" id="what"><span class="wl">What-if</span><button type="button" data-goal="0">Không có Goal</button><button type="button" data-goal="1" class="on">Có Session Goal</button><span class="wres" id="wres">Goal bật: tự kiểm tra &amp; thử lại</span></div>
 <div class="goal"><span class="gk">GOAL</span><div class="gitems"><span id="g0">○ Tái hiện lỗi</span><span id="g1">○ Fix + preview OK</span><span id="g2">○ Restart test pass</span></div></div>
 <div class="lead" id="lead"><span class="dot"></span><div><b>Lead agent</b><small id="leadSub">chưa giao việc</small></div><span class="lround" id="round"></span></div>
 <div class="subs">
@@ -1842,80 +1986,102 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
   <div class="sub"><span class="dot"></span><div><b>Fix retry logic</b><small>sửa queue + giữ trạng thái lỗi</small></div><span class="ss">chờ</span></div>
   <div class="sub"><span class="dot"></span><div><b>Test restart recovery</b><small>kiểm tra Goal sau mỗi lượt</small></div><span class="ss">chờ</span></div>
 </div>
-<div class="foot"><label class="chk"><input type="checkbox" id="fail"> Giả lập test fail ở lượt 1</label><span class="note" id="note">Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và Goal tự kiểm tra.</span><div class="acts"><button id="run" type="button">▶ Giao việc cho Lead</button></div></div>
+<div class="foot"><span class="note" id="note">Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và Goal tự kiểm tra.</span><div class="acts"><button id="run" type="button">▶ Giao việc cho Lead</button></div></div>
 <script>
 (() => {
-  const subs=[...document.querySelectorAll('.sub')], gs=['g0','g1','g2'].map(id=>document.getElementById(id)), lead=document.getElementById('lead'), leadSub=document.getElementById('leadSub'), round=document.getElementById('round'), st=document.getElementById('st'), note=document.getElementById('note'), fail=document.getElementById('fail'), runBtn=document.getElementById('run');
-  let timers=[], failMode=false, attempt=0;
-  function reset(){ timers.forEach(clearTimeout); timers=[]; attempt=0; failMode=fail.checked; lead.className='lead'; leadSub.textContent='chưa giao việc'; round.textContent=''; st.textContent='Chưa chạy'; note.innerHTML='Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và Goal tự kiểm tra.'; gs.forEach(g=>{ g.className=''; }); gs[0].textContent='○ Tái hiện lỗi'; gs[1].textContent='○ Fix + preview OK'; gs[2].textContent='○ Restart test pass'; subs.forEach(s=>{ s.className='sub'; s.querySelector('.ss').textContent='chờ'; }); runBtn.disabled=false; runBtn.textContent='▶ Giao việc cho Lead'; }
-  function startSub(i, label){ const s=subs[i]; s.className='sub run'; s.querySelector('.ss').textContent=label||'đang chạy…'; }
-  function finishSub(i, ok){ const s=subs[i]; s.className='sub '+(ok?'done':'fail'); s.querySelector('.ss').textContent=ok?'✓ xong':'↻ fail'; }
-  function goal(i, ok, txt){ gs[i].className=ok?'ok':'bad'; gs[i].textContent=(ok?'✓ ':'↻ ')+txt; }
-  function finish(rounds){ st.textContent='Goal đạt'; lead.className='lead done'; leadSub.textContent='Goal đạt · tự dừng'; round.textContent='Lượt '+rounds; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; note.innerHTML = rounds===1 ? 'Goal đạt sau <b>1 lượt</b> — agent tự dừng, không cần bạn nhắc.' : '<b>Test fail ở lượt 1</b> → Lead chỉ giao lại bước fail → Goal đạt ở <b>lượt 2</b>.'; }
+  const subs=[...document.querySelectorAll('.sub')], gs=['g0','g1','g2'].map(id=>document.getElementById(id)), lead=document.getElementById('lead'), leadSub=document.getElementById('leadSub'), round=document.getElementById('round'), st=document.getElementById('st'), note=document.getElementById('note'), wres=document.getElementById('wres'), runBtn=document.getElementById('run');
+  const whatBtns=[...document.querySelectorAll('#what button')];
+  let timers=[], goalOn=true;
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; lead.className='lead'; leadSub.textContent='chưa giao việc'; round.textContent=''; st.textContent='Chưa chạy';
+    note.innerHTML='Bấm <b>“Giao việc cho Lead”</b> để xem Lead điều phối và '+(goalOn?'Goal tự kiểm tra.':'điều gì xảy ra khi không có Goal.');
+    wres.textContent=goalOn?'Goal bật: tự kiểm tra & thử lại':'Goal tắt: dừng sau lượt 1 nếu còn lỗi';
+    gs.forEach(g=>{ g.className=''; }); gs[0].textContent='○ Tái hiện lỗi'; gs[1].textContent='○ Fix + preview OK'; gs[2].textContent='○ Restart test pass';
+    subs.forEach(s=>{ s.className='sub'; s.querySelector('.ss').textContent='chờ'; });
+    runBtn.disabled=false; runBtn.textContent='▶ Giao việc cho Lead';
+    whatBtns.forEach(b=>b.classList.toggle('on',(b.dataset.goal==='1')===goalOn));
+  }
+  function startSub(i,label){ const s=subs[i]; s.className='sub run'; s.querySelector('.ss').textContent=label||'đang chạy…'; }
+  function finishSub(i,ok){ const s=subs[i]; s.className='sub '+(ok?'done':'fail'); s.querySelector('.ss').textContent=ok?'✓ xong':'↻ fail'; }
+  function goal(i,ok,txt){ gs[i].className=ok?'ok':'bad'; gs[i].textContent=(ok?'✓ ':'↻ ')+txt; }
+  function finish(rounds){ st.textContent='Goal đạt'; lead.className='lead done'; leadSub.textContent='Goal đạt · tự dừng'; round.textContent='Lượt '+rounds; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; wres.textContent='Goal bật: đạt sau '+rounds+' lượt'; note.innerHTML='<b>Test fail ở lượt 1</b> → Lead chỉ giao lại bước fail → Goal đạt ở <b>lượt 2</b>.'; }
+  function finishNoGoal(){ st.textContent='Dừng · chưa đạt'; lead.className='lead fail'; leadSub.textContent='hết lượt · dừng vì không có Goal'; round.textContent='Lượt 1'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; wres.textContent='Goal tắt: dừng ở 2/3 · còn 1 test fail'; note.innerHTML='<b>Không có Goal:</b> agent dừng sau lượt 1 dù còn 1 test fail — bạn phải tự giao lại. Thử What-if “Có Session Goal”.'; }
   runBtn.onclick=()=>{
     reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; runBtn.textContent='Đang điều phối…'; lead.className='lead run'; leadSub.textContent='giao việc cho 3 agent con'; round.textContent='Lượt 1';
-    // wave 1
     timers.push(setTimeout(()=>{ startSub(0); startSub(1); leadSub.textContent='2 agent đang chạy · chờ bước kiểm tra'; }, 150));
     timers.push(setTimeout(()=>{ finishSub(0,true); goal(0,true,'Tái hiện lỗi'); }, 600));
     timers.push(setTimeout(()=>{ startSub(2); }, 800));
     timers.push(setTimeout(()=>{ finishSub(1,true); goal(1,true,'Fix + preview OK'); }, 1050));
     timers.push(setTimeout(()=>{
-      if(!failMode){ finishSub(2,true); goal(2,true,'Restart test pass'); finish(1); }
-      else {
-        finishSub(2,false); goal(2,false,'Test fail'); lead.className='lead run'; leadSub.textContent='kiểm tra Goal: 2/3 — giao lại bước fail'; round.textContent='Lượt 2'; st.textContent='Chưa đạt · thử lại';
-        timers.push(setTimeout(()=>{ startSub(2,'↻ thử lại…'); }, 700));
-        timers.push(setTimeout(()=>{ finishSub(2,true); goal(2,true,'Restart test pass'); finish(2); }, 1600));
-      }
+      finishSub(2,false); goal(2,false,'Test fail');
+      if(!goalOn){ finishNoGoal(); return; }
+      lead.className='lead run'; leadSub.textContent='kiểm tra Goal: 2/3 — giao lại bước fail'; round.textContent='Lượt 2'; st.textContent='Chưa đạt · thử lại';
+      timers.push(setTimeout(()=>{ startSub(2,'↻ thử lại…'); }, 700));
+      timers.push(setTimeout(()=>{ finishSub(2,true); goal(2,true,'Restart test pass'); finish(2); }, 1600));
     }, 1450));
   };
+  whatBtns.forEach(b=>b.addEventListener('click',()=>{ goalOn=b.dataset.goal==='1'; reset(); }));
   reset();
 })();
-</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</script></body></html>
 </template>
 
 <template id="fx-tpl-preview">
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(420px 200px at 100% 0%,rgba(157,185,245,.08),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
-.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(157,185,245,.08),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:11px 14px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#9db9f5;text-transform:uppercase}
 h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
 .st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
 .st.ok{color:#c9f27a;border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.08)}
-.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:11px;align-items:stretch}
+.what{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.wl{font:500 7.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#757569;text-transform:uppercase;margin-right:2px;white-space:nowrap}
+.what button{appearance:none;border:1px solid rgba(243,238,228,.14);background:rgba(255,255,255,.03);color:#b9b5a8;border-radius:999px;padding:5px 9px;font:600 9.5px "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.what button:hover{border-color:rgba(201,242,122,.4);color:#f3eee4}
+.what button.on{background:rgba(157,185,245,.16);border-color:rgba(157,185,245,.55);color:#cfe0ff}
+.wres{margin-left:auto;font:500 8px ui-monospace,monospace;color:#85857a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:10px;align-items:stretch}
 .app{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.app-bar{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid rgba(243,238,228,.08);background:rgba(255,255,255,.03);font:500 7.5px ui-monospace,monospace;color:#85857a}
+.app-bar{display:flex;align-items:center;gap:4px;padding:5px 8px;border-bottom:1px solid rgba(243,238,228,.08);background:rgba(255,255,255,.03);font:500 7.5px ui-monospace,monospace;color:#85857a}
 .app-bar i{width:5px;height:5px;border-radius:50%;background:#4d4e44;display:block}
 .app-bar span{margin-left:5px}
-.app-body{display:grid;grid-template-columns:64px 1fr;flex:1;min-height:0}
-.app-side{border-right:1px solid rgba(243,238,228,.07);padding:8px 7px;display:flex;flex-direction:column;gap:6px;font-size:8.5px;color:#8f8c80}
-.app-side b{font-size:9px;color:#d8d4c7;font-weight:600;margin-bottom:2px}
+.app-body{display:grid;grid-template-columns:62px 1fr;flex:1;min-height:0}
+.app-side{border-right:1px solid rgba(243,238,228,.07);padding:7px 7px;display:flex;flex-direction:column;gap:5px;font-size:8.5px;color:#8f8c80}
+.app-side b{font-size:9px;color:#d8d4c7;font-weight:600;margin-bottom:1px}
 .app-side span{padding:3px 4px;border-radius:5px}
 .app-side .on{background:rgba(234,150,120,.12);color:#ea9678}
-.app-main{padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.up{border:1px solid rgba(243,238,228,.09);border-radius:9px;background:rgba(255,255,255,.025);padding:8px 9px;min-width:0}
+.app-main{padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.up{border:1px solid rgba(243,238,228,.09);border-radius:9px;background:rgba(255,255,255,.025);padding:7px 8px;min-width:0}
 .up b{display:block;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.up small{display:block;font-size:8.5px;color:#8f8c80;margin:2px 0 7px}
-.up.dim{opacity:.55;padding-bottom:8px}
+.up small{display:block;font-size:8.5px;color:#8f8c80;margin:2px 0 6px}
+.up.dim{opacity:.55;padding-bottom:7px}
 #retry{appearance:none;border:1px solid rgba(234,150,120,.45);border-radius:7px;background:rgba(234,150,120,.12);color:#ea9678;font:600 9.5px "Manrope",sans-serif;padding:5px 9px;cursor:pointer;white-space:nowrap;position:relative;margin-left:14px;white-space:normal;transition:all .2s}
+#retry:disabled{opacity:.4;cursor:not-allowed;border-color:rgba(243,238,228,.15);background:rgba(255,255,255,.03);color:#8f8c80;margin-left:0;white-space:nowrap;box-shadow:none}
 #retry.picked{border-color:#c9f27a;background:rgba(201,242,122,.16);color:#c9f27a;box-shadow:0 0 0 2px rgba(201,242,122,.25);margin-left:0;white-space:nowrap}
-.toast{margin-top:auto;padding:6px 8px;border-radius:8px;border:1px dashed rgba(243,238,228,.16);font-size:9.3px;line-height:1.35;color:#a5a294}
+.toast{margin-top:auto;padding:6px 8px;border-radius:8px;border:1px dashed rgba(243,238,228,.16);font-size:9.2px;line-height:1.35;color:#a5a294}
 .toast b{color:#ece8dc;font-weight:600}
 .toast.ok{border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.06);color:#c9c5b8}
-.walk{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:9px 10px;display:flex;flex-direction:column;min-width:0;transition:opacity .25s}
+.draft{border:1px solid rgba(157,185,245,.3);border-radius:9px;background:rgba(157,185,245,.07);padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.dk{font:500 7px ui-monospace,monospace;letter-spacing:.08em;color:#9db9f5;text-transform:uppercase}
+.draft p{margin:0;font-size:9.5px;line-height:1.35;color:#d8d4c7}
+.draft button{align-self:flex-start;appearance:none;border:0;border-radius:7px;background:#9db9f5;color:#0d1220;font:650 9px "Manrope",sans-serif;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.draft button:disabled{opacity:.5;cursor:default}
+.grid{flex:1;min-height:0}
+.walk{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:8px 9px;display:flex;flex-direction:column;min-width:0;transition:opacity .25s}
 .walk.locked{opacity:.38;pointer-events:none}
-.wtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.wtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .wtop b{font-size:10.5px;font-weight:650}
 .wtop span{font:500 8px ui-monospace,monospace;color:#85857a}
-.file{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .file code{font:500 9px ui-monospace,monospace;color:#dedacd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .file em{font-style:normal;font:500 7.5px ui-monospace,monospace;letter-spacing:.04em;color:#c9f27a;border:1px solid rgba(201,242,122,.24);border-radius:5px;padding:2px 5px;white-space:nowrap}
-.diff{border:1px solid rgba(243,238,228,.08);border-radius:8px;background:#090b07;padding:6px 0;margin-bottom:7px;min-height:92px}
-.dl{display:flex;gap:6px;padding:2px 8px;font:500 8.3px/1.5 ui-monospace,monospace;color:#b9b5a8;white-space:pre;overflow-x:auto}
+.diff{border:1px solid rgba(243,238,228,.08);border-radius:8px;background:#090b07;padding:5px 0;margin-bottom:6px;min-height:84px}
+.dl{display:flex;gap:6px;padding:2px 8px;font:500 8.1px/1.45 ui-monospace,monospace;color:#b9b5a8;white-space:pre;overflow-x:auto}
 .dl .m{width:8px;flex:0 0 auto;color:#757569}
 .dl.add{background:rgba(201,242,122,.07);color:#d9e9c0}.dl.add .m{color:#c9f27a}
 .dl.del{background:rgba(234,150,120,.07);color:#e6c3b5}.dl.del .m{color:#ea9678}
-.why{margin:0 0 8px;font-size:9.8px;line-height:1.45;color:#a5a294;min-height:40px}
+.why{margin:0 0 6px;font-size:9.5px;line-height:1.42;color:#a5a294;min-height:40px}
 .wfoot{display:flex;align-items:center;gap:6px;margin-top:auto}
 .dots{display:flex;gap:4px;margin-right:auto}
 .dots i{width:5px;height:5px;border-radius:50%;background:#4d4e44;display:block}
@@ -1923,17 +2089,19 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
 .wfoot button{appearance:none;border:1px solid rgba(243,238,228,.15);border-radius:7px;background:rgba(255,255,255,.04);color:#d8d4c7;font:600 8.5px "Manrope",sans-serif;padding:5px 8px;cursor:pointer;white-space:nowrap}
 .wfoot button:hover:not(:disabled){border-color:#c9f27a;color:#c9f27a}
 .wfoot button:disabled{opacity:.35;cursor:default}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.app{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.app{display:none}.wres{display:none}}
 </style></head><body>
-<div class="h"><div><span class="k">Preview · gửi lỗi bằng cách chỉ vào UI</span><h4>Chỉ vào nút lỗi → agent sửa → xem walkthrough</h4></div><span class="st" id="st">Chưa gửi lỗi</span></div>
+<div class="h"><div><span class="k">Preview · what-if cách gửi lỗi</span><h4>Chỉ vào nút lỗi → agent sửa → xem walkthrough</h4></div><span class="st" id="st">Chưa gửi lỗi</span></div>
+<div class="what" id="what"><span class="wl">What-if</span><button type="button" data-mode="text">Mô tả bằng lời</button><button type="button" data-mode="ui" class="on">Chỉ vào UI · Preview</button><span class="wres" id="wres">Preview: đủ context trong 1 lượt</span></div>
 <div class="grid">
-  <div class="app">
+  <div class="app" id="app">
     <div class="app-bar"><i></i><i></i><i></i><span>uploader · localhost:3000</span></div>
     <div class="app-body">
       <div class="app-side"><b>Uploads</b><span>Queue</span><span class="on">Failed · 1</span><span>Settings</span></div>
       <div class="app-main">
         <div class="up"><b>quarterly-report.pdf</b><small>12.4 MB · failed after restart</small><button id="retry" type="button">↻ Retry upload</button></div>
         <div class="up dim"><b>team-photo.zip</b><small>48.1 MB · queued</small></div>
+        <div class="draft" id="draft" hidden><span class="dk">Bạn · mô tả bằng lời</span><p>“Nút Retry upload bị lỗi, sửa giúp tôi.”</p><button id="sendText" type="button">Gửi mô tả</button></div>
         <div class="toast" id="toast">Bấm vào nút <b>Retry upload</b> đang lỗi để gửi cho agent.</div>
       </div>
     </div>
@@ -1953,60 +2121,78 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
     {file:'RetryButton.css',badge:'layout',lines:[['−','.retry { margin-left: 14px; white-space: normal; }'],['+','.retry { margin-left: auto; white-space: nowrap; }']],why:'Nút không còn bị lệch và không wrap chữ khi tên file dài.'},
     {file:'upload.test.ts',badge:'regression test',lines:[['+',"it('retries after restart', async () => {"],['+','  await restartApp();'],['+','  await expect(retryButton).toBeVisible();'],['+','});']],why:'Test hồi quy cho đúng lỗi bạn vừa chỉ — chạy trong Preview trước khi mở PR.'}
   ];
-  const btn=document.getElementById('retry'), toast=document.getElementById('toast'), st=document.getElementById('st'), walk=document.getElementById('walk'), diff=document.getElementById('diff'), fileName=document.getElementById('fileName'), badge=document.getElementById('fileBadge'), why=document.getElementById('why'), count=document.getElementById('stepCount'), dots=[...document.querySelectorAll('#dots i')], prev=document.getElementById('prev'), next=document.getElementById('next');
-  let sent=false, idx=0;
+  const app=document.getElementById('app'), btn=document.getElementById('retry'), toast=document.getElementById('toast'), st=document.getElementById('st'), walk=document.getElementById('walk'), diff=document.getElementById('diff'), fileName=document.getElementById('fileName'), badge=document.getElementById('fileBadge'), why=document.getElementById('why'), count=document.getElementById('stepCount'), dots=[...document.querySelectorAll('#dots i')], prev=document.getElementById('prev'), next=document.getElementById('next'), draft=document.getElementById('draft'), sendText=document.getElementById('sendText'), wres=document.getElementById('wres');
+  const whatBtns=[...document.querySelectorAll('#what button')];
+  let mode='ui', sent=false, idx=0, timers=[];
   function draw(){ const s=steps[idx]; fileName.textContent=s.file; badge.textContent=s.badge; diff.innerHTML=''; s.lines.forEach(l=>{ const d=document.createElement('div'); d.className='dl'+(l[0]==='+'?' add':l[0]==='−'?' del':''); const m=document.createElement('span'); m.className='m'; m.textContent=l[0]; const c=document.createElement('span'); c.textContent=l[1]; d.appendChild(m); d.appendChild(c); diff.appendChild(d); }); why.textContent=s.why; count.textContent=(idx+1)+' / 3'; dots.forEach((d,i)=>d.className=i===idx?'on':''); prev.disabled=!sent||idx===0; next.disabled=!sent||idx===steps.length-1; }
-  btn.onclick=()=>{
-    if(sent) return; sent=true; btn.classList.add('picked'); st.textContent='Agent đang xem…'; toast.classList.add('ok'); toast.innerHTML='Đã gửi: <b>button#retry</b> + screenshot + styles + lỗi console. Agent đang sửa…';
-    setTimeout(()=>{ st.textContent='Agent đã hiểu'; st.className='st ok'; walk.classList.remove('locked'); toast.innerHTML='Agent đã sửa <b>3 file</b> — bấm <b>Sau ›</b> để xem walkthrough từng bước.'; idx=0; draw(); }, 650);
-  };
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; sent=false; idx=0; draw();
+    app.classList.toggle('text', mode==='text');
+    walk.classList.add('locked'); st.textContent=mode==='ui'?'Chưa gửi lỗi':'Chưa gửi mô tả'; st.className='st';
+    btn.disabled=mode!=='ui'; btn.classList.remove('picked'); btn.textContent='↻ Retry upload';
+    draft.hidden=mode!=='text'; sendText.disabled=false; sendText.textContent='Gửi mô tả';
+    toast.classList.remove('ok');
+    toast.innerHTML=mode==='ui'?'Bấm vào nút <b>Retry upload</b> đang lỗi để gửi cho agent.':'Bạn chỉ mô tả bằng lời — agent không thấy UI, styles hay lỗi console.';
+    wres.textContent=mode==='ui'?'Preview: đủ context trong 1 lượt':'Mô tả bằng lời: agent phải hỏi lại';
+    whatBtns.forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  }
+  btn.onclick=()=>{ if(mode!=='ui'||sent) return; sent=true; btn.classList.add('picked'); st.textContent='Agent đang xem…'; toast.classList.add('ok'); toast.innerHTML='Đã gửi: <b>button#retry</b> + screenshot + styles + lỗi console. Agent đang sửa…'; timers.push(setTimeout(()=>{ st.textContent='Agent đã hiểu'; st.className='st ok'; walk.classList.remove('locked'); toast.innerHTML='Agent đã sửa <b>3 file</b> — bấm <b>Sau ›</b> để xem walkthrough từng bước.'; idx=0; draw(); },650)); };
+  sendText.onclick=()=>{ if(mode!=='text') return; sendText.disabled=true; sendText.textContent='Đã gửi mô tả'; st.textContent='Agent đang hỏi lại…'; toast.classList.remove('ok'); toast.innerHTML='<b>Agent:</b> “Nút nào? Ở trạng thái nào? Lỗi console là gì?”'; timers.push(setTimeout(()=>{ toast.innerHTML='<b>Agent:</b> “Bạn gửi giúp mình screenshot hoặc styles của nút đó được không?”'; st.textContent='Cần thêm context…'; },650)); timers.push(setTimeout(()=>{ st.textContent='Cần thêm 2 lượt hỏi đáp'; wres.textContent='Mô tả bằng lời: +2 lượt · chưa có walkthrough'; toast.innerHTML='<b>Chưa đủ context:</b> agent mất 2 lượt hỏi lại, walkthrough vẫn khoá. Thử What-if <b>“Chỉ vào UI”</b>.'; },1500)); };
   prev.onclick=()=>{ if(!sent||idx===0) return; idx--; draw(); };
   next.onclick=()=>{ if(!sent||idx===steps.length-1) return; idx++; draw(); };
-  draw();
+  whatBtns.forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.mode; reset(); }));
+  reset();
 })();
-</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</script></body></html>
 </template>
 
 <template id="fx-tpl-github">
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:13px 15px;overflow:hidden}
-.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+body{background:radial-gradient(420px 200px at 100% 0%,rgba(201,242,122,.07),transparent 70%),#0a0c08;color:#f3eee4;font:12.5px/1.4 "Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;padding:11px 14px;overflow:hidden}
+.h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
 .k{font:500 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#c9f27a;text-transform:uppercase}
 h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-weight:750}
 .st{font:500 8.5px/1 ui-monospace,monospace;letter-spacing:.04em;color:#aaa698;border:1px solid rgba(243,238,228,.14);border-radius:999px;padding:5px 8px;white-space:nowrap}
 .st.done{color:#c9f27a;border-color:rgba(201,242,122,.32);background:rgba(201,242,122,.08)}
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:11px;align-items:stretch}
-.issue{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:9px 10px;display:flex;flex-direction:column;min-width:0}
-.ihead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
-.ihead .ii{width:22px;height:22px;border-radius:50%;background:rgba(201,242,122,.14);border:1px solid rgba(201,242,122,.34);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 11px ui-monospace,monospace;flex:0 0 auto}
+.what{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.wl{font:500 7.5px/1 ui-monospace,monospace;letter-spacing:.1em;color:#757569;text-transform:uppercase;margin-right:2px;white-space:nowrap}
+.what button{appearance:none;border:1px solid rgba(243,238,228,.14);background:rgba(255,255,255,.03);color:#b9b5a8;border-radius:999px;padding:5px 9px;font:600 9.5px "Manrope",sans-serif;cursor:pointer;white-space:nowrap}
+.what button:hover{border-color:rgba(201,242,122,.4);color:#f3eee4}
+.what button.on{background:rgba(201,242,122,.14);border-color:rgba(201,242,122,.5);color:#c9f27a}
+.wres{margin-left:auto;font:500 8px ui-monospace,monospace;color:#85857a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;align-items:stretch}
+.issue{border:1px solid rgba(243,238,228,.12);border-radius:12px;background:#0f110c;padding:8px 9px;display:flex;flex-direction:column;min-width:0}
+.ihead{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.ihead .ii{width:21px;height:21px;border-radius:50%;background:rgba(201,242,122,.14);border:1px solid rgba(201,242,122,.34);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 11px ui-monospace,monospace;flex:0 0 auto}
 .ihead div{min-width:0;line-height:1.2}
-.ihead b{display:block;font-size:10.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ihead small{display:block;font-size:8.5px;color:#8f8c80;margin-top:2px}
+.ihead b{display:block;font-size:10.3px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ihead small{display:block;font-size:8.3px;color:#8f8c80;margin-top:2px}
 .ihead button{margin-left:auto;appearance:none;border:0;border-radius:8px;background:#c9f27a;color:#10140a;font:650 9.5px "Manrope",sans-serif;padding:6px 8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .ihead button:disabled{opacity:.45;cursor:default}
-.steps{display:grid;gap:4px;margin-bottom:8px}
+.steps{display:grid;gap:4px;margin-bottom:7px}
 .step{display:grid;grid-template-columns:7px 1fr auto;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(243,238,228,.08);border-radius:8px;background:rgba(255,255,255,.022);transition:all .25s}
 .step .d{width:6px;height:6px;border-radius:50%;background:#55564b}
 .step.run{border-color:rgba(157,185,245,.3);background:rgba(157,185,245,.06)}
 .step.run .d{background:#9db9f5;animation:pl 1.1s ease-out infinite}
 .step.done .d{background:#c9f27a}
 .step b{display:block;font-size:10px;font-weight:600;line-height:1.2}
-.step small{display:block;font-size:8.5px;color:#8f8c80;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step small{display:block;font-size:8.3px;color:#8f8c80;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step .s{font:500 7.5px ui-monospace,monospace;color:#757569;white-space:nowrap}
 .step.run .s{color:#9db9f5}.step.done .s{color:#c9f27a}
-.pr{margin-top:auto;display:flex;align-items:center;gap:8px;border:1px solid rgba(243,238,228,.12);border-radius:10px;padding:7px 9px;background:rgba(255,255,255,.03);transition:all .25s}
-.pr .pi{width:20px;height:20px;border-radius:6px;background:rgba(201,242,122,.1);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
+.pr{margin-top:auto;display:flex;align-items:center;gap:7px;border:1px solid rgba(243,238,228,.12);border-radius:10px;padding:6px 8px;background:rgba(255,255,255,.03);transition:all .25s}
+.pr .pi{width:19px;height:19px;border-radius:6px;background:rgba(201,242,122,.1);color:#c9f27a;display:flex;align-items:center;justify-content:center;font:600 10px ui-monospace,monospace;flex:0 0 auto}
 .pr div{flex:1;min-width:0;line-height:1.2}
-.pr b{display:block;font-size:10px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr small{display:block;font-size:8.5px;color:#8f8c80;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr b{display:block;font-size:9.8px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr small{display:block;font-size:8.3px;color:#8f8c80;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr em{font-style:normal;font:500 7.5px ui-monospace,monospace;letter-spacing:.04em;border:1px solid rgba(243,238,228,.14);border-radius:5px;padding:3px 5px;color:#8f8c80;white-space:nowrap}
+.prbtn{appearance:none;border:0;border-radius:7px;background:#c9f27a;color:#10140a;font:650 8.5px "Manrope",sans-serif;padding:6px 7px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .pr.ready{border-color:rgba(201,242,122,.3);background:rgba(201,242,122,.06)}.pr.ready em{color:#c9f27a;border-color:rgba(201,242,122,.3)}
 .pr.merged{border-color:rgba(157,185,245,.42);background:rgba(157,185,245,.09)}.pr.merged em{color:#9db9f5;border-color:rgba(157,185,245,.4)}
 .pr.changes{border-color:rgba(242,198,109,.38);background:rgba(242,198,109,.08)}.pr.changes em{color:#f2c66d;border-color:rgba(242,198,109,.36)}
-.phone{border:1px solid rgba(243,238,228,.16);border-radius:20px;background:linear-gradient(170deg,#171a13,#0b0d09);padding:10px 10px 11px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
-.ptop{width:100%;display:flex;align-items:center;justify-content:space-between;font:500 7.5px ui-monospace,monospace;color:#85857a;margin-bottom:8px}
-.ptop i{width:26px;height:4px;border-radius:99px;background:#3c3e34;display:block}
+.phone{border:1px solid rgba(243,238,228,.16);border-radius:20px;background:linear-gradient(170deg,#171a13,#0b0d09);padding:9px 9px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.ptop{width:100%;display:flex;align-items:center;justify-content:space-between;font:500 7.5px ui-monospace,monospace;color:#85857a;margin-bottom:7px;gap:5px;white-space:nowrap}
+.ptop i{width:22px;height:4px;border-radius:99px;background:#3c3e34;display:block;flex:0 0 auto}
 .pbody{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;gap:5px}
 .qr{display:grid;grid-template-columns:repeat(7,7px);gap:2px;padding:6px;border-radius:8px;background:#f3eee4;margin-bottom:3px}
 .qr i{width:7px;height:7px;display:block;background:transparent}
@@ -2020,11 +2206,13 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
 .pbtns .no{background:rgba(255,255,255,.06);color:#d8d4c7;border:1px solid rgba(243,238,228,.16)}
 .pdone{display:flex;flex-direction:column;align-items:center;gap:4px}
 .pdone .pc{width:28px;height:28px;border-radius:50%;background:#c9f27a;color:#10140a;display:flex;align-items:center;justify-content:center;font:700 14px ui-monospace,monospace}
+.pdone .pc.no{background:#3c3e34;color:#d8d4c7}
 [hidden]{display:none!important}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(157,185,245,.4)}100%{box-shadow:0 0 0 6px rgba(157,185,245,0)}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.phone{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.phone{display:none}.wres{display:none}}
 </style></head><body>
-<div class="h"><div><span class="k">GitHub · Remote · Private Relay</span><h4>Issue → PR → duyệt từ điện thoại</h4></div><span class="st" id="st">Sẵn sàng</span></div>
+<div class="h"><div><span class="k">GitHub · what-if Private Relay</span><h4>Issue → PR → duyệt từ điện thoại</h4></div><span class="st" id="st">Sẵn sàng</span></div>
+<div class="what" id="what"><span class="wl">What-if</span><button type="button" data-relay="0">Không pair · desktop</button><button type="button" data-relay="1" class="on">Có Private Relay</button><span class="wres" id="wres">Có relay: duyệt PR từ điện thoại</span></div>
 <div class="grid">
   <div class="issue">
     <div class="ihead"><span class="ii">!</span><div><b>#482 · Uploads fail on a flaky connection</b><small>open · 2 comments · label bug</small></div><button id="run" type="button">▶ Bắt đầu từ issue</button></div>
@@ -2034,12 +2222,13 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
       <div class="step"><span class="d"></span><div><b>Sửa lỗi + chạy checks</b><small>12/12 checks pass · thêm test hồi quy</small></div><span class="s">chờ</span></div>
       <div class="step"><span class="d"></span><div><b>PR #483 sẵn sàng để duyệt</b><small>body + link issue + walkthrough</small></div><span class="s">chờ</span></div>
     </div>
-    <div class="pr" id="pr"><span class="pi">⑂</span><div><b id="prT">Chưa có pull request</b><small id="prS">Bấm “Bắt đầu từ issue” để chạy</small></div><em id="prTag">—</em></div>
+    <div class="pr" id="pr"><span class="pi">⑂</span><div><b id="prT">Chưa có pull request</b><small id="prS">Bấm “Bắt đầu từ issue” để chạy</small></div><button class="prbtn" id="deskApprove" type="button" hidden>✓ Duyệt desktop</button><em id="prTag">—</em></div>
   </div>
   <div class="phone">
-    <div class="ptop"><span>09:41</span><span>● Private Relay</span><i></i></div>
+    <div class="ptop"><span>09:41</span><span id="ptopRelay">● Private Relay</span><i></i></div>
     <div class="pbody">
       <div class="pidle" id="phIdle"><div class="qr" id="qr"></div><div class="pb">Đã pair bằng QR</div><div class="ps">Private Relay · mã hoá đầu-cuối<br>không mở port, không public server</div></div>
+      <div class="pdone" id="phNo" hidden><span class="pc no">×</span><div class="pb">Chưa pair điện thoại</div><div class="ps">Không có Private Relay<br>chỉ duyệt được trên máy tính</div></div>
       <div class="pdone" id="phAsk" hidden><span class="ptag">AGENT CẦN BẠN</span><div class="pb">PR #483 sẵn sàng</div><div class="ps">12/12 checks pass · chờ bạn duyệt merge</div><div class="pbtns"><button class="yes" id="approve" type="button">✓ Duyệt</button><button class="no" id="reject" type="button">Sửa thêm</button></div></div>
       <div class="pdone" id="phDone" hidden><span class="pc" id="phDoneC">✓</span><div class="pb" id="phDoneT">Đã duyệt từ điện thoại</div><div class="ps" id="phDoneS">PR #483 đã merge · báo lại session</div></div>
     </div>
@@ -2047,28 +2236,46 @@ h4{margin:4px 0 0;font-size:17px;line-height:1.05;letter-spacing:-.025em;font-we
 </div>
 <script>
 (() => {
-  const steps=[...document.querySelectorAll('.step')], runBtn=document.getElementById('run'), st=document.getElementById('st'), pr=document.getElementById('pr'), prT=document.getElementById('prT'), prS=document.getElementById('prS'), prTag=document.getElementById('prTag'), phIdle=document.getElementById('phIdle'), phAsk=document.getElementById('phAsk'), phDone=document.getElementById('phDone'), phDoneC=document.getElementById('phDoneC'), phDoneT=document.getElementById('phDoneT'), phDoneS=document.getElementById('phDoneS'), qr=document.getElementById('qr'), approve=document.getElementById('approve'), reject=document.getElementById('reject');
-  let timers=[], ready=false, finished=false;
-  // deterministic pseudo-QR
+  const steps=[...document.querySelectorAll('.step')], runBtn=document.getElementById('run'), st=document.getElementById('st'), pr=document.getElementById('pr'), prT=document.getElementById('prT'), prS=document.getElementById('prS'), prTag=document.getElementById('prTag'), phIdle=document.getElementById('phIdle'), phNo=document.getElementById('phNo'), phAsk=document.getElementById('phAsk'), phDone=document.getElementById('phDone'), phDoneC=document.getElementById('phDoneC'), phDoneT=document.getElementById('phDoneT'), phDoneS=document.getElementById('phDoneS'), qr=document.getElementById('qr'), approve=document.getElementById('approve'), reject=document.getElementById('reject'), deskApprove=document.getElementById('deskApprove'), ptopRelay=document.getElementById('ptopRelay'), wres=document.getElementById('wres');
+  const whatBtns=[...document.querySelectorAll('#what button')];
+  let timers=[], relayOn=true, ready=false, finished=false;
   for(let i=0;i<49;i++){ const b=document.createElement('i'); const r=Math.floor(i/7), c=i%7; const finder=(r<2&&c<2)||(r<2&&c>4)||(r>4&&c<2); const v=finder ? true : ((r*7+c*3+r*c)%5<2); if(v) b.className='b'; qr.appendChild(b); }
-  function reset(){ timers.forEach(clearTimeout); timers=[]; ready=false; finished=false; st.textContent='Sẵn sàng'; st.className='st'; runBtn.disabled=false; runBtn.textContent='▶ Bắt đầu từ issue'; pr.className='pr'; prT.textContent='Chưa có pull request'; prS.textContent='Bấm “Bắt đầu từ issue” để chạy'; prTag.textContent='—'; steps.forEach(s=>{ s.className='step'; s.querySelector('.s').textContent='chờ'; }); phIdle.hidden=false; phAsk.hidden=true; phDone.hidden=true; }
-  function stepState(i, cls, txt){ steps[i].className='step '+cls; steps[i].querySelector('.s').textContent=txt; }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[]; ready=false; finished=false; st.textContent='Sẵn sàng'; st.className='st'; runBtn.disabled=false; runBtn.textContent='▶ Bắt đầu từ issue';
+    pr.className='pr'; prT.textContent='Chưa có pull request'; prS.textContent='Bấm “Bắt đầu từ issue” để chạy'; prTag.textContent='—'; deskApprove.hidden=true;
+    steps.forEach(s=>{ s.className='step'; s.querySelector('.s').textContent='chờ'; });
+    phIdle.hidden=!relayOn; phNo.hidden=relayOn; phAsk.hidden=true; phDone.hidden=true;
+    ptopRelay.textContent=relayOn?'● Private Relay':'○ Chưa pair';
+    wres.textContent=relayOn?'Có relay: duyệt PR từ điện thoại':'Không pair: phải quay lại máy tính';
+    whatBtns.forEach(b=>b.classList.toggle('on',(b.dataset.relay==='1')===relayOn));
+  }
+  function stepState(i,cls,txt){ steps[i].className='step '+cls; steps[i].querySelector('.s').textContent=txt; }
   runBtn.onclick=()=>{
     reset(); st.textContent='Đang chạy…'; runBtn.disabled=true; runBtn.textContent='Đang xử lý…';
-    const seq=[
-      [350,'run','đang chạy…'],[750,'done','✓ xong'],
-      [950,'run','đang chạy…'],[1400,'done','✓ xong'],
-      [1600,'run','đang chạy…'],[2250,'done','✓ 12/12'],
-      [2450,'run','đang tạo…'],[2850,'done','✓ sẵn sàng']
-    ];
+    const seq=[[350,'run','đang chạy…'],[750,'done','✓ xong'],[950,'run','đang chạy…'],[1400,'done','✓ xong'],[1600,'run','đang chạy…'],[2250,'done','✓ 12/12'],[2450,'run','đang tạo…'],[2850,'done','✓ sẵn sàng']];
     seq.forEach(([t,cls,txt],k)=>{ timers.push(setTimeout(()=>{ const i=Math.floor(k/2); stepState(i,cls,txt); if(k===7) readyPR(); }, t)); });
   };
-  function readyPR(){ ready=true; pr.className='pr ready'; prT.textContent='PR #483 · Upload retry after restart'; prS.textContent='12/12 checks pass · sẵn sàng merge'; prTag.textContent='Open'; st.textContent='Chờ bạn duyệt'; phIdle.hidden=true; phDone.hidden=true; phAsk.hidden=false; }
-  approve.onclick=()=>{ if(!ready||finished) return; finished=true; pr.className='pr merged'; prS.textContent='Đã merge bởi bạn từ điện thoại'; prTag.textContent='Merged'; st.textContent='Đã merge'; st.className='st done'; phAsk.hidden=true; phDone.hidden=false; phDoneC.textContent='✓'; phDoneT.textContent='Đã duyệt từ điện thoại'; phDoneS.textContent='PR #483 đã merge · báo lại session'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; };
-  reject.onclick=()=>{ if(!ready||finished) return; finished=true; pr.className='pr changes'; prS.textContent='Bạn yêu cầu sửa thêm trước khi merge'; prTag.textContent='Changes requested'; st.textContent='Changes requested'; phAsk.hidden=true; phDone.hidden=false; phDoneC.textContent='↻'; phDoneT.textContent='Đã gửi yêu cầu sửa'; phDoneS.textContent='Agent sẽ sửa rồi mở lại PR'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; };
+  function readyPR(){
+    ready=true; pr.className='pr ready'; prT.textContent='PR #483 · Upload retry after restart'; prS.textContent='12/12 checks pass · sẵn sàng merge'; prTag.textContent='Open';
+    phIdle.hidden=true; phDone.hidden=true; phAsk.hidden=true; phNo.hidden=true;
+    if(relayOn){ st.textContent='Chờ bạn duyệt'; phAsk.hidden=false; }
+    else { st.textContent='Chờ duyệt trên desktop'; phNo.hidden=false; deskApprove.hidden=false; prS.textContent='12/12 checks pass · không có relay để duyệt từ xa'; }
+  }
+  function finishPhone(ok){
+    finished=true; phAsk.hidden=true; phDone.hidden=false; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại';
+    if(ok){ pr.className='pr merged'; prS.textContent='Đã merge bởi bạn từ điện thoại'; prTag.textContent='Merged'; st.textContent='Đã merge'; st.className='st done'; phDoneC.textContent='✓'; phDoneT.textContent='Đã duyệt từ điện thoại'; phDoneS.textContent='PR #483 đã merge · báo lại session'; }
+    else { pr.className='pr changes'; prS.textContent='Bạn yêu cầu sửa thêm trước khi merge'; prTag.textContent='Changes requested'; st.textContent='Changes requested'; phDoneC.textContent='↻'; phDoneT.textContent='Đã gửi yêu cầu sửa'; phDoneS.textContent='Agent sẽ sửa rồi mở lại PR'; }
+  }
+  approve.onclick=()=>{ if(!ready||finished||!relayOn) return; finishPhone(true); };
+  reject.onclick=()=>{ if(!ready||finished||!relayOn) return; finishPhone(false); };
+  deskApprove.onclick=()=>{
+    if(!ready||finished||relayOn) return;
+    finished=true; deskApprove.hidden=true; pr.className='pr merged'; prS.textContent='Đã duyệt trên desktop · không có relay'; prTag.textContent='Merged'; st.textContent='Đã merge trên desktop'; st.className='st done'; runBtn.disabled=false; runBtn.textContent='↻ Chạy lại'; wres.textContent='Không relay: phải quay lại máy tính để duyệt';
+  };
+  whatBtns.forEach(b=>b.addEventListener('click',()=>{ relayOn=b.dataset.relay==='1'; reset(); }));
   reset();
 })();
-</script><script>document.addEventListener("keydown",function(e){if(e.key==="Escape"){window.parent.postMessage({type:"fx-close"},"*");}});</script></body></html>
+</script></body></html>
 </template>
 
 

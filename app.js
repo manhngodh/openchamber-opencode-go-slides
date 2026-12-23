@@ -131,6 +131,18 @@
     },
     {
       time: "2 phút",
+      title: "Tùy biến OpenChamber: extension, theme, agent",
+      points: [
+        "Extension là một web page nhỏ trên panel rail: folder gồm <code>package.json</code> (manifest <code>openchamber</code>), <code>panel/index.html</code> và <code>panel/main.js</code> (IIFE đã build). SDK <code>@openchamber/sdk</code>; host API qua <code>connectHost()</code>.",
+        "Một extension có thể thêm panel rail, trang full-screen, action trong menu, slash command, file editor, Work Status section, provider logo, git host / tracker / usage provider — hoặc đóng gói kèm OpenCode plugin và skills.",
+        "Cài từ folder / zip / git URL (https hoặc SSH) trong Settings → Extensions; hộp thoại liệt kê quyền (<code>prompt</code>, <code>sessions</code>, <code>files</code>, <code>model</code>, <code>network</code>…) và duyệt một lần. VS Code không load extension; web/desktop/mobile dùng server đã cài.",
+        "Theme: <code>/new-theme</code> trong chat hoặc file <code>.octheme</code>; import theme VS Code từ Open VSX; background / pattern / corners / parts / fonts, states theo activity và daypart.",
+        "Lớp agent: skills, custom agents, commands, MCP, OpenCode plugin trong <code>.opencode/</code> + <code>AGENTS.md</code>; workflow <code>.openchamber/workflows/</code> và loop <code>.agents/loops/</code> đóng gói vào repo cho cả team.",
+        "<b>Demo:</b> bấm <b>D</b> để mở prompt tạo extension “Daily Standup”, cùng biến thể theme, skill và OpenCode plugin."
+      ]
+    },
+    {
+      time: "2 phút",
       title: "Use cases: 6 việc hằng ngày nên giao cho OpenChamber",
       points: [
         "Điểm chung: mỗi use case ghép vài tính năng đã thấy — Session/Goal cho một việc, Multi-run khi cần so sánh, Workflow khi nhiều phần giống nhau, Scheduled task khi việc lặp theo lịch.",
@@ -219,7 +231,7 @@
 
   const DEMOS = {
     6: {
-      label: "07 / 19 · Quản lý session · openchamber control tool",
+      label: "07 / 20 · Quản lý session · openchamber control tool",
       copyLabel: "Copy prompt",
       setup: [
         "OpenChamber Desktop/Web bản đi kèm OpenCode server; mở project <b>uploader</b> (hoặc repo bất kỳ).",
@@ -244,7 +256,7 @@
       ]
     },
     7: {
-      label: "08 / 19 · HTML render · Agent Pages (openchamber_render)",
+      label: "08 / 20 · HTML render · Agent Pages (openchamber_render)",
       copyLabel: "Copy prompt",
       setup: [
         "Cùng chat OpenChamber với OpenCode Go; <b>Charts and mockups</b> đang bật (mặc định).",
@@ -269,7 +281,7 @@
       ]
     },
     8: {
-      label: "09 / 19 · Secret cards · openchamber_secret",
+      label: "09 / 20 · Secret cards · openchamber_secret",
       copyLabel: "Copy prompt",
       setup: [
         "Settings → General → OpenChamber Tools → <b>Agent secret tool</b> đang bật (mặc định).",
@@ -294,7 +306,7 @@
       ]
     },
     9: {
-      label: "10 / 19 · Workflows · openchamber_workflow",
+      label: "10 / 20 · Workflows · openchamber_workflow",
       copyLabel: "Copy prompt",
       setup: [
         "Settings → General → OpenChamber Tools → <b>Workflow tool</b> = ON (hoặc bấm Turn on workflows trong panel Workflows).",
@@ -319,7 +331,7 @@
       ]
     },
     10: {
-      label: "11 / 19 · Scheduled tasks · openchamber_schedule",
+      label: "11 / 20 · Scheduled tasks · openchamber_schedule",
       copyLabel: "Copy prompt",
       setup: [
         "OpenChamber Desktop/Web với OpenCode server đi kèm; mở project <b>uploader</b> (hoặc repo bất kỳ).",
@@ -341,6 +353,31 @@
         "Không thấy tool: <code>openchamber_schedule</code> bật mặc định khi OpenChamber chạy OpenCode server đi kèm; không có trong VS Code hay server remote.",
         "Task không chạy: kiểm tra server còn chạy, task đang bật, và lệnh Run only if có output (không output hoặc exit 1 → Skipped).",
         "Đừng hẹn giờ việc ngốn quota: bắt đầu 1 task/ngày, theo dõi usage OpenCode Go trước khi tăng tần suất."
+      ]
+    },
+    11: {
+      label: "12 / 20 · Tùy biến & mở rộng · Extension SDK / theme / skills",
+      copyLabel: "Copy prompt",
+      setup: [
+        "OpenChamber Desktop/Web + OpenCode Go; mở một project trống hoặc project thật.",
+        "Cần Node.js + npm (SDK là package <code>@openchamber/sdk</code>; nhờ agent viết và build giúp).",
+        "Để cài: Settings → Extensions → dán đường dẫn folder → Add."
+      ],
+      prompt: "Tạo giúp tôi một extension OpenChamber tên “Daily Standup” theo SDK @openchamber/sdk: panel hiển thị 3 việc gần nhất trong project, có nút “Start session” để mở phiên tóm tắt standup. Xuất đủ manifest, panel/index.html, panel/main.js đã build (IIFE) và hướng dẫn cài từ folder. Chỉ xin các capability cần thiết: prompt, sessions.",
+      expected: [
+        "Agent tạo folder 3 file chuẩn (<code>package.json</code> + <code>panel/index.html</code> + <code>panel/main.js</code>), build bằng <code>openchamber-guest-bundle</code> hoặc esbuild IIFE.",
+        "Vào Settings → Extensions → dán đường dẫn folder → Add; hộp thoại liệt kê quyền (prompt, sessions) → Allow and enable.",
+        "Icon Standup lên panel rail; bấm vào thấy panel, bấm Start session để mở session mới. Sửa extension: nhờ agent hoặc sửa folder rồi reload."
+      ],
+      variants: [
+        { label: "Theme riêng — /new-theme", text: "“Tạo theme OpenChamber tên Forest dusk: nền tối xanh rêu, accent cam đất, pattern dots mờ.” → file theme trong <code>~/.config/openchamber/themes/</code>; chọn ở Settings → Appearance; tải <code>.octheme</code> để chia sẻ." },
+        { label: "Skill cho agent", text: "“Thêm skill <code>release-notes</code> trong <code>.opencode/skills/release-notes/SKILL.md</code> để agent viết changelog theo format của team.” → commit vào repo, cả team dùng chung." },
+        { label: "Đóng gói OpenCode plugin", text: "“Thêm OpenCode plugin vào extension để đăng ký tool <code>standup_tasks</code>.” → bật <code>contributes.opencodePlugin</code>; duyệt thêm quyền Add a plugin to OpenCode." }
+      ],
+      fallback: [
+        "Không thấy icon: kiểm tra Settings → Extensions đã Allow and enable; lỗi manifest thường ở <code>apiVersion: 1</code>, <code>version</code> semver hoặc thiếu <code>panel.entry</code>.",
+        "Extension chạy trên web/desktop/mobile qua server đã cài; VS Code không load extension (đúng thiết kế).",
+        "Chỉ muốn đổi giao diện? Đừng viết extension — dùng <code>/new-theme</code> hoặc import theme VS Code từ Open VSX."
       ]
     }
   };
@@ -404,16 +441,16 @@
     { x: 0, y: 200 }, { x: 1720, y: 200 }, { x: 3440, y: 200 },
     { x: 0, y: 1800 }, { x: 1720, y: 1800 }, { x: 3440, y: 1800 },
     { x: 0, y: 2760 }, { x: 1720, y: 2760 }, { x: 3440, y: 2760 },
-    { x: 5400, y: 200 }, { x: 7120, y: 200 }, { x: 5400, y: 1080 },
+    { x: 5400, y: 200 }, { x: 7120, y: 200 }, { x: 5400, y: 1080 }, { x: 7120, y: 1080 },
     { x: 5400, y: 2280 }, { x: 7120, y: 2280 }, { x: 5400, y: 3160 }, { x: 7120, y: 3160 },
     { x: 0, y: 4120 }, { x: 1720, y: 4120 }, { x: 3440, y: 4120 }
   ];
   const MAP_CLUSTERS = [
     { name: "01 · Mở đầu", color: "blue", members: [0, 1, 2] },
     { name: "02 · Làm việc với OpenChamber", color: "blue", members: [3, 4, 5, 6, 7, 8] },
-    { name: "03 · Tự động hoá & use cases", color: "lime", members: [9, 10, 11] },
-    { name: "04 · Kinh tế & so sánh", color: "coral", members: [12, 13, 14, 15] },
-    { name: "05 · Bắt đầu & chốt", color: "amber", members: [16, 17, 18] }
+    { name: "03 · Tự động hoá, tùy biến & use cases", color: "lime", members: [9, 10, 11, 12] },
+    { name: "04 · Kinh tế & so sánh", color: "coral", members: [13, 14, 15, 16] },
+    { name: "05 · Bắt đầu & chốt", color: "amber", members: [17, 18, 19] }
   ];
   const MAP_BOUNDS = MAP_LAYOUT.reduce((b, p) => ({
     minX: Math.min(b.minX, p.x - 80),
@@ -429,7 +466,7 @@
       name: "Multi-run & Fusion",
       kicker: "Feature preview · Multi-run",
       slide: 4,
-      sub: "Cùng một task, 5 model, 5 worktree — chọn bản tốt nhất hoặc Fusion.",
+      sub: "What-if: cùng một task với 1, 3 hay 5 model — thấy khác biệt giữa làm một mình và Multi-run.",
       chips: ["Multi-run 5 model", "Worktree riêng", "So sánh diff", "Fusion"],
       desc: "Giao cùng một prompt cho tối đa 5 model, mỗi model một session/worktree riêng. Xem <b>cái gì thực sự được build</b> rồi chọn hoặc trộn.",
       points: [
@@ -437,14 +474,14 @@
         "<b>So sánh diff thực tế</b> thay vì tin mô tả của model.",
         "<b>Fusion</b> trộn phần mạnh nhất từ các run thành một session mới."
       ],
-      try: "<b>Thử trong demo</b>Bấm <b>▶ Chạy 5 model</b>, xem 4/5 model pass rồi bấm <b>Chọn bản tốt nhất</b> hoặc <b>Fusion</b>.",
+      try: "<b>Thử trong demo</b>Đổi <b>1 / 3 / 5 model</b> ở thanh What-if rồi bấm <b>▶ Chạy</b>. Với 1 model, Fusion bị khoá; với 3–5 model, chọn bản tốt nhất hoặc Fusion.",
       tpl: "fx-tpl-multirun"
     },
     leads: {
       name: "Leads & Session Goals",
       kicker: "Feature preview · Tự điều phối",
       slide: 5,
-      sub: "Một Lead điều phối agent con; Session Goal kiểm tra sau mỗi lượt và tiếp tục đến khi đạt.",
+      sub: "What-if: bật hoặc tắt Session Goal để xem agent có tự giao lại bước fail hay dừng ở lượt 1.",
       chips: ["Lead agent", "Sub-agents", "Session Goals", "Tự kiểm tra"],
       desc: "Bạn giao một <b>đích</b> thay vì giao từng bước. Lead chia việc cho agent con, kiểm tra kết quả; Goal quyết định có cần chạy tiếp hay không.",
       points: [
@@ -452,14 +489,14 @@
         "Goal tự kiểm tra sau mỗi lượt; tiếp tục đến khi xong, bị chặn hoặc chạm giới hạn.",
         "Tiếp tục sau khi đóng app — bạn chỉ cần xem kết quả và phê duyệt khi cần."
       ],
-      try: "<b>Thử trong demo</b>Bật <b>Giả lập test fail ở lượt 1</b> rồi bấm <b>▶ Giao việc cho Lead</b> để xem Lead chỉ giao lại bước fail và Goal đạt ở lượt 2.",
+      try: "<b>Thử trong demo</b>Bấm <b>▶ Giao việc cho Lead</b> với <b>Có Session Goal</b> → Goal đạt ở lượt 2. Đổi sang <b>Không có Goal</b> → agent dừng ở 2/3, còn 1 test fail.",
       tpl: "fx-tpl-leads"
     },
     preview: {
       name: "Preview & Walkthrough",
       kicker: "Feature preview · Review",
       slide: 5,
-      sub: "Chỉ vào element để gửi lỗi; diff dài được chia thành tour từng bước có giải thích.",
+      sub: "What-if: gửi lỗi bằng lời hay chỉ vào UI bằng Preview — xem khác biệt về context và số lượt hỏi đáp.",
       chips: ["Preview", "Changes Walkthrough", "Browser errors", "Agent sửa trực tiếp"],
       desc: "Mở app ngay cạnh chat và <b>chỉ vào thành phần lỗi</b> thay vì mô tả bằng lời. Agent nhận screenshot, styles, vị trí và lỗi console để sửa.",
       points: [
@@ -467,14 +504,14 @@
         "Agent sửa ngay trong session, không cần bạn copy-paste mô tả.",
         "Walkthrough chia diff thành từng bước có giải thích — review nhanh và chắc hơn."
       ],
-      try: "<b>Thử trong demo</b>Bấm vào nút <b>↻ Retry upload</b> đang lỗi, rồi bấm <b>Sau ›</b> để xem walkthrough 3 bước.",
+      try: "<b>Thử trong demo</b>Ở chế độ <b>Chỉ vào UI</b>, bấm nút <b>↻ Retry upload</b> rồi xem walkthrough. Đổi sang <b>Mô tả bằng lời</b> → agent phải hỏi lại 2 lượt, walkthrough vẫn khoá.",
       tpl: "fx-tpl-preview"
     },
     github: {
       name: "GitHub & Remote",
       kicker: "Feature preview · Ship mọi nơi",
       slide: 5,
-      sub: "Từ issue đến PR, checks và merge — duyệt ngay trên điện thoại qua Private Relay.",
+      sub: "What-if: có Private Relay để duyệt PR từ điện thoại, hay không pair và phải quay lại máy tính.",
       chips: ["Issue/PR context", "GitHub checks", "Private Relay", "Mobile approval"],
       desc: "Bắt đầu từ issue/PR với đầy đủ context, để agent sửa và mở PR, rồi <b>duyệt merge từ điện thoại</b> mà không cần mở máy tính.",
       points: [
@@ -482,7 +519,7 @@
         "Agent sửa, chạy checks và mở PR — bạn theo dõi ngay trong workspace.",
         "QR pairing một lần + Private Relay mã hoá đầu-cuối; trả lời/duyệt từ điện thoại."
       ],
-      try: "<b>Thử trong demo</b>Bấm <b>▶ Bắt đầu từ issue</b>, rồi bấm <b>✓ Duyệt</b> trên điện thoại để merge PR #483.",
+      try: "<b>Thử trong demo</b>Bấm <b>▶ Bắt đầu từ issue</b> rồi duyệt trên điện thoại. Đổi What-if sang <b>Không pair · desktop</b> → nút duyệt xuất hiện trên máy tính thay vì điện thoại.",
       tpl: "fx-tpl-github"
     }
   };
