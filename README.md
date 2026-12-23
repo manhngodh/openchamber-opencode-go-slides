@@ -4,7 +4,7 @@ Bộ slide 16:9 (1600 × 900), 19 slide, tiếng Việt, tự chứa trong thư 
 
 **Chủ đề:** giới thiệu OpenChamber qua gói OpenCode Go $10/tháng, so sánh trực tiếp với Claude Code — kèm kiến trúc, tính năng (Multi-run, workflow issue → PR, 3 slide riêng cho quản lý session / HTML render / secret cards, Workflows nhiều agent, Scheduled tasks, 6 use case hằng ngày, permissions), kinh tế học của gói $10, cơ chế quota, bảng so sánh, khuyến nghị chọn/combo, hướng dẫn bắt đầu và các giới hạn cần biết.
 
-<!-- LIVE-LINK -->
+> **🔗 Live demo:** [https://manhngodh.github.io/openchamber-opencode-go-slides/](https://manhngodh.github.io/openchamber-opencode-go-slides/)
 
 > Số liệu được chốt ngày **22/12/2026** từ tài liệu công bố của OpenCode, OpenChamber, Anthropic và OpenCode Go models API. Giá, danh sách model và hạn mức thay đổi thường xuyên — kiểm tra lại trước khi trình bày.
 
